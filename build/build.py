@@ -276,7 +276,11 @@ nf='''<main><section class="nf"><div class="wrap"><span class="eyebrow" style="-
 open(f'{OUT}/404.html','w').write(page('404 | Dr. Wasim Ahmad Khan','Page not found.','/404',nf,S('site.js'),'',True))
 
 shutil.copy('/home/claude/build/htaccess.txt',f'{OUT}/.htaccess')
-for f in os.listdir('static'): shutil.copy('static/'+f,f'{OUT}/'+f)
+for f in os.listdir('static'):
+    if f in ('CHANGELOG.txt','DEPLOY-STEPS.txt','SECURITY-REPORT.txt'): continue
+    shutil.copy('static/'+f,f'{OUT}/'+f)
+if os.environ.get('INCLUDE_ATTENTION')=='1':
+    shutil.copytree('/home/claude/site_src/Attention',f'{OUT}/Attention',ignore=shutil.ignore_patterns('.git','.gitignore','.DS_Store'),dirs_exist_ok=True)
 # images
 for f in os.listdir('/home/claude/preview/images'): shutil.copy('/home/claude/preview/images/'+f,f'{OUT}/assets/images/'+f)
 for f in ['site.js','home.js','talent.js','admin.js','lectures.js','hero.js','heroorb.js','sphere.js','orbit.js','fx.js','theme-init.js']: shutil.copy('src/'+f,f'{OUT}/assets/js/'+f)

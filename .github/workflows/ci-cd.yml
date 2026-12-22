@@ -53,6 +53,8 @@ jobs:
           sudo mkdir -p /home/claude && sudo chown "$USER" /home/claude
           for d in build preview backend hardened site_src; do ln -s "$GITHUB_WORKSPACE/$d" "/home/claude/$d"; done
       - name: Build
+        env:
+          INCLUDE_ATTENTION: "1"
         run: cd /home/claude/build && python3 build.py
 
       - name: Site checks (links, anchors, SEO basics, forbidden files)
@@ -100,7 +102,6 @@ jobs:
             api/storage/**
             data/**
             talent-data/**
-            Attention/**
             .well-known/**
             cgi-bin/**
             lib/**

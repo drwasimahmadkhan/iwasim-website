@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attention is All You Need - Learning Hub</title>
+    <link rel="icon" type="image/png" href="assets/transformer_favicon.png">
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Mobile / tablet layout only — laptop & content unchanged */
+        @media (max-width: 1023px) {
+            body {
+                overflow-x: hidden;
+            }
+
+            .hero {
+                padding: 2.5rem 1.25rem 2rem;
+            }
+
+            .hero-inner {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .hero-right {
+                order: -1;
+                width: 100%;
+            }
+
+            .hero-card {
+                max-width: 100%;
+                margin: 0 auto;
+                padding: 1.15rem 1.15rem 1.35rem;
+            }
+
+            .hero-illustration {
+                max-width: 100%;
+                max-height: 240px;
+            }
+
+            .hero-title {
+                font-size: clamp(2rem, 8vw, 2.75rem);
+                margin-bottom: 1rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1rem;
+                max-width: 100%;
+            }
+
+            .hero-actions {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0.75rem;
+                margin-top: 1.5rem;
+            }
+
+            .hero-actions .btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .container {
+                padding: 0 1.25rem 3.5rem;
+            }
+
+            .options-grid {
+                grid-template-columns: 1fr;
+                gap: 1.25rem;
+                padding: 0;
+            }
+
+            .card {
+                padding: 1.5rem 1.35rem;
+            }
+
+            .card-icon {
+                width: 56px;
+                height: 56px;
+                font-size: 1.5rem;
+                margin-bottom: 1rem;
+            }
+
+            .card h2 {
+                font-size: 1.35rem;
+                margin-bottom: 0.65rem;
+            }
+
+            .card p {
+                font-size: 0.95rem;
+                line-height: 1.55;
+            }
+
+            .site-footer {
+                padding: 1.75rem 1.25rem 2rem;
+            }
+
+            .footer-inner {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1.5rem;
+            }
+
+            .footer-left {
+                width: 100%;
+            }
+
+            .footer-right {
+                max-width: 100%;
+                text-align: left;
+            }
+
+            .footer-meta-subtitle {
+                font-size: 0.9rem;
+            }
+
+            .modal-overlay {
+                padding: 1rem;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .modal {
+                width: 100%;
+                max-width: min(420px, calc(100vw - 2rem));
+                max-height: min(90vh, 100%);
+                padding: 1.5rem 1.15rem 1.25rem;
+                margin: 0;
+                border-radius: 1.25rem;
+                overflow-y: auto;
+                -webkit-overflow-scrolling: touch;
+                box-sizing: border-box;
+            }
+
+            .modal h2 {
+                font-size: 1.2rem;
+                margin-bottom: 1.15rem;
+            }
+
+            .modal-options {
+                gap: 0.75rem;
+            }
+
+            .modal-options .btn {
+                width: 100%;
+                padding: 0.85rem 1rem;
+                font-size: 0.9rem;
+                white-space: normal;
+                text-align: center;
+                line-height: 1.3;
+            }
+
+            .close-modal {
+                margin-top: 1.25rem;
+                padding: 0.5rem 1rem;
+                min-height: 44px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-badge-text {
+                font-size: 0.8rem;
+            }
+
+            .hero-title {
+                font-size: 1.85rem;
+                letter-spacing: -0.03em;
+            }
+
+            .owner-avatar-wrapper {
+                width: 56px;
+                height: 56px;
+            }
+
+            .owner-name {
+                font-size: 1rem;
+            }
+
+            .modal {
+                padding: 1.25rem 1rem 1.1rem;
+                border-radius: 1rem;
+            }
+
+            .modal h2 {
+                font-size: 1.1rem;
+            }
+
+            .modal-options .btn {
+                font-size: 0.85rem;
+                padding: 0.8rem 0.85rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="hero">
+        <div class="hero-inner">
+            <!-- Left content -->
+            <div class="hero-left">
+                <div class="hero-badge">
+                    <span class="hero-badge-icon">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                    </span>
+                    <span class="hero-badge-text">Educational Resource</span>
+                </div>
+
+                <h1 class="hero-title">
+                    Attention
+                    <span>is All You Need</span>
+                </h1>
+
+                <p class="hero-subtitle">
+                    Master the Transformer architecture through comprehensive learning materials. Designed for students,
+                    researchers, and developers at every level.
+                </p>
+
+                <div class="hero-actions">
+                    <a href="Intro_Transformers/index.html" target="_blank" class="btn hero-primary">
+                        Start Learning
+                        <span class="hero-primary-icon">
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </span>
+                    </a>
+                    <a href="Paper_Versions/Old_Attention_Paper.pdf" target="_blank" class="btn hero-secondary">
+                        <i class="fa-regular fa-file-pdf"></i>
+                        Read Paper
+                    </a>
+                </div>
+            </div>
+
+            <!-- Right illustration -->
+            <div class="hero-right">
+                <a href="LLM_Visualization/llm_viz.html" target="_blank" class="hero-card-link">
+                    <div class="hero-card">
+                        <div class="hero-card-header">
+                            <span class="hero-card-pill">
+                                <i class="fa-solid fa-book-open"></i>
+                                Learn
+                            </span>
+                        </div>
+                        <div class="hero-card-body">
+                            <img src="Transformer_Img/transformer.svg" alt="Transformer architecture diagram"
+                                class="hero-illustration">
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="options-grid">
+            <!-- Option 1: Introduction -->
+            <a href="Intro_Transformers/index.html" target="_blank" class="card">
+                <div class="card-icon">
+                    <i class="fa-solid fa-book-open"></i>
+                </div>
+                <h2>Introduction</h2>
+                <p>Start your journey here. Understand the fundamental concepts and why Transformers changed everything.
+                </p>
+            </a>
+
+            <!-- Option 2: Math behind Transformer -->
+            <a href="Transformer_Math/main.html" target="_blank" class="card">
+                <div class="card-icon">
+                    <i class="fa-solid fa-square-root-variable"></i>
+                </div>
+                <h2>The Mathematics</h2>
+                <p>Deep dive into the equations. Explore Self-Attention, Positional Encoding, and the math that makes it
+                    work.</p>
+            </a>
+
+            <!-- Option 3: References Papers -->
+            <a href="Research_Papers/index.html" target="_blank" class="card">
+                <div class="card-icon">
+                    <i class="fa-solid fa-layer-group"></i>
+                </div>
+                <h2>Reference Papers</h2>
+                <p>Explore the 40+ foundational research papers cited in the original work to understand the context.
+                </p>
+            </a>
+
+            <!-- Option 4: Author's Links -->
+            <a href="Author's_Profile_Links/index.html" target="_blank" class="card">
+                <div class="card-icon">
+                    <i class="fa-solid fa-users"></i>
+                </div>
+                <h2>Meet the Authors</h2>
+                <p>Connect with the brilliant researchers from Google Brain and Google Research who authored the paper.
+                </p>
+            </a>
+
+            <!-- Option 5: FAQ -->
+            <a href="FAQ/faq.html" target="_blank" class="card">
+                <div class="card-icon">
+                    <i class="fa-solid fa-circle-question"></i>
+                </div>
+                <h2>FAQ</h2>
+                <p>Common questions answered. Understand the nuances of the Transformer architecture and the paper.</p>
+            </a>
+
+            <!-- Option 6: Transformer Explainer -->
+            <a href="Explainer/explainer.html" target="_blank" class="card">
+                <div class="card-icon">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                </div>
+                <h2>Interactive Explainer</h2>
+                <p>Visualize the magic. An interactive, animated guide to seeing exactly how the Transformer processes
+                    text.</p>
+            </a>
+
+            <!-- Option: LLM Visualization -->
+            <a href="LLM_Visualization/llm_viz.html" target="_blank" class="card">
+                <div class="card-icon">
+                    <i class="fa-solid fa-cubes"></i>
+                </div>
+                <h2>LLM 3D Visualization</h2>
+                <p>Explore the 3D structure of an LLM. A stunning visualization by bbycroft.net.</p>
+            </a>
+
+            <!-- Option: Transformer Evolution -->
+            <a href="Transformers_Evolution/index.html" target="_blank" class="card">
+                <div class="card-icon">
+                    <i class="fa-solid fa-chart-line"></i>
+                </div>
+                <h2>Transformer Evolution</h2>
+                <p>Follow the journey from the original Transformer paper to modern reasoning-centric LLMs, with curated
+                    PDFs and resources.</p>
+            </a>
+
+            <!-- Option 7: Paper Versions -->
+            <div class="card" id="paper-versions-card">
+                <div class="card-icon">
+                    <i class="fa-solid fa-file-pdf"></i>
+                </div>
+                <h2>Paper Versions</h2>
+                <p>Access the original 2017 paper and the updated versions directly in your browser.</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal for Paper Versions -->
+    <div class="modal-overlay" id="version-modal">
+        <div class="modal">
+            <h2>Select Version</h2>
+            <div class="modal-options">
+                <a href="Paper_Versions/Old_Attention_Paper.pdf" target="_blank" class="btn btn-outline">
+                    <i class="fa-regular fa-file-pdf"></i> Original (2017)
+                </a>
+                <a href="Paper_Versions/New_Attention_Paper.pdf" target="_blank" class="btn">
+                    <i class="fa-solid fa-file-pdf"></i> Updated Version
+                </a>
+                <a href="Paper_Versions/AttentionAllYouNeedHighlighted.pdf" target="_blank" class="btn btn-outline"
+                    style="border-color: var(--accent-color); color: var(--accent-color);">
+                    <i class="fa-solid fa-highlighter"></i> Highlighted Version
+                </a>
+            </div>
+            <button class="close-modal" id="close-modal">Close</button>
+        </div>
+    </div>
+
+    <!-- Owner Footer -->
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-left">
+                <div class="owner-avatar-wrapper">
+                    <img src="Owner_Profile/1713645692067.jpeg" alt="Website owner portrait" class="owner-avatar">
+                </div>
+                <div class="owner-text">
+                    <h3 class="owner-name">Dr. Wasim Ahmad Khan</h3>
+                    <a href="https://www.linkedin.com/in/wasimahmadkhan/" target="_blank" class="footer-linkedin-text">
+                        <i class="fa-brands fa-linkedin"></i>
+                        <span>Connect</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="footer-right">
+                <p class="footer-meta-title">Attention is All You Need – Learning Hub</p>
+                <p class="footer-meta-subtitle">
+                    A single place to explore the original paper, math, visual explainers, and 3D views of
+                    Transformer-based LLMs.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+
+</html>
