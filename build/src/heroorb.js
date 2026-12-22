@@ -55,7 +55,7 @@ draw(reduce?0:2400);
 if(reduce)return;
 var raf=0,vis=true,hid=false;
 var SLOW=.4;
-function f(now){draw(now*SLOW);raf=requestAnimationFrame(f)}
+var lastT=0;function f(now){raf=requestAnimationFrame(f);if(now-lastT<33)return;lastT=now;draw(now*SLOW)}
 function run(){if(!raf&&vis&&!hid)raf=requestAnimationFrame(f)}
 function stop(){if(raf){cancelAnimationFrame(raf);raf=0}}
 if('IntersectionObserver' in window)new IntersectionObserver(function(e){vis=e[0].isIntersecting;vis?run():stop()}).observe(cv);

@@ -63,6 +63,8 @@ site={"@context":"https://schema.org","@graph":[
  {"@type":"ProfessionalService","@id":"https://iwasim.com/#service","name":"Dr. Wasim Ahmad Khan: AI consultancy","url":"https://iwasim.com/","description":"1:1 AI consultancy, enterprise RAG, AI strategy, keynotes and team workshops.","provider":{"@id":"https://iwasim.com/#person"},"areaServed":"Worldwide","serviceType":["AI consulting","AI workshops","Keynote speaking","Mentorship"]},
  {"@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in FAQ]}]}
 H=seo(H,TITLE,DESC,KW,'/','<script type="application/ld+json">'+json.dumps(site,ensure_ascii=False)+'</script>')
+H=H.replace('</head>','<link rel="preload" as="image" href="/assets/images/gesture.webp" type="image/webp" fetchpriority="high"></head>',1)
+H=H.replace('<img class="a" src="/assets/images/gesture.webp"','<img class="a" fetchpriority="high" src="/assets/images/gesture.webp"',1)
 open(f'{OUT}/index.html','w').write(H)
 for fn,title,desc,kw in [
  ('lectures.html','AI Lecture Slides: Talks and Decks | Dr. Wasim Ahmad Khan','Slides from AI lectures, keynotes and guest talks by Dr. Wasim Ahmad Khan on transformers, RAG, machine learning and AI ethics. View online or download.','AI lecture slides, AI keynote slides, transformers lecture, machine learning slides, AI ethics talk'),
@@ -72,3 +74,10 @@ for fn,title,desc,kw in [
 t=open(f'{OUT}/talent.html').read()
 t=re.sub(r'(<div class="cs-copy">)<h2>(.*?)</h2>',r'\1<h1>\2</h1>',t,1,flags=re.S)
 open(f'{OUT}/talent.html','w').write(t)
+
+import glob as _g
+for _f in _g.glob(f'{OUT}/*.html'):
+    if _f.endswith('AIskp.html'):continue
+    _t=open(_f).read()
+    if '<h4>' in _t:
+        open(_f,'w').write(_t.replace('<h4>','<h3>').replace('</h4>','</h3>'))

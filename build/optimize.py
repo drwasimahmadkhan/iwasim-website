@@ -16,7 +16,7 @@ FF=("@font-face{font-family:Manrope;font-style:normal;font-weight:200 800;font-d
     "@font-face{font-family:Fraunces;font-style:normal;font-weight:100 900;font-display:swap;src:url(/assets/fonts/fraunces.woff2) format('woff2')}"
     "@font-face{font-family:Fraunces;font-style:italic;font-weight:100 900;font-display:swap;src:url(/assets/fonts/fraunces-italic.woff2) format('woff2')}")
 css=OUT+'/assets/css/site.css';wr(css,FF+rd(css))
-PRE='<link rel="preload" href="/assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>'
+PRE='<link rel="preload" href="/assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/fraunces-italic.woff2" as="font" type="font/woff2" crossorigin>'
 htmls=[p for p in glob.glob(OUT+'/*.html') if not p.endswith('AIskp.html')]
 for p in htmls:
     t=rd(p)
@@ -34,7 +34,11 @@ for p in htmls:
     t=rd(p);tags=re.findall(r'<script src="/assets/js/([\w.-]+\.js)\?v=\d+" defer></script>',t)
     if len(tags)<2:continue
     name='app-'+os.path.basename(p)[:-5]+'.js'
-    wr(OUT+'/assets/js/'+name,';\n'.join(rd(OUT+'/assets/js/'+n) for n in tags)+';\n')
+    LATE={'heroorb.js','orbit.js','lectures.js','sphere.js','home.js'}
+    def _w(n):
+        c=rd(OUT+'/assets/js/'+n)
+        return ("(window.requestIdleCallback||function(f){setTimeout(f,120)})(function(){"+c+"\n},{timeout:1800});") if n in LATE else c
+    wr(OUT+'/assets/js/'+name,';\n'.join(_w(n) for n in tags)+';\n')
     first=True
     def rep(m):
         global first

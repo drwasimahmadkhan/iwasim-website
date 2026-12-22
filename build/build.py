@@ -123,7 +123,7 @@ home=home.replace('<section class="blk band" id="proof"',quick+'<section class="
 # --- hero centrepiece: animated canvas instead of the neural-network picture
 _m=re.search(r'<img class="man lt"[^>]*>\s*<img class="man dk"[^>]*>',home)
 assert _m,'hero picture not found'
-home=home.replace(_m.group(0),'<canvas class="man orbcv" width="640" height="640" aria-hidden="true"></canvas>',1)
+home=home.replace(_m.group(0),'<canvas class="man orbcv" width="420" height="420" aria-hidden="true"></canvas>',1)
 # --- four ways in: cards
 _w=re.search(r'<div class="ways rv">.*?</div>\s*</div></section>',home,re.S)
 assert _w,'ways block not found'

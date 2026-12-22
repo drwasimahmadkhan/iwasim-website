@@ -22,7 +22,7 @@ function inner(k,x,W,H){
   return '<div class="pn glass" style="width:'+W+'px;height:'+H+'px;'+hz+'"><div class="ct"><i class="'+x[0]+'">'+CHAT+'</i><b style="top:'+(H/2-21)+'px">'+esc(x[1])+'</b><small style="top:'+(H/2+4)+'px">'+esc(x[2])+'</small></div></div>'}
  if(k==='tile')return '<div class="pn tile" style="width:'+W+'px;height:'+H+'px;background-image:url('+IMG[x]+');background-position:'+(x==='n'?'50% 50%':'50% 30%')+'"></div>';
  return '<div class="pn '+k+'" style="width:'+W+'px;height:'+H+'px"></div>'}
-var R=339,MAXSTEP=3.4,SPEED=360/46,rad=Math.PI/180;
+var R=339,MAXSTEP=(window.innerWidth<700?8:3.4),SPEED=360/46,rad=Math.PI/180;
 var path=document.createElement('div');path.className='path';
 path.style.cssText='width:'+2*(R+3)+'px;height:'+2*(R+3)+'px;left:'+-(R+3)+'px;top:'+-(R+3)+'px;transform:translateY(-52px) rotateX(90deg)';
 spin.parentNode.insertBefore(path,spin);
@@ -37,7 +37,7 @@ function place(a){spin.style.transform='rotateY('+a.toFixed(2)+'deg)';
 place(0);
 if(reduce){root.classList.add('still');return}
 var raf=0,t0=0,off=0,vis=true,hid=false;
-function f(now){if(!t0)t0=now-off;off=now-t0;place(off/1000*SPEED);raf=requestAnimationFrame(f)}
+var lastF=0;function f(now){raf=requestAnimationFrame(f);if(now-lastF<33)return;lastF=now;if(!t0)t0=now-off;off=now-t0;place(off/1000*SPEED)}
 function run(){if(!raf&&vis&&!hid){t0=0;raf=requestAnimationFrame(f)}}
 function stop(){if(raf){cancelAnimationFrame(raf);raf=0}}
 if('IntersectionObserver' in window)new IntersectionObserver(function(e){vis=e[0].isIntersecting;vis?run():stop()}).observe(root);

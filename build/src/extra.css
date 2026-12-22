@@ -520,8 +520,8 @@ section.blk+section.blk{border-top:0}
 .oh .sub{font-weight:500;letter-spacing:0;font-size:17px;line-height:1.5}
 .oh-cta{justify-content:flex-start}
 @keyframes oh-rise{from{opacity:0;translate:0 10px}to{opacity:1;translate:0 0}}
-.oh .h1 .l1{animation-duration:1.4s}.oh .h1 .l2{animation-duration:1.4s;animation-delay:.4s}
-.oh .sub,.oh-cta{animation-duration:1.4s;animation-delay:.8s}
+.oh .h1 .l1{animation-duration:.6s}.oh .h1 .l2{animation-duration:.6s;animation-delay:.1s}
+.oh .sub,.oh-cta{animation-duration:.7s;animation-delay:.2s}
 @media (min-width:1100px){
  .oh{height:calc(800px*var(--oh-s))}
  .oh .h1{left:130px;right:auto;top:250px;width:640px;text-align:left}
@@ -542,7 +542,7 @@ section.blk+section.blk{border-top:0}
 /* no hover lifts, slow & heavy only */
 .btn:hover,.btn.pri:hover,.wc:hover,.lrc:hover,.lc:hover,.bt:hover,.tz:hover{transform:none!important;translate:none!important}
 .btn{transition:background-color .5s ease,color .5s ease,border-color .5s ease,box-shadow .5s ease}
-.rv{transform:none!important;opacity:0;transition:opacity 1.2s ease}
+.rv{transform:none!important;opacity:0;transition:opacity .6s ease}
 .rv.in{opacity:1}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transition:none}}
 /* talent banner + faq */
@@ -573,3 +573,7 @@ section.blk+section.blk{border-top:0}
 :root:not([data-theme=dark]) .ot-lb{color:#3a1f10;opacity:1!important}
 :root:not([data-theme=dark]) .ot-node.on .ot-ic{background:linear-gradient(135deg,#9c5f38,#3a1f10);border-color:#3a1f10}
 :root:not([data-theme=dark]) .ot-node.on .ot-ic svg{stroke:#fff!important}
+
+.fg h3{font:800 11px var(--body);letter-spacing:.2em!important;color:var(--acc);margin:0 0 14px;text-transform:none}
+/* first content below the hero must not wait for a scroll-reveal (keeps LCP early) */
+#proof .rv,#proof.rv{opacity:1!important;transition:none!important}
