@@ -89,6 +89,7 @@ jobs:
       - name: Split out the Attention hub
         run: |
           mkdir -p attn && mv out/Attention/* attn/ && rmdir out/Attention
+          find attn site out -type f -empty -print -delete
           mv out site && mkdir out
           echo "ATTN_DIR=${FTP_DIR%/}/Attention/" >> "$GITHUB_ENV"
         env:
