@@ -81,3 +81,29 @@ for _f in _g.glob(f'{OUT}/*.html'):
     _t=open(_f).read()
     if '<h4>' in _t:
         open(_f,'w').write(_t.replace('<h4>','<h3>').replace('</h4>','</h3>'))
+
+
+# ---- unslop pass (credit: unslop by @heydamir, CC BY 4.0) ----
+import glob as _g,re as _r
+for _f in _g.glob(OUT+'/*.html'):
+    if _f.endswith('AIskp.html'): continue
+    _h=open(_f).read()
+    _h=_r.sub(r'<span class="grad">(.*?)</span>',r'\1',_h)
+    def _dot(m):
+        t=m.group(2)
+        return m.group(1)+(t[:-1] if t.endswith('.') and not t.endswith('..') else t)+m.group(3)
+    _h=_r.sub(r'(<h[12][^>]*>(?:(?!</h[12]>).)*?)(?=</h[12]>)',lambda m:_r.sub(r'\.(?=\s*(?:</span>)*$)','',m.group(1)),_h,flags=_r.S)
+    _h=_r.sub(r'(<span class="eyebrow"[^>]*>)([^<]+)(</span>)',lambda m:m.group(1)+((m.group(2)[:1]+m.group(2)[1:].lower()) if m.group(2).isupper() else m.group(2))+m.group(3),_h)
+    _h=_r.sub(r'(<h3>)(EXPLORE|LEARN FREE|CONNECT)(</h3>)',lambda m:m.group(1)+m.group(2)[:1]+m.group(2)[1:].lower()+m.group(3),_h)
+    if _f.endswith('index.html') and 'unslop' not in _h:
+        _h=_h.replace('<body','<!-- design pass: unslop by @heydamir (CC BY 4.0) -->\n<body',1)
+    _h=_h.replace('Problems i solve','Problems I solve').replace('Write to dr. wasim ahmad khan','Write to Dr. Wasim Ahmad Khan')
+    open(_f,'w').write(_h)
+for _f in _g.glob(OUT+'/assets/css/*.css'):
+    _c=open(_f).read()
+    _c=_r.sub(r'font:(?:700|800|900) ','font:600 ',_c)
+    _c=_r.sub(r'font-weight:(?:700|800|900)','font-weight:600',_c)
+    _c=_r.sub(r'text-transform:uppercase;?','',_c)
+    _c=_r.sub(r'letter-spacing:\.\d+em','letter-spacing:0',_c)
+    _c+=open('/home/claude/build/src/unslop.css').read()
+    open(_f,'w').write(_c)

@@ -3,7 +3,7 @@
 'use strict';
 var W=window.WK,el=W.el,grid=document.getElementById('lec-grid')||document.getElementById('lec-home');if(!grid)return;
 var limit=+grid.getAttribute('data-limit')||0,all=[],tag='';
-var POOL=['ai-lectures','ai-lectures2','ai-workshop','ai-stage','ai-talent','ai-puzzle','hall','ai-brain','ai-robot'];
+var POOL=['hall','group','board','slide','present','talk','audience'];
 function pic(n,k){var h=0;for(var i=0;i<(n||'').length;i++)h=(h*31+n.charCodeAt(i))>>>0;return '/assets/images/'+POOL[(h+(k||0))%POOL.length]+'.webp'}
 function when(d){if(!d)return '';var p=d.split('-');var x=new Date(+p[0],+p[1]-1,+p[2]);return isNaN(x)?'':x.toLocaleDateString(undefined,{year:'numeric',month:'short',day:'numeric'})}
 function mb(n){return n>=1048576?(n/1048576).toFixed(1)+' MB':Math.max(1,Math.round(n/1024))+' KB'}

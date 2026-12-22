@@ -1,0 +1,23 @@
+
+/* unslop pass: flat surfaces, one accent, quiet labels. unslop by @heydamir (CC BY 4.0) */
+.eyebrow,.mo small,.row i,.wt-card .eyebrow,.lh .eyebrow,.lrc.cta .eyebrow{background:none!important;color:var(--acc)!important;padding:0!important;border-radius:0!important;font:500 14px/1.4 var(--body)!important;letter-spacing:0!important}
+.lh .eyebrow,.wt-card .eyebrow,.lrc.cta .eyebrow{color:#f1d8bb!important}
+.grad{background:none!important;-webkit-text-fill-color:currentColor!important;color:inherit!important}
+.oh .h1 .l2{font-style:normal!important;color:var(--acc)}
+.btn.pri,:root[data-theme="dark"] .btn.pri{background:var(--acc)!important;color:#fff!important;box-shadow:none!important}
+:root[data-theme="dark"] .btn.pri{color:#2a1810!important}
+.btn.pri:hover{background:var(--acc2)!important}
+.lri b,.lcb .mt,.wt-mode span{border-radius:6px!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.lri b{background:rgba(42,24,16,.78)!important;font-weight:500!important}
+.card,.lrc,.qa-c,.faq details,.pn,.glass{box-shadow:none!important;border:1px solid var(--line)}
+.lrc,.card{border-radius:12px!important}
+h1,h2,h3,.h1{font-weight:500!important}
+.tz .eyebrow{color:#f1d8bb!important}
+.tz{background:#5a3020!important;box-shadow:none!important}
+.btn,.btn.ghost,.btn.sec,.panel,.nav,.bar,header,.ot-card,.pn,.lrb,.rl,.faq details,.card,.lrc,.qa-c{box-shadow:none!important}
+.tz .btn{background:#f7ede4!important;color:#2a1810!important}
+.wc,.lc,.mo,.tile,.float,.frame,.soft,.tog,.top,.burger,.fab,.go,.sc,.seg,.cs-btn,.lrc .lri,.wcs .wc{box-shadow:none!important;filter:none!important}
+.wc,.lrc{border:1px solid var(--line)}
+.brand i{font-style:normal!important}
+.wc .go,.wc .n,.lc .n,.ot-node.on .ot-ic{background:var(--acc)!important}
+.tz{background-image:none!important}

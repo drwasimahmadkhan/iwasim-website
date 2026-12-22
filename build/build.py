@@ -65,11 +65,11 @@ quick='<section class="blk qa" id="start" aria-label="Where to go"><div class="w
 for _i,(_h_,_k,_t,_d,_c) in enumerate(_qa):
     quick+='<a class="qa-c rv %s" href="%s" style="transition-delay:%.2fs">%s<span class="qa-t"><b>%s</b><small>%s</small></span><span class="qa-go" aria-hidden="true">\u2192</span></a>'%(_c,_h_,_i*.06,_ic(_k),_t,_d)
 quick+='</div></div></section>\n'
-_LR=[('/Attention/','ai-brain','Learning hub','Attention is all you need','A visual guide to the transformer paper.',[('Open hub','/Attention/',0)]),
- ('/ai/ml','ai-robot','Slide deck','Modern AI Engineering','Agents, RAG and ML in short, clear steps.',[('Open deck','/ai/ml',0)]),
- ('/ai/r','ai-puzzle','Workshop','R programming','From R basics to statistics and graphics.',[('Open page','/ai/r',0),('Notebook','/ai/r.ipynb',1)]),
- ('/ai/ethics_ai','ai-talent','Slides','Ethics of AI','Fairness, risk and responsible use.',[('Open slides','/ai/ethics_ai',0)]),
- ('/AIskp','ai-stage','Talk','AI unleashed','From using AI to building with it.',[('Open talk','/AIskp',0)])]
+_LR=[('/Attention/','board','Learning hub','Attention is all you need','A visual guide to the transformer paper.',[('Open hub','/Attention/',0)]),
+ ('/ai/ml','slide','Slide deck','Modern AI Engineering','Agents, RAG and ML in short, clear steps.',[('Open deck','/ai/ml',0)]),
+ ('/ai/r','hall','Workshop','R programming','From R basics to statistics and graphics.',[('Open page','/ai/r',0),('Notebook','/ai/r.ipynb',1)]),
+ ('/ai/ethics_ai','group','Slides','Ethics of AI','Fairness, risk and responsible use.',[('Open slides','/ai/ethics_ai',0)]),
+ ('/AIskp','present','Talk','AI unleashed','From using AI to building with it.',[('Open talk','/AIskp',0)])]
 learn='<section class="blk band" id="learn" style="padding-top:60px"><div class="wrap"><div class="sec-h rv"><span class="eyebrow" style="--cl:var(--s2);--cd:var(--s2-d)">LEARN FREE</span><h2>Guides, decks <span class="grad">and notebooks.</span></h2></div><div class="lrn">'
 for _i,(_u,_im,_tg,_t,_d,_bt) in enumerate(_LR):
     learn+='<article class="lrc rv" style="transition-delay:%.2fs"><a class="lri" href="%s" tabindex="-1" aria-hidden="true"><img src="/assets/images/%s.webp" alt="" width="1000" height="563" loading="lazy" decoding="async"><b>%s</b></a><div class="lrb"><h3>%s</h3><p>%s</p><div class="lra">'%(_i*.07,_u,_im,_tg,_t,_d)
@@ -263,7 +263,7 @@ admin_main='''<main id="admin"><section class="blk" style="padding-top:128px"><d
 lectures_main='''<main id="lectures"><section class="blk lp"><div class="wrap">
   <div class="lh rv"><div><span class="eyebrow">SLIDES</span><h1>Lectures &amp; <span class="grad">slides.</span></h1><p>Slides from every talk, free to view and download.</p>
    <div class="lh-c"><span class="lh-n" id="lh-n" role="status">Loading</span><a class="btn soft sm" href="/#learn">Free notes</a><a class="btn soft sm" href="/#contact">Invite me to speak</a></div></div>
-   <div class="lh-m" aria-hidden="true"><img src="/assets/images/hall.webp" alt="" width="1100" height="828"><img src="/assets/images/ai-lectures.webp" alt="" width="1000" height="562"><img src="/assets/images/ai-stage.webp" alt="" width="1000" height="562"></div></div>
+   <div class="lh-m" aria-hidden="true"><img src="/assets/images/hall.webp" alt="" width="1100" height="828"><img src="/assets/images/group.webp" alt="" width="1100" height="825"><img src="/assets/images/present.webp" alt="" width="828" height="1100"></div></div>
   <div class="panel" style="padding:22px"><div class="lbar"><label>SEARCH<input id="lec-q" maxlength="80" placeholder="Title, topic, venue"></label><div class="sugg" id="lec-tags" aria-label="Filter by topic" style="margin-top:0"></div></div></div>
   <div class="cnt" id="lec-count" role="status"></div>
   <div class="lgrid" id="lec-grid"><div class="empty">Loading…</div></div>

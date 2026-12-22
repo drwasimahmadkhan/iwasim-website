@@ -29,3 +29,6 @@ A push to `main` that passes then deploys `site` to cPanel over FTPS, in the `pr
 One-time setup in GitHub: Settings > Secrets and variables > Actions, add `FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD` and `FTP_DIR` (for example `/public_html/`). Use a dedicated cPanel FTP account limited to the web root. For a manual approval before each deploy, add required reviewers to the `production` environment (Settings > Environments).
 
 The deploy skips server-only files (`api/config.php`, `api/storage`, `data`, `talent-data`, `.well-known`, mail and secret files), so they are never overwritten. `dist/` is a snapshot; the pipeline builds fresh.
+
+## Credits
+Design pass guided by [unslop](https://github.com/heydamir/unslop) by @heydamir (CC BY 4.0).
