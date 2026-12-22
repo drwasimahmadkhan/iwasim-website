@@ -287,6 +287,7 @@ for f in ['site.js','home.js','talent.js','admin.js','lectures.js','hero.js','he
 # untouched decks
 shutil.copy('/home/claude/site_src/AIskp.html',f'{OUT}/AIskp.html');shutil.copytree('/home/claude/site_src/ai',f'{OUT}/ai',dirs_exist_ok=True)
 shutil.copy('/home/claude/hardened/inquire.php',f'{OUT}/inquire.php')
+for _f in ('hc-lib.php','human-check.php'): shutil.copy('/home/claude/hardened/'+_f,f'{OUT}/'+_f)
 # api
 for f in os.listdir('/home/claude/backend/api'):
     p='/home/claude/backend/api/'+f

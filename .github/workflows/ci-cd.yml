@@ -115,8 +115,6 @@ jobs:
             .well-known/**
             cgi-bin/**
             lib/**
-            hc-lib.php
-            human-check.php
             gas-mail.php
             mail-config.php
             .hc_secret
