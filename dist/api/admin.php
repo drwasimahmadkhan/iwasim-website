@@ -1,0 +1,36 @@
+<?php
+require __DIR__ . '/_bootstrap.php';
+check_origin();
+$tok = $_SERVER['HTTP_X_ADMIN_TOKEN'] ?? '';
+if ($tok === '' || !hash_equals($CFG['admin_token'], $tok)) { sec_log('admin login failed'); rate_limit('adminfail', 10, 900); usleep(400000); fail(401, 'Unauthorized'); }
+$action = $_GET['action'] ?? ''; $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
+if ($method === 'GET' && $action === 'export') {   // backup: everything except the secret key hashes
+  $rows = db()->query('SELECT id,status,name,email,headline,level,avail,location,mode,skills,education,about,linkedin,site,created,updated FROM profiles ORDER BY created')->fetchAll();
+  $msgs = db()->query('SELECT id,profile_id,from_name,company,from_email,role,body,created FROM messages ORDER BY created')->fetchAll();
+  sec_log('admin export'); out(['exported'=>time(),'profiles'=>$rows,'messages'=>$msgs]);
+}
+
+if ($method === 'GET' && $action === 'list') {
+  $f = $_GET['status'] ?? 'pending';
+  $q = "SELECT p.id,p.name,p.email,p.headline,p.level,p.avail,p.location,p.mode,p.skills,p.education,p.about,p.linkedin,p.site,p.status,p.created,p.updated,
+        (SELECT COUNT(*) FROM messages m WHERE m.profile_id=p.id) AS msgs FROM profiles p";
+  $args = [];
+  if (in_array($f, ['pending','approved','rejected'], true)) { $q .= ' WHERE p.status=?'; $args[] = $f; }
+  $st = db()->prepare($q . ' ORDER BY p.created DESC LIMIT 300'); $st->execute($args);
+  $rows = $st->fetchAll(); foreach ($rows as &$r) { $r['skills'] = json_decode($r['skills'] ?: '[]', true) ?: []; $r['msgs'] = (int)$r['msgs']; }
+  $c = db()->query("SELECT status, COUNT(*) n FROM profiles GROUP BY status")->fetchAll(PDO::FETCH_KEY_PAIR);
+  out(['profiles'=>$rows,'counts'=>['pending'=>(int)($c['pending']??0),'approved'=>(int)($c['approved']??0),'rejected'=>(int)($c['rejected']??0)]]);
+}
+if ($method === 'POST') {
+  $j = body(); $id = s($j['id']??'',32);
+  $st = db()->prepare('SELECT id,name,email,status FROM profiles WHERE id=?'); $st->execute([$id]); $p = $st->fetch();
+  if (!$p) fail(404, 'Profile not found');
+  if ($action === 'approve') { sec_log('approve ' . $id);
+    db()->prepare("UPDATE profiles SET status='approved' WHERE id=?")->execute([$id]);
+    if ($p['status'] !== 'approved') send_mail($p['email'], 'Your profile is now live', "Hello {$p['name']},\n\nYour profile has been approved and recruiters can now find you. If a recruiter writes to you, the message will arrive by email.\n\n" . $CFG['site_name'] . "\n");
+    out(['ok'=>true]);
+  }
+  if ($action === 'reject') { db()->prepare("UPDATE profiles SET status='rejected' WHERE id=?")->execute([$id]); out(['ok'=>true]); }
+  if ($action === 'delete') { sec_log('delete ' . $id); in_tx(function () use ($id) { db()->prepare('DELETE FROM messages WHERE profile_id=?')->execute([$id]); db()->prepare('DELETE FROM profiles WHERE id=?')->execute([$id]); }); out(['ok'=>true]); }
+}
+fail(404, 'Unknown action');

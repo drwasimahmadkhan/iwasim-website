@@ -1,0 +1,11 @@
+config.php
+.env*
+*.sqlite*
+*.bak*
+mail-config.php
+gas-mail.php
+.hc_secret
+talent-data/
+data/
+*.zip
+__pycache__/

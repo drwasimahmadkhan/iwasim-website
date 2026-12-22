@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /talent-admin
+Disallow: /data/
+
+Sitemap: https://iwasim.com/sitemap.xml

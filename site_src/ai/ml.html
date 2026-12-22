@@ -1,0 +1,627 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f7f9ff">
+<title>Modern AI Engineering — 2025–2027</title>
+<style>
+:root{
+ --bg:#f6f8fc;--paper:#fff;--ink:#14213d;--muted:#596780;--line:#dfe6f1;
+ --blue:#2457d6;--cyan:#087e8b;--violet:#6941c6;--orange:#c66a14;
+ --green:#16845b;--red:#c33c54;--softblue:#eaf0ff;--softcyan:#e6f7f7;
+ --softviolet:#f0ebff;--softorange:#fff2e4;--shadow:0 18px 55px rgba(30,55,100,.10);
+}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+button{font:inherit}
+.deck{height:100dvh;width:100%;position:relative;overflow:hidden;background:
+ radial-gradient(circle at 8% 12%,rgba(36,87,214,.07),transparent 25%),
+ radial-gradient(circle at 92% 88%,rgba(8,126,139,.07),transparent 28%),var(--bg)}
+.slide{position:absolute;inset:0;padding:clamp(22px,4.2vw,64px) clamp(18px,6vw,90px) 100px;overflow-y:auto;opacity:0;transform:translateX(34px) scale(.99);pointer-events:none;transition:opacity .42s ease,transform .52s cubic-bezier(.2,.75,.25,1);display:flex;flex-direction:column;justify-content:center}
+.slide.active{opacity:1;transform:translateX(0) scale(1);pointer-events:auto}
+.slide.exit-left{transform:translateX(-34px) scale(.99)}
+.kicker{font-size:.74rem;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:var(--blue);display:flex;align-items:center;gap:10px;margin-bottom:15px}
+.kicker:before{content:"";width:27px;height:3px;border-radius:4px;background:linear-gradient(90deg,var(--blue),var(--cyan))}
+h1,h2,h3,p{margin-top:0}
+h1{font-size:clamp(2.5rem,7.3vw,6.5rem);line-height:.98;letter-spacing:-.055em;max-width:1050px;margin-bottom:22px}
+h2{font-size:clamp(2rem,4.6vw,4.1rem);letter-spacing:-.045em;line-height:1.04;margin-bottom:18px}
+h3{font-size:clamp(1rem,1.6vw,1.25rem);margin-bottom:9px;letter-spacing:-.02em}
+p{font-size:clamp(.98rem,1.35vw,1.18rem);line-height:1.55;color:var(--muted);max-width:900px}
+.lead{font-size:clamp(1.12rem,2vw,1.55rem);line-height:1.45;max-width:900px}
+.sub{color:var(--muted);font-size:clamp(.9rem,1.2vw,1.08rem)}
+.grad{background:linear-gradient(100deg,var(--blue),var(--cyan) 58%,var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.pill{display:inline-flex;align-items:center;border:1px solid #d6e0f3;background:#fff;border-radius:999px;padding:8px 13px;font-size:.82rem;font-weight:700;color:#35496f;margin:4px 5px 4px 0}
+.row{display:flex;gap:14px;flex-wrap:wrap;align-items:stretch}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px}
+.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card{background:rgba(255,255,255,.94);border:1px solid var(--line);border-radius:20px;padding:clamp(15px,2vw,23px);box-shadow:0 8px 28px rgba(35,58,100,.045);min-width:0}
+.card p{font-size:.94rem;margin-bottom:0}
+.card.blue{background:var(--softblue);border-color:#d8e2ff}
+.card.cyan{background:var(--softcyan);border-color:#cdeced}
+.card.violet{background:var(--softviolet);border-color:#e0d7ff}
+.card.orange{background:var(--softorange);border-color:#f5dfc6}
+.card.green{background:#e9f7f0;border-color:#d1eddf}
+.tag{font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;font-weight:800;color:var(--blue);margin-bottom:9px}
+.big{font-size:clamp(2rem,4vw,3.6rem);font-weight:850;letter-spacing:-.06em;line-height:1}
+ul.clean{padding-left:1.15rem;margin:8px 0;color:var(--muted);line-height:1.65}
+li{padding:2px 0}
+strong{color:var(--ink)}
+.callout{border-left:4px solid var(--cyan);background:#edf8f8;border-radius:0 14px 14px 0;padding:14px 18px;color:#315467;margin-top:16px;line-height:1.5}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:15px}
+.compare>div{border-radius:17px;padding:18px;border:1px solid var(--line);background:#fff}
+.compare .old{background:#f2f4f8}.compare .new{background:#edf7f5;border-color:#cce9e2}
+.label{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;font-weight:850;color:var(--muted);margin-bottom:8px}
+.flow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:16px 0}
+.step{background:#fff;border:1px solid #dce4f2;border-radius:13px;padding:12px 14px;font-weight:750;min-width:110px;text-align:center;box-shadow:0 5px 15px rgba(30,50,90,.04)}
+.arrow{color:var(--blue);font-weight:900;font-size:1.25rem}
+table{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;font-size:clamp(.78rem,1vw,.94rem);margin-top:14px}
+th{background:#edf2fc;color:#243b68;text-align:left;font-size:.75rem;text-transform:uppercase;letter-spacing:.06em}
+th,td{padding:11px 13px;border-bottom:1px solid #e9edf4;vertical-align:top;line-height:1.4}
+tr:last-child td{border-bottom:0}
+td{color:var(--muted)}td strong{color:var(--ink)}
+.metric{display:flex;gap:12px;align-items:flex-start;margin:10px 0}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--blue);margin-top:7px;flex:none}
+.quote{font-size:clamp(1.4rem,3vw,2.5rem);font-weight:750;letter-spacing:-.035em;line-height:1.25;max-width:950px}
+.footer{position:fixed;bottom:0;left:0;right:0;height:68px;padding:10px clamp(14px,3vw,42px);display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.86);backdrop-filter:blur(16px);border-top:1px solid #e4e9f2;z-index:20}
+.progress{height:5px;background:#e5eaf3;border-radius:8px;flex:1;overflow:hidden}
+.progress>span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--cyan));transition:width .3s}
+.ctrl{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:12px;padding:9px 13px;font-weight:750;cursor:pointer}
+.ctrl.primary{background:var(--blue);color:#fff;border-color:var(--blue)}
+.ctrl:disabled{opacity:.35;cursor:not-allowed}
+.counter{font-variant-numeric:tabular-nums;color:var(--muted);font-size:.82rem;min-width:55px;text-align:center}
+.hint{font-size:.75rem;color:#748099;white-space:nowrap}
+.bars{display:flex;align-items:end;gap:10px;height:145px;margin:18px 0 6px}
+.bar{flex:1;min-width:24px;border-radius:9px 9px 3px 3px;background:linear-gradient(180deg,#5b83eb,#2b59ce);position:relative;animation:grow .9s ease both;transform-origin:bottom}
+.bar:nth-child(2n){background:linear-gradient(180deg,#40b7bd,#087e8b)}
+.bar span{position:absolute;bottom:-27px;left:50%;transform:translateX(-50%);font-size:.72rem;color:var(--muted);white-space:nowrap}
+@keyframes grow{from{transform:scaleY(.05)}to{transform:scaleY(1)}}
+.reveal{animation:rise .65s both}
+@keyframes rise{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+.pulse{animation:pulse 2.4s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(36,87,214,.13)}50%{box-shadow:0 0 0 12px rgba(36,87,214,0)}}
+.note{font-size:.78rem;color:#7a859a;margin-top:12px}
+kbd{background:#eef1f7;border:1px solid #dce2ed;border-radius:6px;padding:2px 6px;font-size:.8em}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+.endmark{font-size:.8rem;color:#71809b;margin-top:24px}
+@media(max-width:760px){
+ .slide{padding:24px 17px 90px;justify-content:flex-start;padding-top:28px}
+ .slide.cover{justify-content:center}
+ .grid,.grid.three,.grid.four{grid-template-columns:1fr}
+ .compare{grid-template-columns:1fr}
+ .flow{gap:6px}
+ .step{min-width:0;flex:1 1 40%;font-size:.83rem;padding:10px}
+ .arrow{display:none}
+ table{font-size:.77rem}
+ th,td{padding:9px 8px}
+ .footer{height:62px;gap:7px}
+ .hint{display:none}
+ .ctrl{padding:9px 11px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* step-by-step focus mode */
+.slide [data-u]{transition:opacity .55s ease,transform .55s cubic-bezier(.2,.8,.25,1),filter .45s ease,box-shadow .45s ease,background .45s ease}
+.slide [data-u].u-hidden{opacity:0;transform:translateY(26px) scale(.97);pointer-events:none}
+.slide [data-u].u-shown{opacity:.32;filter:saturate(.55)}
+.slide [data-u].u-focus{opacity:1;filter:none}
+.slide .card[data-u].u-focus,.slide .compare>div[data-u].u-focus{transform:translateY(-3px) scale(1.018);box-shadow:0 0 0 3px rgba(36,87,214,.55),0 22px 50px rgba(36,87,214,.18)}
+.slide .step[data-u].u-focus{transform:scale(1.07);box-shadow:0 0 0 3px rgba(36,87,214,.55),0 14px 30px rgba(36,87,214,.2)}
+.slide tr[data-u].u-focus td{background:#eaf0ff;color:var(--ink)}
+.slide tr[data-u].u-hidden{transform:none}
+.slide p[data-u].u-focus,.slide .callout[data-u].u-focus,.slide .row[data-u].u-focus,.slide .quote[data-u].u-focus{transform:none}
+.slide .callout[data-u].u-focus{box-shadow:0 0 0 3px rgba(8,126,139,.45)}
+.stepdots{display:flex;gap:5px;align-items:center;margin:0 4px}
+.stepdots i{width:8px;height:8px;border-radius:50%;background:#cfd8e8;transition:all .3s}
+.stepdots i.on{background:var(--blue);transform:scale(1.25)}
+.stepdots i.done{background:#8fa8e8}
+@media(max-width:760px){.stepdots{display:none}}
+@media(prefers-reduced-motion:reduce){.slide [data-u]{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="deck" id="deck">
+<section class="slide cover active">
+ <div class="kicker">Advanced technical briefing · December 2026</div>
+ <h1>Modern <span class="grad">AI Engineering</span></h1>
+ <p class="lead">From Machine Learning and RAG to Agentic Systems, Software Factories and the engineering patterns shaping 2025–2027.</p>
+ <div class="row" style="margin-top:20px"><span class="pill">Advanced concepts</span><span class="pill">Practical decisions</span><span class="pill">Tools & architecture</span><span class="pill">2027 outlook</span></div>
+ <div class="card blue" style="max-width:700px;margin-top:28px">
+  <div class="tag">The central question</div>
+  <div class="quote">How do we build AI systems that can <span class="grad">reason, retrieve, act, verify and improve</span> — reliably?</div>
+ </div>
+ <div class="endmark">A one-hour, story-led technical masterclass · Use ← → or the buttons to navigate</div>
+</section>
+
+<section class="slide">
+ <div class="kicker">01 · The industry shift</div><h2>We are moving from <span class="grad">AI features</span> to AI systems.</h2>
+ <p class="lead">The change is not simply “models got smarter.” The engineering around the model is becoming the product.</p>
+ <div class="compare">
+  <div class="old"><div class="label">Earlier pattern · 2020–2023</div><h3>Build a model or chatbot</h3><ul class="clean"><li>Train or call one model</li><li>Send one prompt</li><li>Receive one answer</li><li>Human performs the next action</li></ul></div>
+  <div class="new"><div class="label">Current direction · 2025–2027</div><h3>Engineer a capable system</h3><ul class="clean"><li>Model + tools + memory + data</li><li>Plan and execute multiple steps</li><li>Observe, evaluate and recover</li><li>Humans supervise critical decisions</li></ul></div>
+ </div>
+ <div class="callout"><strong>Core message:</strong> Model capability matters. But context, tools, workflow design, evaluations, security and operational controls determine whether the system works in the real world.</div>
+</section>
+
+<section class="slide">
+ <div class="kicker">02 · One mental model</div><h2>Think in <span class="grad">layers</span>, not product names.</h2>
+ <div class="grid three">
+  <div class="card blue"><div class="big">01</div><h3>Intelligence</h3><p>Foundation models, ML models, embeddings and reasoning.</p></div>
+  <div class="card cyan"><div class="big">02</div><h3>Knowledge</h3><p>Documents, databases, retrieval, memory and knowledge graphs.</p></div>
+  <div class="card violet"><div class="big">03</div><h3>Action</h3><p>Tools, APIs, agents, workflows and external systems.</p></div>
+  <div class="card orange"><div class="big">04</div><h3>Control</h3><p>Orchestration, state, permissions, guardrails and human approval.</p></div>
+  <div class="card green"><div class="big">05</div><h3>Quality</h3><p>Evaluation, testing, observability, monitoring and feedback.</p></div>
+  <div class="card"><div class="big">06</div><h3>Operations</h3><p>Serving, scaling, cost, latency, deployment and governance.</p></div>
+ </div>
+ <p class="note">A production AI system is a stack of cooperating components. The LLM is one component—not the whole architecture.</p>
+</section>
+
+<section class="slide">
+ <div class="kicker">03 · Agentic AI</div><h2>From answering a question to <span class="grad">finishing a task</span>.</h2>
+ <div class="compare">
+  <div class="old"><div class="label">Chatbot</div><h3>“Here is how you can do it.”</h3><p>Generates an answer. A person copies it, opens tools and performs the work.</p></div>
+  <div class="new"><div class="label">Agentic system</div><h3>“I will do it, then show you the result.”</h3><p>Interprets the goal, selects tools, performs actions, checks outcomes and escalates when needed.</p></div>
+ </div>
+ <div class="flow"><div class="step">Goal</div><div class="arrow">→</div><div class="step">Plan</div><div class="arrow">→</div><div class="step">Tool call</div><div class="arrow">→</div><div class="step">Observe</div><div class="arrow">→</div><div class="step">Verify</div></div>
+ <div class="callout">An agent is not “an LLM with a fancy prompt.” It is a model operating inside a controlled loop with tools, state, feedback and an exit condition.</div>
+</section>
+
+<section class="slide">
+ <div class="kicker">04 · Agent architecture</div><h2>What makes an agent <span class="grad">useful</span>?</h2>
+ <div class="grid three">
+  <div class="card blue"><div class="tag">Brain</div><h3>Model</h3><p>Interprets instructions, reasons over context and selects next steps.</p></div>
+  <div class="card cyan"><div class="tag">Hands</div><h3>Tools</h3><p>APIs, browser, database, code execution, files and business systems.</p></div>
+  <div class="card violet"><div class="tag">Working memory</div><h3>State & memory</h3><p>Current task, prior observations, checkpoints and relevant history.</p></div>
+  <div class="card orange"><div class="tag">Direction</div><h3>Planning</h3><p>Breaks a goal into steps and chooses the next action.</p></div>
+  <div class="card green"><div class="tag">Feedback</div><h3>Evaluation</h3><p>Checks whether the action worked and whether the goal is met.</p></div>
+  <div class="card"><div class="tag">Boundaries</div><h3>Control</h3><p>Permissions, budgets, iteration limits, sandboxing and approvals.</p></div>
+ </div>
+ <p class="note">Memory is not the same as context. State is not automatically long-term memory. Keep these responsibilities distinct.</p>
+</section>
+
+<section class="slide">
+ <div class="kicker">05 · Agent patterns</div><h2>Choose the <span class="grad">control pattern</span> for the task.</h2>
+ <table><thead><tr><th>Pattern</th><th>How it behaves</th><th>Good fit</th><th>Watch out</th></tr></thead><tbody>
+ <tr><td><strong>ReAct</strong></td><td>Reason → act → observe → repeat</td><td>Tool use with uncertain outcomes</td><td>Unbounded loops and noisy observations</td></tr>
+ <tr><td><strong>Plan-and-execute</strong></td><td>Plan subtasks, then execute them</td><td>Multi-step tasks with a clear goal</td><td>Plans can become stale</td></tr>
+ <tr><td><strong>Reflection / critique</strong></td><td>Generate, inspect, revise</td><td>Code, analysis and quality-sensitive output</td><td>Self-critique is not independent proof</td></tr>
+ <tr><td><strong>Router</strong></td><td>Classify request and route to specialist</td><td>Multiple task types</td><td>Misrouting and ambiguous categories</td></tr>
+ <tr><td><strong>Multi-agent</strong></td><td>Specialists collaborate or hand off</td><td>Parallel or distinct expertise</td><td>Coordination cost and conflicting outputs</td></tr>
+ <tr><td><strong>Human-in-the-loop</strong></td><td>Pause for human decision</td><td>Payments, deployment, sensitive actions</td><td>Approval bottlenecks</td></tr>
+ </tbody></table>
+ <div class="callout"><strong>Selection rule:</strong> Start with a deterministic workflow. Add agent autonomy only where decisions genuinely need to adapt at runtime.</div>
+</section>
+
+<section class="slide">
+ <div class="kicker">06 · The agent loop</div><h2>Autonomy needs a <span class="grad">stopping rule</span>.</h2>
+ <div class="flow"><div class="step">Understand goal</div><div class="arrow">→</div><div class="step">Choose action</div><div class="arrow">→</div><div class="step">Execute</div><div class="arrow">→</div><div class="step">Observe</div><div class="arrow">→</div><div class="step">Evaluate</div></div>
+ <div class="grid">
+  <div class="card blue"><h3>Exit conditions</h3><ul class="clean"><li>Acceptance criteria satisfied</li><li>Required evidence obtained</li><li>Human approval received</li><li>Task is impossible or blocked</li></ul></div>
+  <div class="card orange"><h3>Hard limits</h3><ul class="clean"><li>Maximum iterations</li><li>Time and token budget</li><li>Tool-call limits</li><li>Cost ceiling and retry policy</li></ul></div>
+ </div>
+ <p class="quote" style="margin-top:20px">An infinite loop is not autonomy. It is <span style="color:var(--red)">uncontrolled execution</span>.</p>
+</section>
+
+<section class="slide">
+ <div class="kicker">07 · Multi-agent systems</div><h2>More agents do not automatically mean <span class="grad">more intelligence</span>.</h2>
+ <p>Imagine a small engineering team. The manager delegates work, specialists produce outputs, and a reviewer checks integration.</p>
+ <div class="grid three">
+  <div class="card blue"><h3>Planner</h3><p>Breaks the goal into tasks and assigns owners.</p></div>
+  <div class="card cyan"><h3>Researcher</h3><p>Finds evidence, requirements and constraints.</p></div>
+  <div class="card violet"><h3>Builder</h3><p>Implements the requested change.</p></div>
+  <div class="card orange"><h3>Tester</h3><p>Runs tests and reports failures.</p></div>
+  <div class="card green"><h3>Reviewer</h3><p>Checks correctness, security and quality.</p></div>
+  <div class="card"><h3>Coordinator</h3><p>Manages state, handoffs and final acceptance.</p></div>
+ </div>
+ <div class="callout"><strong>Use multi-agent when:</strong> tasks can be split cleanly, specialists need different tools, or work can happen in parallel. Avoid it when one well-designed agent is sufficient.</div>
+</section>
+
+<section class="slide">
+ <div class="kicker">08 · RAG evolution</div><h2>RAG evolved from <span class="grad">search + answer</span> to retrieval systems.</h2>
+ <div class="compare">
+  <div class="old"><div class="label">Naive RAG</div><h3>Retrieve top chunks → prompt LLM</h3><p>Often uses basic chunking, embeddings and vector similarity. Easy to start, but can miss exact terms, relationships or context.</p></div>
+  <div class="new"><div class="label">Modern RAG</div><h3>Prepare, retrieve, rank, fuse, answer</h3><p>Uses query rewriting, hybrid search, metadata, reranking, context compression, citations and evaluation.</p></div>
+ </div>
+ <div class="flow"><div class="step">Ingest</div><div class="arrow">→</div><div class="step">Chunk & index</div><div class="arrow">→</div><div class="step">Retrieve</div><div class="arrow">→</div><div class="step">Rerank</div><div class="arrow">→</div><div class="step">Generate</div></div>
+ <p class="note">RAG is an information retrieval architecture, not merely “upload a PDF to a chatbot.”</p>
+</section>
+
+<section class="slide">
+ <div class="kicker">09 · RAG patterns</div><h2>Which RAG pattern fits <span class="grad">which problem</span>?</h2>
+ <table><thead><tr><th>Pattern</th><th>What changes</th><th>Use when</th></tr></thead><tbody>
+ <tr><td><strong>Vector / dense</strong></td><td>Semantic similarity retrieval</td><td>Meaning matters more than exact wording</td></tr>
+ <tr><td><strong>Keyword / sparse</strong></td><td>Lexical matching such as BM25</td><td>IDs, names, codes and exact terminology</td></tr>
+ <tr><td><strong>Hybrid</strong></td><td>Combines sparse + dense results</td><td>Mixed natural language and technical terms</td></tr>
+ <tr><td><strong>GraphRAG</strong></td><td>Retrieves entities and relationships</td><td>Multi-hop questions and connected knowledge</td></tr>
+ <tr><td><strong>Agentic RAG</strong></td><td>Agent decides what and when to retrieve</td><td>Iterative research and multi-step questions</td></tr>
+ <tr><td><strong>Multimodal RAG</strong></td><td>Retrieves across text, image, audio or video</td><td>Scanned PDFs, charts, diagrams and media</td></tr>
+ <tr><td><strong>Corrective / adaptive</strong></td><td>Evaluates retrieval and retries or changes strategy</td><td>Uncertain or low-quality retrieval</td></tr>
+ </tbody></table>
+ <div class="callout">GraphRAG is not “a better vector database.” It changes the representation and retrieval of relationships. It can be more powerful—and more expensive to build and maintain.</div>
+</section>
+
+<section class="slide">
+ <div class="kicker">10 · Retrieval engineering</div><h2>Most RAG failures start <span class="grad">before generation</span>.</h2>
+ <div class="grid two">
+  <div class="card"><h3>Chunking</h3><p>Fixed-size is simple. Semantic or structure-aware chunking preserves meaning. Parent-child retrieval returns a small match with its larger context.</p></div>
+  <div class="card"><h3>Query transformation</h3><p>Rewrite vague questions, expand synonyms, generate multiple queries or use HyDE when useful.</p></div>
+  <div class="card"><h3>Ranking & fusion</h3><p>BM25 + vector search, Reciprocal Rank Fusion (RRF), then a reranker to prioritize useful evidence.</p></div>
+  <div class="card"><h3>Context control</h3><p>Metadata filters, deduplication, compression and token-aware selection reduce irrelevant context.</p></div>
+ </div>
+ <div class="callout"><strong>Practical order:</strong> inspect retrieval errors first. Tune chunking and retrieval before changing the LLM.</div>
+</section>
+
+<section class="slide">
+ <div class="kicker">11 · RAG evaluation</div><h2>“It gave a good answer once” is not an <span class="grad">evaluation strategy</span>.</h2>
+ <div class="grid three">
+  <div class="card blue"><h3>Retrieval</h3><p>Recall@K, Precision@K, MRR, NDCG. Did the right evidence appear, and how high was it ranked?</p></div>
+  <div class="card cyan"><h3>Generation</h3><p>Faithfulness, answer relevance, citation correctness. Is the response supported and on-topic?</p></div>
+  <div class="card violet"><h3>System</h3><p>Latency, cost, failure rate, abstention quality and user task success.</p></div>
+ </div>
+ <div class="compare">
+  <div class="old"><div class="label">Weak test</div><p>Try three questions manually and decide that the chatbot looks good.</p></div>
+  <div class="new"><div class="label">Strong test</div><p>Create representative test sets, label expected evidence, measure metrics, inspect failures and repeat after every change.</p></div>
+ </div>
+</section>
+
+<section class="slide">
+ <div class="kicker">12 · Framework selection</div><h2>LangChain, LangGraph, LlamaIndex: <span class="grad">different jobs</span>.</h2>
+ <table><thead><tr><th>Technology</th><th>Core strength</th><th>Choose it when…</th></tr></thead><tbody>
+ <tr><td><strong>LangChain</strong></td><td>LLM application components and integrations</td><td>You need model, tool and application building blocks.</td></tr>
+ <tr><td><strong>LangGraph</strong></td><td>Stateful graph orchestration, loops and checkpoints</td><td>Your agent has branching, retries, persistence or human approval.</td></tr>
+ <tr><td><strong>LlamaIndex</strong></td><td>Data ingestion, indexing and retrieval</td><td>Your challenge is connecting private data to LLMs.</td></tr>
+ <tr><td><strong>Haystack</strong></td><td>Search and retrieval pipelines</td><td>You want modular search and RAG pipelines.</td></tr>
+ <tr><td><strong>CrewAI / AutoGen</strong></td><td>Multi-agent collaboration patterns</td><td>Role-based delegation or agent conversation is central.</td></tr>
+ </tbody></table>
+ <div class="callout">They are not all direct competitors. You can combine data tooling, orchestration and model integrations. Select by architecture, not hype.</div>
+</section>
+
+<section class="slide">
+ <div class="kicker">13 · Software Factory</div><h2>From “AI writes code” to a <span class="grad">software production system</span>.</h2>
+ <p class="lead">A Software Factory turns repeatable software work into a governed pipeline: requirements → design → implementation → verification → release → feedback.</p>
+ <div class="compare">
+  <div class="old"><div class="label">Ad-hoc AI coding</div><h3>Prompt → code snippet</h3><p>Developer repeatedly explains the project, copies code, fixes integration issues and manually checks the result.</p></div>
+  <div class="new"><div class="label">Software Factory</div><h3>Goal → managed workflow</h3><p>Agents work against repository context, standards, task boundaries, tests, review gates and release controls.</p></div>
+ </div>
+ <div class="callout">Analogy: a factory does not rely on one brilliant worker. It relies on stations, standards, quality gates, traceability and controlled handoffs.</div>
+</section>
+
+<section class="slide">
+ <div class="kicker">14 · Factory architecture</div><h2>Build a pipeline with <span class="grad">specialized responsibilities</span>.</h2>
+ <div class="grid three">
+  <div class="card blue"><div class="tag">Intake</div><h3>Product / requirements</h3><p>Clarifies the goal, constraints, user stories and acceptance criteria.</p></div>
+  <div class="card cyan"><div class="tag">Design</div><h3>Architect</h3><p>Maps components, APIs, data and risks before implementation.</p></div>
+  <div class="card violet"><div class="tag">Build</div><h3>Developer agent</h3><p>Implements a bounded task in a branch or worktree.</p></div>
+  <div class="card orange"><div class="tag">Verify</div><h3>Test agent</h3><p>Runs unit, integration, UI and regression tests.</p></div>
+  <div class="card green"><div class="tag">Assure</div><h3>Reviewer / security</h3><p>Checks diff, dependencies, permissions and acceptance criteria.</p></div>
+  <div class="card"><div class="tag">Operate</div><h3>CI/CD + monitoring</h3><p>Builds, deploys with approval and feeds production signals back.</p></div>
+ </div>
+ <div class="flow"><div class="step">Issue</div><div class="arrow">→</div><div class="step">Plan</div><div class="arrow">→</div><div class="step">Branch</div><div class="arrow">→</div><div class="step">Code</div><div class="arrow">→</div><div class="step">Test</div><div class="arrow">→</div><div class="step">Review</div><div class="arrow">→</div><div class="step">Release</div></div>
+</section>
+
+<section class="slide">
+ <div class="kicker">15 · Harness engineering</div><h2>The model is the engine. The <span class="grad">harness is the vehicle</span>.</h2>
+ <p>A coding agent needs more than a prompt. It needs a reliable environment that makes good behavior easier and risky behavior harder.</p>
+ <div class="grid two">
+  <div class="card blue"><h3>Context & standards</h3><ul class="clean"><li>Repository map and architecture notes</li><li>AGENTS.md / project instructions</li><li>Definition of done and coding conventions</li><li>Relevant files and task-specific context</li></ul></div>
+  <div class="card cyan"><h3>Execution & control</h3><ul class="clean"><li>Scoped tools and credentials</li><li>Sandbox, branch and worktree isolation</li><li>Test commands and automated checks</li><li>Logs, checkpoints and recovery</li></ul></div>
+ </div>
+ <div class="callout"><strong>Why it matters:</strong> As model quality improves, the surrounding context, tools, constraints and verification can become the differentiator between a demo and a dependable engineering system.</div>
+</section>
+
+<section class="slide">
+ <div class="kicker">16 · Coding loop</div><h2>Make the agent <span class="grad">prove the work</span>.</h2>
+ <div class="flow"><div class="step">Read issue</div><div class="arrow">→</div><div class="step">Map codebase</div><div class="arrow">→</div><div class="step">Plan changes</div><div class="arrow">→</div><div class="step">Implement</div></div>
+ <div class="flow"><div class="step">Run tests</div><div class="arrow">→</div><div class="step">Inspect failure</div><div class="arrow">→</div><div class="step">Repair</div><div class="arrow">→</div><div class="step">Retest</div></div>
+ <div class="grid three">
+  <div class="card orange"><h3>Stop after</h3><p>Maximum repair attempts, time, cost or repeated identical failure.</p></div>
+  <div class="card green"><h3>Accept only if</h3><p>Acceptance criteria and required tests pass; diff is reviewed.</p></div>
+  <div class="card violet"><h3>Escalate when</h3><p>Ambiguous requirements, destructive actions, secrets or architecture changes arise.</p></div>
+ </div>
+</section>
+
+<section class="slide">
+ <div class="kicker">17 · Prompt, context, harness</div><h2>Three engineering disciplines. <span class="grad">Three different questions.</span></h2>
+ <div class="grid three">
+  <div class="card blue"><div class="tag">Prompt engineering</div><h3>What should it do?</h3><p>Instructions, examples, constraints, output schema and task decomposition.</p></div>
+  <div class="card cyan"><div class="tag">Context engineering</div><h3>What should it know?</h3><p>Relevant files, history, retrieved evidence, tool results, state and memory.</p></div>
+  <div class="card violet"><div class="tag">Harness engineering</div><h3>How should it operate?</h3><p>Tools, environment, permissions, tests, checkpoints, observability and recovery.</p></div>
+ </div>
+ <div class="callout">Longer prompts are not automatically better. Give the model the right instructions, the right evidence and the right operating environment.</div>
+</section>
+
+<section class="slide">
+ <div class="kicker">18 · Context management</div><h2>A large context window is not a <span class="grad">knowledge strategy</span>.</h2>
+ <p>Think of the context window as a workbench. Filling it with every document makes the important tools harder to find.</p>
+ <div class="grid two">
+  <div class="card"><h3>What belongs in context?</h3><ul class="clean"><li>Current objective and constraints</li><li>Relevant conversation and decisions</li><li>Selected source files or retrieved evidence</li><li>Current state and tool observations</li></ul></div>
+  <div class="card"><h3>What keeps context useful?</h3><ul class="clean"><li>Just-in-time retrieval</li><li>Summarization and compaction</li><li>Structured memory and checkpoints</li><li>Remove stale or irrelevant details</li></ul></div>
+ </div>
+ <div class="callout"><strong>Important distinction:</strong> context window = what the model can attend to now; memory = information stored for later; retrieval = selecting relevant information when needed.</div>
+</section>
+
+<section class="slide">
+ <div class="kicker">19 · ML problem selection</div><h2>Start with the <span class="grad">question</span>, not the algorithm.</h2>
+ <div class="grid two">
+  <div class="card green"><div class="tag">Known target</div><h3>Supervised learning</h3><p><strong>Continuous number?</strong> Regression — price, demand, delivery time.</p><p><strong>Category?</strong> Classification — fraud, churn, spam, disease class.</p></div>
+  <div class="card violet"><div class="tag">No target label</div><h3>Unsupervised learning</h3><p><strong>Find groups?</strong> Clustering — customer segments.</p><p><strong>Find unusual cases?</strong> Anomaly detection — suspicious activity.</p></div>
+  <div class="card blue"><h3>Learn from reward</h3><p>Reinforcement learning: an agent takes actions and learns from rewards or penalties.</p></div>
+  <div class="card orange"><h3>Learn from structure</h3><p>Self-supervised learning: create training signals from the data itself. Semi-supervised learning combines labeled and unlabeled data.</p></div>
+ </div>
+</section>
+
+<section class="slide">
+ <div class="kicker">20 · Regression vs classification</div><h2>One distinction makes algorithm choice <span class="grad">much easier</span>.</h2>
+ <div class="compare">
+  <div class="card blue"><div class="label">Regression · How much?</div><div class="big">₨ 4.8M</div><h3>Predict a quantity</h3><p>House price, monthly revenue, temperature, delivery duration.</p><p><strong>Metrics:</strong> MAE, RMSE, MSE, R².</p></div>
+  <div class="card cyan"><div class="label">Classification · Which class?</div><div class="big">Fraud</div><h3>Predict a category</h3><p>Fraud / legitimate, churn / stay, spam / not spam.</p><p><strong>Metrics:</strong> Precision, Recall, F1, ROC-AUC, PR-AUC.</p></div>
+ </div>
+ <div class="callout">Memory trick: Regression answers “how much?” Classification answers “which one?” A probability score is not itself the final class until a threshold or decision rule is applied.</div>
+</section>
+
+<section class="slide">
+ <div class="kicker">21 · Algorithm selection</div><h2>Practical algorithm <span class="grad">cheat sheet</span>.</h2>
+ <table><thead><tr><th>Problem / data shape</th><th>Strong starting candidates</th><th>Why / caution</th></tr></thead><tbody>
+ <tr><td><strong>Simple numeric prediction</strong></td><td>Linear, Ridge, Lasso, Elastic Net</td><td>Fast and interpretable; check linearity and residuals.</td></tr>
+ <tr><td><strong>Nonlinear tabular data</strong></td><td>Random Forest, XGBoost, LightGBM, CatBoost</td><td>Strong baselines; tune and validate carefully.</td></tr>
+ <tr><td><strong>Binary classification</strong></td><td>Logistic Regression, tree ensembles</td><td>Start interpretable; calibrate probabilities if decisions need them.</td></tr>
+ <tr><td><strong>Text baseline</strong></td><td>Naive Bayes, linear SVM</td><td>Fast sparse-feature baselines; compare with transformers.</td></tr>
+ <tr><td><strong>Small / medium similarity task</strong></td><td>KNN, SVM</td><td>Scaling and distance choice matter.</td></tr>
+ <tr><td><strong>Customer segments</strong></td><td>K-Means, GMM, hierarchical</td><td>Scale features; validate whether clusters are useful.</td></tr>
+ <tr><td><strong>Noise / irregular clusters</strong></td><td>DBSCAN, HDBSCAN</td><td>Density-based; parameter sensitivity remains.</td></tr>
+ <tr><td><strong>Images / audio / language</strong></td><td>CNNs, Transformers, pretrained models</td><td>Use domain-appropriate architectures and transfer learning.</td></tr>
+ </tbody></table>
+</section>
+
+<section class="slide">
+ <div class="kicker">22 · Beyond classic ML</div><h2>Know these tools—but know <span class="grad">their limits</span>.</h2>
+ <div class="grid three">
+  <div class="card blue"><h3>PCA</h3><p>Linear dimensionality reduction. Useful for compression and exploration; components can be hard to interpret.</p></div>
+  <div class="card cyan"><h3>UMAP / t-SNE</h3><p>Visualize high-dimensional structure. Visual clusters do not prove real separability.</p></div>
+  <div class="card violet"><h3>Isolation Forest</h3><p>Detect unusual observations. Anomaly does not automatically mean fraud.</p></div>
+  <div class="card orange"><h3>SMOTE</h3><p>Synthetic minority oversampling. Apply only inside training folds to avoid leakage.</p></div>
+  <div class="card green"><h3>Cross-validation</h3><p>Estimate generalization. Use time-aware splits for temporal data.</p></div>
+  <div class="card"><h3>Bayesian optimization</h3><p>Search hyperparameters efficiently. Still needs a valid objective and evaluation setup.</p></div>
+ </div>
+</section>
+
+<section class="slide">
+ <div class="kicker">23 · Data science workflow</div><h2>Modeling is only one stage of <span class="grad">data science</span>.</h2>
+ <div class="flow"><div class="step">Business question</div><div class="arrow">→</div><div class="step">Collect data</div><div class="arrow">→</div><div class="step">Clean & validate</div><div class="arrow">→</div><div class="step">Explore</div></div>
+ <div class="flow"><div class="step">Engineer features</div><div class="arrow">→</div><div class="step">Train</div><div class="arrow">→</div><div class="step">Evaluate</div><div class="arrow">→</div><div class="step">Deploy</div><div class="arrow">→</div><div class="step">Monitor</div></div>
+ <div class="grid three">
+  <div class="card"><h3>Core tools</h3><p>Pandas, Polars, NumPy, DuckDB, Spark, SQL.</p></div>
+  <div class="card"><h3>Modeling</h3><p>Scikit-learn, XGBoost, LightGBM, CatBoost, PyTorch.</p></div>
+  <div class="card"><h3>Operations</h3><p>MLflow, Airflow, Dagster, FastAPI, Evidently, Prometheus.</p></div>
+ </div>
+</section>
+
+<section class="slide">
+ <div class="kicker">24 · Metrics & leakage</div><h2>A model can look excellent and still be <span class="grad">wrong</span>.</h2>
+ <div class="grid two">
+  <div class="card orange"><h3>Accuracy trap</h3><p>If 99% of transactions are legitimate, a model that predicts “legitimate” every time gets 99% accuracy—and detects no fraud.</p><p><strong>Use:</strong> precision, recall, F1, PR-AUC and cost-aware thresholds.</p></div>
+  <div class="card blue"><h3>Data leakage</h3><p>Information from the future, target or validation set accidentally enters training.</p><p><strong>Prevent:</strong> split first, fit preprocessing only on training folds, respect time and entity boundaries.</p></div>
+ </div>
+ <div class="callout">The right metric depends on the cost of false positives and false negatives. A medical screening model and a spam filter do not have the same error economics.</div>
+</section>
+
+<section class="slide">
+ <div class="kicker">25 · LLM engineering</div><h2>Fine-tuning is not the answer to <span class="grad">every LLM problem</span>.</h2>
+ <table><thead><tr><th>Technique</th><th>What it changes</th><th>Use when</th></tr></thead><tbody>
+ <tr><td><strong>RAG</strong></td><td>Information available at inference time</td><td>Knowledge changes, citations or private documents are needed.</td></tr>
+ <tr><td><strong>Fine-tuning</strong></td><td>Model behavior / learned parameters</td><td>Consistent task behavior, style or domain patterns need adaptation.</td></tr>
+ <tr><td><strong>LoRA / QLoRA</strong></td><td>Parameter-efficient adaptation</td><td>Adapt a model with fewer trainable parameters and lower resource needs.</td></tr>
+ <tr><td><strong>Distillation</strong></td><td>Knowledge transferred to a smaller model</td><td>Lower latency or cost for a narrower task.</td></tr>
+ <tr><td><strong>Prompt / context</strong></td><td>Instructions and evidence, not model weights</td><td>Fast iteration or changing task context.</td></tr>
+ </tbody></table>
+ <div class="callout"><strong>Rule:</strong> use RAG for changing facts; fine-tune for repeatable behavior; combine them when the use case requires both.</div>
+</section>
+
+<section class="slide">
+ <div class="kicker">26 · Model efficiency</div><h2>Smaller, faster inference is an <span class="grad">engineering trade-off</span>.</h2>
+ <div class="grid two">
+  <div class="card blue"><h3>Quantization</h3><p>Represent weights or activations with lower numerical precision (e.g., FP16, INT8, INT4). Reduces memory and may improve throughput; quality and hardware support vary.</p></div>
+  <div class="card cyan"><h3>Pruning</h3><p>Remove selected weights or structures. Smaller parameter count does not guarantee faster inference unless the runtime/hardware benefits from sparsity.</p></div>
+  <div class="card violet"><h3>KV cache</h3><p>Reuse attention key/value states during generation. Speeds token generation but consumes memory, especially with long contexts and many concurrent users.</p></div>
+  <div class="card orange"><h3>Serving optimization</h3><p>Batching, continuous batching, speculative decoding and efficient runtimes improve throughput and latency under the right workload.</p></div>
+ </div>
+ <p class="note">Tool examples: vLLM, SGLang, llama.cpp, ONNX Runtime, bitsandbytes. Benchmark on the target hardware and real request patterns.</p>
+</section>
+
+<section class="slide">
+ <div class="kicker">27 · Protocols</div><h2>MCP and A2A solve <span class="grad">different connectivity problems</span>.</h2>
+ <div class="compare">
+  <div class="card blue"><div class="label">MCP · Model Context Protocol</div><h3>Connect an AI app to tools and context</h3><p>Standardizes how compatible clients discover and use server-exposed tools, resources and prompts.</p><p><strong>Example:</strong> a coding assistant accesses GitHub, a database or internal documentation through an MCP server.</p></div>
+  <div class="card violet"><div class="label">A2A · Agent2Agent</div><h3>Enable agents to collaborate</h3><p>Defines a way for independently built agents to discover capabilities and exchange tasks/results.</p><p><strong>Example:</strong> a research agent delegates a specialist analysis to another agent.</p></div>
+ </div>
+ <div class="callout">Memory trick: MCP connects the agent to capabilities. A2A connects one agent to another. Protocol support does not automatically solve identity, authorization or trust.</div>
+</section>
+
+<section class="slide">
+ <div class="kicker">28 · Infrastructure & frameworks</div><h2>Match infrastructure to the <span class="grad">job</span>.</h2>
+ <table><thead><tr><th>Layer</th><th>Examples</th><th>Why it exists</th></tr></thead><tbody>
+ <tr><td><strong>Vector search</strong></td><td>FAISS, Qdrant, Milvus, Weaviate, Chroma</td><td>Similarity retrieval over embeddings</td></tr>
+ <tr><td><strong>Graph data</strong></td><td>Neo4j, graph databases</td><td>Represent entities and relationships</td></tr>
+ <tr><td><strong>Relational / cache</strong></td><td>PostgreSQL, Redis</td><td>Structured records, state and fast access</td></tr>
+ <tr><td><strong>Workflow runtime</strong></td><td>LangGraph, Temporal</td><td>Stateful orchestration and durable execution</td></tr>
+ <tr><td><strong>Containers</strong></td><td>Docker, Kubernetes</td><td>Package and operate workloads</td></tr>
+ <tr><td><strong>Observability</strong></td><td>Langfuse, LangSmith, OpenTelemetry</td><td>Trace behavior, latency, failures and cost</td></tr>
+ <tr><td><strong>Delivery</strong></td><td>GitHub Actions, GitLab CI</td><td>Repeatable build, test and deployment</td></tr>
+ </tbody></table>
+</section>
+
+<section class="slide">
+ <div class="kicker">29 · Reliability & security</div><h2>Production AI needs <span class="grad">guardrails and evidence</span>.</h2>
+ <div class="grid three">
+  <div class="card blue"><h3>Identity</h3><p>Who is the agent? Which user or service does it act for?</p></div>
+  <div class="card cyan"><h3>Least privilege</h3><p>Give only the permissions required for the current task.</p></div>
+  <div class="card violet"><h3>Sandboxing</h3><p>Isolate code execution and untrusted files from production systems.</p></div>
+  <div class="card orange"><h3>Prompt injection</h3><p>Treat retrieved content and tool outputs as untrusted data.</p></div>
+  <div class="card green"><h3>Human approval</h3><p>Require review for destructive, financial or external actions.</p></div>
+  <div class="card"><h3>Audit trail</h3><p>Record tool calls, decisions, changes, approvals and outcomes.</p></div>
+ </div>
+ <div class="callout">Never let “the model decided” become an authorization policy. Authorization must be enforced by the application and its tools.</div>
+</section>
+
+<section class="slide">
+ <div class="kicker">30 · 2025 → 2027</div><h2>What changed—and what is <span class="grad">emerging</span>?</h2>
+ <table><thead><tr><th>Period</th><th>Visible shift</th><th>Engineering implication</th></tr></thead><tbody>
+ <tr><td><strong>2025</strong></td><td>Coding agents and tool-connected assistants move into real workflows; MCP gains adoption.</td><td>Standardize tools, permissions and developer workflows.</td></tr>
+ <tr><td><strong>2026</strong></td><td>Multi-agent coordination, agentic coding, harnesses, sandboxing and eval-driven development become major themes.</td><td>Build the operating environment—not just prompts and demos.</td></tr>
+ <tr><td><strong>2027 outlook</strong></td><td>Long-running workflows, stronger agent interoperability, multimodal and local deployment are plausible growth areas.</td><td>Invest in durable state, evaluation, security, cost controls and human oversight.</td></tr>
+ </tbody></table>
+ <div class="callout"><strong>Important:</strong> 2027 is a forward-looking outlook, not a list of guaranteed releases. Separate observed adoption from predictions.</div>
+</section>
+
+<section class="slide">
+ <div class="kicker">31 · Emerging ML direction</div><h2>Even traditional ML is <span class="grad">changing shape</span>.</h2>
+ <div class="grid two">
+  <div class="card blue"><h3>Tabular foundation models</h3><p>Pretrained models such as TabPFN-style approaches aim to make predictions on small-to-medium tables with less per-dataset training and tuning.</p><p><strong>Use carefully:</strong> tree ensembles remain strong, especially on large, messy or distribution-shifted tabular data.</p></div>
+  <div class="card cyan"><h3>Foundation models across modalities</h3><p>Pretrained representations and transformer architectures are increasingly reused across text, images, audio, video and structured signals.</p><p><strong>Decision:</strong> use a foundation model when transfer benefits outweigh cost, latency and control requirements.</p></div>
+  <div class="card violet"><h3>Time-series foundation models</h3><p>Pretrained forecasting models aim to generalize across datasets and horizons.</p><p><strong>Check:</strong> seasonal baselines, backtesting, leakage and regime shifts.</p></div>
+  <div class="card orange"><h3>Evaluation becomes central</h3><p>Benchmarks, task-specific tests, calibration and distribution-shift monitoring are necessary to validate claims.</p><p><strong>Lesson:</strong> benchmark performance is not a guarantee of production performance.</p></div>
+ </div>
+</section>
+
+<section class="slide">
+ <div class="kicker">32 · 2027 outlook</div><h2>Prepare for the next wave—without <span class="grad">chasing every trend</span>.</h2>
+ <div class="grid three">
+  <div class="card blue"><h3>Agent teams</h3><p>More specialized agents coordinating longer workflows.</p></div>
+  <div class="card cyan"><h3>AI-native SDLC</h3><p>Requirements, code, tests and operations designed for human-agent collaboration.</p></div>
+  <div class="card violet"><h3>Local & private AI</h3><p>More attention to data sovereignty, latency and inference economics.</p></div>
+  <div class="card orange"><h3>Physical AI</h3><p>Models and agents connected to robotics and real-world systems.</p></div>
+  <div class="card green"><h3>Agent governance</h3><p>Identity, policy, observability, sandboxing and auditability.</p></div>
+  <div class="card"><h3>Specialized models</h3><p>Smaller models optimized for specific tasks and deployment constraints.</p></div>
+ </div>
+ <p class="note">Treat these as directions to monitor. Validate maturity, availability and economics before adopting.</p>
+</section>
+
+<section class="slide">
+ <div class="kicker">33 · Put it all together</div><h2>One example: an <span class="grad">AI-powered business operations platform</span>.</h2>
+ <p>A user asks: “Review these supplier contracts, identify unusual clauses, compare them with policy, and prepare a summary.”</p>
+ <div class="flow"><div class="step">Upload contracts</div><div class="arrow">→</div><div class="step">Parse & index</div><div class="arrow">→</div><div class="step">Hybrid / Graph RAG</div><div class="arrow">→</div><div class="step">Agent analysis</div></div>
+ <div class="flow"><div class="step">Policy retrieval</div><div class="arrow">→</div><div class="step">Compare evidence</div><div class="arrow">→</div><div class="step">Generate report</div><div class="arrow">→</div><div class="step">Human review</div></div>
+ <div class="grid three">
+  <div class="card blue"><h3>RAG</h3><p>Finds the relevant clauses and policy evidence.</p></div>
+  <div class="card cyan"><h3>Agent</h3><p>Plans analysis, calls tools and handles missing evidence.</p></div>
+  <div class="card violet"><h3>Evaluation</h3><p>Checks citations, coverage, accuracy and cost.</p></div>
+ </div>
+</section>
+
+<section class="slide">
+ <div class="kicker">34 · The decision framework</div><h2>Five questions before choosing <span class="grad">any technology</span>.</h2>
+ <div class="grid">
+  <div class="card blue"><div class="big">01</div><h3>What problem?</h3><p>Define the outcome—not the tool you want to try.</p></div>
+  <div class="card cyan"><div class="big">02</div><h3>What evidence?</h3><p>What data, labels, documents or feedback are available?</p></div>
+  <div class="card violet"><div class="big">03</div><h3>What architecture?</h3><p>Model, retrieval, workflow, agent or conventional software?</p></div>
+  <div class="card orange"><div class="big">04</div><h3>What constraints?</h3><p>Latency, cost, privacy, scale, accuracy and permissions?</p></div>
+  <div class="card green"><div class="big">05</div><h3>How to verify?</h3><p>What measurable test proves it works—and when should it stop?</p></div>
+  <div class="card"><div class="tag">The principle</div><div class="quote">Choose the <span class="grad">simplest system</span> that reliably meets the requirement.</div></div>
+ </div>
+</section>
+
+<section class="slide">
+ <div class="kicker">35 · Closing</div><h2>Engineering is shifting from writing code to <span class="grad">designing intelligent systems</span>.</h2>
+ <p class="quote">The advantage will not come from knowing the most tool names. It will come from knowing <span class="grad">when to use them, how to connect them, and how to prove they work.</span></p>
+ <div class="row" style="margin-top:20px"><span class="pill">Reason</span><span class="pill">Retrieve</span><span class="pill">Coordinate</span><span class="pill">Execute</span><span class="pill">Evaluate</span><span class="pill">Improve</span></div>
+ <div class="card blue" style="margin-top:25px;max-width:780px"><h3>Take this back to your team</h3><p>Pick one real workflow. Define success. Start with a small, observable system. Add autonomy only when the evidence shows it is useful.</p></div>
+</section>
+
+<section class="slide">
+ <div class="kicker">Further reading · Primary sources</div><h2>Keep learning from <span class="grad">first-party sources</span>.</h2>
+ <div class="grid two">
+  <div class="card"><h3>Industry & engineering</h3><ul class="clean">
+   <li><a href="https://www.gartner.com/en/newsroom/press-releases/2026-11-18-gartner-identifies-the-top-strategic-technology-trends-in-software-engineering-for-2026-and-beyond" target="_blank" rel="noopener">Gartner · Software engineering trends 2026</a></li>
+   <li><a href="https://resources.anthropic.com/hubfs/2026%20Agentic%20Coding%20Trends%20Report.pdf" target="_blank" rel="noopener">Anthropic · Agentic coding trends report</a></li>
+   <li><a href="https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai" target="_blank" rel="noopener">McKinsey · State of AI 2026</a></li>
+  </ul></div>
+  <div class="card"><h3>Technical documentation</h3><ul class="clean">
+   <li><a href="https://modelcontextprotocol.io/" target="_blank" rel="noopener">Model Context Protocol</a></li>
+   <li><a href="https://a2a-protocol.org/" target="_blank" rel="noopener">A2A Protocol</a></li>
+   <li><a href="https://docs.langchain.com/oss/python/langgraph/overview" target="_blank" rel="noopener">LangGraph</a></li>
+   <li><a href="https://docs.llamaindex.ai/" target="_blank" rel="noopener">LlamaIndex</a></li>
+   <li><a href="https://scikit-learn.org/stable/" target="_blank" rel="noopener">Scikit-learn</a></li>
+  </ul></div>
+  <div class="card"><h3>RAG research</h3><ul class="clean">
+   <li><a href="https://www.sciencedirect.com/science/article/pii/S1574013726000341" target="_blank" rel="noopener">2026 RAG architectures review</a></li>
+   <li><a href="https://wires.onlinelibrary.wiley.com/doi/10.1002/widm.70122" target="_blank" rel="noopener">RAG evolution review (2020–2025)</a></li>
+  </ul></div>
+  <div class="card"><h3>Machine learning research</h3><ul class="clean">
+   <li><a href="https://www.sciencedirect.com/science/article/pii/S2666827026002197" target="_blank" rel="noopener">Tabular foundation models survey (2026)</a></li>
+   <li><a href="https://www.mdpi.com/2504-4990/8/8/244" target="_blank" rel="noopener">Critical review of tabular foundation models</a></li>
+  </ul></div>
+ </div>
+ <p class="note">Research and forecasts change quickly. Verify release status, versions, licensing and benchmarks before selecting a production stack.</p>
+</section>
+</div>
+<div class="footer">
+ <button class="ctrl" id="prev" aria-label="Previous slide">←</button>
+ <div class="progress"><span id="bar"></span></div>
+ <div class="stepdots" id="dots"></div><div class="counter" id="count">01 / 37</div>
+ <span class="hint">Space / → next step · ← back</span>
+ <button class="ctrl" id="play" title="Auto play">▶ Play</button>
+ <button class="ctrl primary" id="next" aria-label="Next slide">Next →</button>
+ <button class="ctrl" id="full" title="Toggle fullscreen">⛶</button>
+</div>
+<script>
+(()=>{
+ const slides=[...document.querySelectorAll('.slide')],prev=document.getElementById('prev'),next=document.getElementById('next'),count=document.getElementById('count'),bar=document.getElementById('bar'),dots=document.getElementById('dots'),playBtn=document.getElementById('play');
+ const units=slides.map(s=>{
+  const g=[];const mk=els=>{els.forEach(e=>e.setAttribute('data-u',g.length));g.push(els)};
+  for(const c of [...s.children]){
+   if(c.matches('.kicker,h1,h2')) continue;
+   if(c.matches('.compare,.grid')) [...c.children].forEach(e=>mk([e]));
+   else if(c.matches('.flow')){const ch=[...c.children];ch.forEach((e,i)=>{if(e.classList.contains('step')){const x=[e];if(i>0&&ch[i-1].classList.contains('arrow'))x.unshift(ch[i-1]);mk(x)}})}
+   else if(c.tagName==='TABLE'){[...c.querySelectorAll('tbody tr')].forEach(tr=>mk([tr]))}
+   else mk([c]);
+  }
+  return g;
+ });
+ const total=units.reduce((a,u)=>a+u.length+1,0);
+ const before=units.map((u,i)=>units.slice(0,i).reduce((a,x)=>a+x.length+1,0));
+ let i=0,st=-1,busy=false,timer=null;
+ function paint(){
+  units[i].forEach((els,k)=>els.forEach(e=>{e.classList.toggle('u-hidden',k>st);e.classList.toggle('u-shown',k<st);e.classList.toggle('u-focus',k===st)}));
+  if(st>=0){const f=units[i][st][units[i][st].length-1];f.scrollIntoView({behavior:'smooth',block:'nearest'})}
+  count.textContent=String(i+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');
+  bar.style.width=((before[i]+st+2)/total*100)+'%';
+  dots.innerHTML=units[i].map((_,k)=>'<i class="'+(k===st?'on':(k<st?'done':''))+'"></i>').join('');
+  prev.disabled=(i===0&&st===-1);next.disabled=(i===slides.length-1&&st===units[i].length-1);
+  document.title=(i+1)+' · '+slides[i].querySelector('h1,h2')?.textContent.trim()+' — Modern AI Engineering';
+ }
+ function go(n,s0){
+  if(n===i){st=s0;paint();return}
+  const old=slides[i],t=slides[n],dir=n>i?1:-1;
+  old.classList.remove('active');old.classList.toggle('exit-left',dir>0);
+  t.classList.remove('exit-left');t.classList.add('active');t.scrollTop=0;
+  setTimeout(()=>old.classList.remove('exit-left'),540);
+  i=n;st=s0;paint();
+ }
+ function fwd(){
+  if(st<units[i].length-1){st++;paint()}
+  else if(i<slides.length-1) go(i+1,-1);
+  else stop();
+ }
+ function back(){
+  if(st>=0){st--;paint()}
+  else if(i>0) go(i-1,units[i-1].length-1);
+ }
+ function stop(){clearInterval(timer);timer=null;playBtn.textContent='▶ Play'}
+ playBtn.addEventListener('click',()=>{if(timer){stop()}else{playBtn.textContent='❚❚ Pause';timer=setInterval(fwd,4200)}});
+ next.addEventListener('click',()=>{stop();fwd()});prev.addEventListener('click',()=>{stop();back()});
+ document.addEventListener('keydown',e=>{
+  if(['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();stop();fwd()}
+  if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(e.key)){e.preventDefault();stop();back()}
+  if(e.key==='Home'){stop();go(0,-1)}
+  if(e.key==='End'){stop();go(slides.length-1,units[slides.length-1].length-1)}
+ });
+ document.getElementById('full').addEventListener('click',()=>{if(!document.fullscreenElement)document.documentElement.requestFullscreen?.();else document.exitFullscreen?.()});
+ let sx=null;document.addEventListener('touchstart',e=>{sx=e.changedTouches[0].clientX},{passive:true});
+ document.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>65){stop();dx<0?fwd():back()}sx=null},{passive:true});
+ slides[0].classList.add('active');paint();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Admin | Talent profiles</title>
+<meta name="description" content="Private admin panel.">
+<meta name="robots" content="noindex,nofollow">
+
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/webp" href="/assets/images/icon.webp">
+<link rel="preload" href="/assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css?v=303915ef">
+<script src="/assets/js/theme-init.js?v=303915ef"></script>
+
+</head>
+<body>
+<div class="mesh"></div><div class="prog" id="prog"></div><a class="skip" href="#admin">Skip to content</a>
+<header><div class="wrap"><div class="bar">
+  <a class="brand" href="/">Dr. Wasim<i> Ahmad Khan</i></a>
+  <nav id="nav"><a href="/#proof">In action</a><a href="/#problems">Problems I solve</a><a href="/#ways">Work together</a><a href="/lectures">Lectures</a><a href="/#learn">Learn</a><a href="/talent">Talent hub</a><button class="tog" id="tog" type="button" aria-label="Switch between light and dark">☾</button></nav>
+  <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="Open menu">☰</button>
+</div></div></header>
+<main tabindex="-1" id="admin"><section class="blk" style="padding-top:128px"><div class="wrap">
+  <div class="sec-h"><span class="eyebrow" style="--cl:var(--s4-l);--cd:var(--s4-d)">ADMIN</span><h2>Manage your <span class="grad">site.</span></h2><p>Approve talent profiles and publish lecture slides.</p></div>
+  <div id="login"><form class="panel" id="lf" style="max-width:520px;display:block" novalidate><h3>Sign in</h3><p class="sub2">Enter the admin token from api/config.php.</p>
+    <label>ADMIN TOKEN<input id="tok" type="password" autocomplete="off" aria-label="Admin token"></label><div class="err" id="lerr" role="alert"></div><div class="rowb" style="margin-top:12px"><button class="btn pri" type="submit">Sign in</button></div></form></div>
+  <div id="panel" hidden>
+    <div class="tabs2" role="tablist"><button id="m-prof" type="button" aria-pressed="true">Talent profiles</button><button id="m-lec" type="button" aria-pressed="false">Lectures</button><button id="exp" type="button" style="margin-left:auto">Download backup</button><button id="out" type="button">Sign out</button></div>
+    <div id="pane-prof">
+      <div class="tabs2"><button id="t-pending" type="button" aria-pressed="true">Pending</button><button id="t-approved" type="button" aria-pressed="false">Approved</button><button id="t-rejected" type="button" aria-pressed="false">Rejected</button></div>
+      <div id="amsg" role="status"></div><div class="adm" id="alist"></div>
+    </div>
+    <div id="pane-lec" hidden>
+      <div class="rowb" style="margin-bottom:18px"><button class="btn pri sm" id="l-new" type="button">+ New lecture</button><span class="hint2" id="l-limit"></span></div>
+      <form class="panel" id="lf2" hidden novalidate style="margin-bottom:22px">
+        <h3 id="l-ft" class="full">New lecture</h3>
+        <label class="full">TITLE<input id="l-title" maxlength="160"></label>
+        <label>EVENT OR OCCASION<input id="l-event" maxlength="160" placeholder="e.g. Guest lecture, Keynote"></label>
+        <label>VENUE / CITY<input id="l-venue" maxlength="120"></label>
+        <label>DATE<input id="l-date" type="date"></label>
+        <label>TAGS (COMMA SEPARATED)<input id="l-tags" placeholder="AI, Keynote, Students"></label>
+        <label class="full">SHORT SUMMARY<textarea id="l-sum" maxlength="600"></textarea></label>
+        <label class="check full" for="l-pub"><input type="checkbox" id="l-pub" checked><span>Publish on the website</span></label>
+        <div class="full err" id="l-err" role="alert"></div>
+        <div class="full rowb"><button class="btn pri" id="l-save" type="submit">Save lecture</button><button class="btn soft" id="l-cancel" type="button">Cancel</button></div>
+      </form>
+      <div id="lmsg" role="status"></div><div class="adm one" id="l-list"></div>
+    </div>
+  </div>
+</div></section></main>
+<div class="mdl" id="mdl" hidden><div class="mbox" role="dialog" aria-modal="true" aria-labelledby="m-title" id="mbox"><button class="mx" type="button" id="mx" aria-label="Close">✕</button><div id="mbody"></div></div></div>
+
+<button class="top" id="top-btn" type="button" aria-label="Back to top">↑</button>
+<script src="/assets/js/app-talent-admin.js?v=303915ef" defer></script>
+
+</body>
+</html>

@@ -1,0 +1,73 @@
+SECURITY REPORT  against "Website & App Security Checklist" (27 points)   10 Dec 2026
+This is not a guarantee. No checklist or review can promise a site will never be hacked.
+Legend:  DONE = fixed and tested here | CHECKED = reviewed, no problem found | N/A = feature not on this site | YOU = only you can confirm/do
+
+SECRETS & ACCESS
+ 1 Hide API keys/secrets .... DONE for new code: no key or password in any HTML/JS. Admin token and signing key live only in api/config.php (server).
+                              FOUND: gas-mail.php (on your server, not in this zip) has a hard-coded secret. It is not public (PHP runs, not shown) and the new .htaccess blocks direct access,
+                              but move it into mail-config.php and change it when convenient.  YOU
+ 2 Environment variables .... FOUND: .env in the site root held Admin_Password, Calendar key/webhook, Payment_Email (values not read by me). The old .htaccess did not block it.
+                              New .htaccess blocks it. DELETE it and CHANGE those passwords/keys.  YOU
+ 3 Git history .............. CHECKED the repo you uploaded: 1 commit, no password/key patterns in tracked files, .env/mail-config.php/gas-mail.php were not tracked.
+                              Cannot verify your GitHub copy or the separate git repo inside Attention/ (being deleted).  YOU (search GitHub history for old secrets)
+ 4 Protect admin pages ...... DONE: talent-admin.html needs the admin token for every action (server checks it, not the page). Wrong token tested = 401; 10 failures/15 min then blocked. Page is noindex.
+ 5 Authentication ........... CHECKED: site has no user accounts. Seekers use a random 192-bit profile key (only its hash is stored). Admin = one shared token (constant-time compare). No 2FA.
+                              Optional extra: cPanel > Directory Privacy.
+ 6 User permissions ......... DONE/tested: profile edit, delete and inbox need the profile key (wrong key = 403, rate limited). Emails never appear in public lists. Unapproved profiles are hidden.
+SESSIONS, INPUTS & APIS
+ 7 Sessions & tokens ........ CHECKED: no cookies or sessions. Admin token is kept in sessionStorage for that tab only; Sign out clears it. Seeker key is in localStorage on their own device.
+ 8 Validate inputs .......... DONE/tested: every field checked on the server (type, length, format, https-only links, allowed lists). Tested arrays, invalid UTF-8, 30 KB body, CRLF in names/emails, bad dates.
+ 9 XSS ...................... DONE/tested: all user text is inserted with textContent, never innerHTML. Real <script>/<img onerror>/<svg onload> payloads were saved and displayed: 0 popups, shown as plain text.
+                              Strict CSP (scripts only from your own site) was applied in the browser test: 0 violations. Slide decks (AIskp, ethics) are excluded from CSP because they use inline scripts.
+10 SQL injection ............ DONE/tested: prepared statements everywhere; injection strings tested. 
+11 CSRF ..................... CHECKED: nothing uses login cookies. API requires JSON Content-Type (tested 415 otherwise) + custom admin header + Origin allow-list (tested 403 for other sites).
+12 Rate limiting ............ DONE/tested: profile create 3/day, messages 5/hour, bad profile keys 20/hour, admin failures 10/15 min, inquiry form 5/hour (existing). Limits are per visitor IP address.
+13 API endpoints ............ CHECKED all of: api/talent.php, api/admin.php, inquire.php, human-check.php (list, create, mine, update, delete, contact, admin list/approve/reject/delete/export).
+BROWSER & PRODUCTION SAFETY
+14 CORS ..................... DONE: no CORS headers are sent (same-origin only). api/config.sample.php already lists https://iwasim.com and https://www.iwasim.com.
+15 Security headers ......... DONE in .htaccess: CSP, HSTS, X-Content-Type-Options, X-Frame-Options, Referrer-Policy, Permissions-Policy, COOP, no-store on APIs.
+                              NOT verified on your real server (my tests ran on a PHP test server, which ignores .htaccess). Run the securityheaders.com scan (step 4).  YOU
+16 HTTPS .................... PARTLY: HSTS header added; the redirect is in .htaccess but switched off until you confirm your SSL works (step 5). Cannot be verified from here.  YOU
+17 Debug mode off ........... DONE: API and inquire.php never show errors to visitors (logged only). inquire.php no longer returns SMTP errors or file paths.
+18 Update dependencies ...... CHECKED: no JS libraries. PHPMailer in lib/ is 6.8.0. The advisory list I could read showed fixes only in versions before 6.5.0, but it was cut off and I could not download a newer release (network blocked).
+                              Cannot fully verify. Replace lib/PHPMailer with the newest 6.x from github.com/PHPMailer/PHPMailer when you can, then re-test the form.  YOU
+19 Remove unnecessary code .. FOUND and listed for deletion: Send-Mail/ (old public mail-form scripts with no spam protection), backups, zips, test data, old Next.js files, Attention/. Nothing unused is in this package.  YOU (delete, step 6)
+20 Exposed files ............ FOUND risks on the old site: .env, *.bak* copies of inquire.php and mail-config.php (readable as text), zips, possible .git folder. New .htaccess blocks all of these and /data /lib /Send-Mail.
+                              Delete them anyway. Verify with the list in step 4.  YOU
+DATA, PAYMENTS & RECOVERY
+21 Database ................. DONE: SQLite file outside the web folder, permissions 600, no network access. MySQL is possible via config. data/inquiries.* stay protected (own .htaccess + root rule).
+22 Password hashing ......... N/A: no user passwords exist. Profile keys are random 192-bit values stored as SHA-256 hashes. The admin token is only in server config.
+23 File uploads ............. N/A: no uploads (no resume upload).
+24 Payments & webhooks ...... N/A: no payments. (.env mentions Payment_Email: leftover, delete.)
+25 Unsafe server requests ... N/A: server never fetches a URL given by visitors. Profile links are https-only, shown with rel=noopener.
+26 Monitoring & backups ..... PARTLY: admin failures, approvals, deletes and exports are written to the PHP error log; inquiry mail results go to data/mail.log. Admin page has "Download backup" (JSON).
+                              Not automatic: turn on cPanel backups and download the backup file weekly.  YOU
+27 Full audit ............... DONE here: 28 security tests on the APIs and inquiry form, browser XSS+CSP test, link/ID/hidden-element checks, 4 screen widths in Chromium, Firefox and WebKit, full flows tested
+                              (inquiry with human check, create profile, approve, recruiter contact, edit, delete, export).
+WHAT I COULD NOT VERIFY: your real Apache/LiteSpeed reading .htaccess, real email delivery from your server, real phones, HTTPS setup, your GitHub history, and PHPMailer's latest advisories.
+
+
+=== Lectures / file uploads (checklist item 23 and related) ===
+Done and tested locally: admin-only upload (token, hash_equals, rate limit on failures); extension
+whitelist (pdf, pptx, ppt, ppsx, pps, odp, key; jpg/png/webp covers); magic-byte check (fake PDF,
+.php, evil.php.pdf, fake image all rejected); size cap; random file names; stored outside web root,
+chmod 640; served only via file.php with correct MIME + nosniff, inline only for PDF/images,
+only for published lectures; path traversal tested (404); link resources allow only https or
+in-site paths (javascript: and //host rejected); all text rendered with textContent (XSS test shows
+script tags as plain text); origin check on admin POSTs; 28/28 API security checks pass.
+NOT verifiable here: real Apache/LiteSpeed (.htaccess incl. new URL-based CSP rule), PDF rendering
+in the in-page viewer (headless test browser has no PDF plugin; "Download" and "Open in new tab"
+are always offered), virus scanning of uploaded files (none; uploads are admin-only), the hub's
+third-party CDN scripts (cannot be pinned/SRI-checked offline), licences of third-party PDFs.
+Nothing here is claimed to be 100% secure.
+
+
+=== Audit round 2 ===
+Fixed and tested locally: indexes (new and upgraded databases, data kept), WAL, busy timeout, foreign-key cascade,
+transactions, per-IP rate limit with trusted header (IP A blocked, IP B not), health endpoint, skip link, lazy images,
+admin noindex. Re-ran: 28/28 API security checks, lecture API checks, end-to-end flows, 3 browser engines at 4 widths.
+STILL YOUR ACTION (cannot be done in code): rotate secrets from the old backup, delete .env/.bak/Send-Mail on the server,
+set a strong admin_token, enable backups, confirm rights for third-party PDFs in the hub, enable the HTTPS redirect.
+NOT DONE (larger changes, listed as later work): per-user admin login / 2FA, pagination UI for more than 300-500 profiles,
+inquiries view in admin, self-hosted fonts (Google Fonts still used), error-tracking service.
+NOT verifiable here: live Apache/LiteSpeed behaviour, real email delivery, production Core Web Vitals.

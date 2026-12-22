@@ -1,0 +1,100 @@
+# iwasim.com: static pages + PHP (inquire.php, api/)
+DirectoryIndex index.html
+Options -Indexes
+ErrorDocument 404 /404.html
+ErrorDocument 403 /404.html
+
+<IfModule mod_mime.c>
+  AddType text/css .css
+  AddType application/javascript .js
+  AddType font/woff2 .woff2
+  AddType image/webp .webp
+  AddType image/svg+xml .svg
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/css application/javascript application/json image/svg+xml
+</IfModule>
+
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/webp "access plus 30 days"
+  ExpiresByType image/jpeg "access plus 30 days"
+  ExpiresByType text/css "access plus 7 days"
+  ExpiresByType application/javascript "access plus 7 days"
+  ExpiresByType font/woff2 "access plus 30 days"
+</IfModule>
+
+# ---- Security headers (checklist 14, 15) ----
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+  Header always set Cross-Origin-Opener-Policy "same-origin-allow-popups"
+  # Browsers ignore HSTS on plain http, so this is safe to send always.
+  Header always set Strict-Transport-Security "max-age=15552000"
+  Header always unset X-Powered-By
+  # Keep the admin page out of search engines without naming it in robots.txt
+<FilesMatch "^talent-admin\.html$">
+  Header always set X-Robots-Tag "noindex, nofollow"
+</FilesMatch>
+# Optional: only allow your own IP to open the admin page and its API (replace 1.2.3.4, remove the leading #)
+# <FilesMatch "^(talent-admin\.html|admin\.php|lectures_admin\.php)$">
+#   Require ip 1.2.3.4
+# </FilesMatch>
+
+# Strict CSP only for the pages built for this package. /Attention and the two slide decks are left exactly as they are.
+  <IfModule mod_setenvif.c>
+    SetEnvIf Request_URI "^/((index|talent|talent-admin|lectures|404)(\.html)?/?)?$" WK_CSP=1
+  </IfModule>
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; frame-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'" env=WK_CSP
+  # API answers are never cached
+  <FilesMatch "^(talent|admin|lectures_admin|inquire|human-check)\.php$">
+    Header always set Cache-Control "no-store"
+  </FilesMatch>
+</IfModule>
+
+# ---- Never serve secrets, backups, databases, logs or source control (checklist 20) ----
+<IfModule mod_alias.c>
+  RedirectMatch 404 /\.(git|svn|hg)(/|$)
+  RedirectMatch 404 ^/(data|lib|Send-Mail|talent-data|node_modules|_next)(/|$)
+</IfModule>
+<FilesMatch "(^\.env.*|\.bak.*|\.(sql|sqlite3?|log|ini|zip|tar|gz|csv|ya?ml|lock|sh|inc)|^(config|config\.sample|mail-config|gas-mail|hc-lib|_bootstrap|_lib_lectures)\.php|^composer\.(json|lock)|^package(-lock)?\.json|^(UPLOAD-README|index)\.txt)$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>
+
+# ---- HTTPS (checklist 16) and clean URLs ----
+# FIRST open https://iwasim.com in a browser. If it loads with a padlock, remove the 3 "#" below.
+# If it shows a certificate warning, install the free SSL in cPanel (AutoSSL) first.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  # Markdown files are not for visitors, except inside your own /Attention folder (served exactly as uploaded)
+  RewriteCond %{REQUEST_URI} !^/Attention/
+  RewriteRule \.md$ - [F,L]
+  # RewriteCond %{HTTPS} !=on
+  # RewriteCond %{HTTP:X-Forwarded-Proto} !https
+  # RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [L,R=301]
+
+  # Old address of the learning hub -> its original address
+  RewriteRule ^learn/transformers/?(.*)$ /Attention/$1 [R=301,L]
+
+  # Clean URLs: /talent instead of /talent.html, /Attention/ instead of /Attention/index.html.
+  # Old links that still end in .html keep working: they redirect to the clean address.
+  RewriteCond %{THE_REQUEST} \s/+(.*?)index\.html[\s?]
+  RewriteRule ^ /%1 [R=301,L]
+  RewriteCond %{THE_REQUEST} \s/+(.+?)\.html[\s?]
+  RewriteRule ^ /%1 [R=301,L]
+
+  # Serve /name from name.html (visitors never see .html)
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteCond %{REQUEST_FILENAME}.html -f
+  RewriteRule ^(.+?)/?$ $1.html [L]
+</IfModule>

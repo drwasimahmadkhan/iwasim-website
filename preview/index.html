@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dr. Wasim Ahmad Khan Preview</title>
+<meta name="claude:search" content="Minimal blue light and dark themed landing page preview for an AI consultant and Forward Deployed Engineer. It leads with the client problems he solves, uses a layered portrait hero, scroll-stacking colour cards, photo panels that expand on hover, a bento grid and a short inquiry form. Has a theme toggle. Resembles a modern personal-brand consultancy site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Blue only, light and dark. One shape (--r) for cards, photos, panels. Pills for buttons and tags. Minimal copy. */
+:root{--paper:#eef3fb;--paper2:#e1e9f6;--ink:#0f1a33;--muted:#566790;--line:rgba(15,26,51,.12);--bar:rgba(238,243,251,.86);--edge:rgba(255,255,255,.75);--ring:rgba(255,255,255,.75);--sh-lo:rgba(70,100,160,.22);--sh-hi:rgba(255,255,255,.95);--lift-c:rgba(30,70,150,.42);--acc:#2563eb;--acc2:#1746b8;--mesh:.9;
+--s1-l:#9fd3ff;--s1:#4fb0ff;--s1-d:#1c6fc4;--s2-l:#8fb8ff;--s2:#3d7bff;--s2-d:#1b46b8;--s3-l:#8fe3ff;--s3:#28b9e8;--s3-d:#0b6e96;--s4-l:#b0b9ff;--s4:#6b78f0;--s4-d:#3037a8;--s5-l:#86e0e0;--s5:#1ba7b5;--s5-d:#0b6470;--s6-l:#a9c4e8;--s6:#5f8bc4;--s6-d:#2b4f86;
+--r:26px;--r-sm:14px;--display:'Fraunces',Georgia,serif;--body:'Manrope',system-ui,sans-serif;
+--soft:10px 12px 28px var(--sh-lo),-10px -10px 24px var(--sh-hi);--lift:0 30px 50px -26px var(--lift-c)}
+:root[data-theme="dark"]{--paper:#0a1020;--paper2:#060a14;--ink:#eef3ff;--muted:#9db0d3;--line:rgba(150,180,255,.15);--bar:rgba(10,16,32,.88);--edge:rgba(130,165,255,.16);--ring:rgba(130,165,255,.18);--sh-lo:rgba(0,0,0,.55);--sh-hi:rgba(120,160,255,.05);--lift-c:rgba(0,0,0,.8);--acc:#7fb0ff;--acc2:#a9c9ff;--mesh:.7;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;color-scheme:light}
+body{background:var(--paper);color:var(--ink);font:500 16px/1.7 var(--body);overflow-x:hidden}
+h1,h2,h3{font-family:var(--display);line-height:1.08;text-wrap:balance;font-weight:600}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<style>
+.mesh{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:var(--mesh);background:radial-gradient(900px 600px at 6% 4%,rgba(79,176,255,.3),transparent 60%),radial-gradient(800px 600px at 98% 26%,rgba(61,123,255,.24),transparent 60%),radial-gradient(900px 700px at 78% 100%,rgba(40,185,232,.24),transparent 60%),radial-gradient(700px 500px at 0% 90%,rgba(107,120,240,.2),transparent 60%)}
+.prog{position:fixed;top:0;left:0;height:3px;width:100%;background:linear-gradient(90deg,var(--s1),var(--s2),var(--s4));transform-origin:left;transform:scaleX(0);z-index:60}
+.wrap{width:min(1180px,100% - 32px);margin-inline:auto;position:relative;z-index:2}
+header{position:fixed;inset:12px 0 auto;z-index:50}
+.bar{position:relative;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 12px 10px 24px;border-radius:var(--r);background:var(--bar);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 10px 30px -14px var(--lift-c),inset 0 0 0 1px var(--edge)}
+.brand{font:700 20px var(--display);color:var(--acc2);white-space:nowrap}.brand i{font-weight:500;color:var(--ink)}
+nav{display:flex;align-items:center;gap:6px}
+nav a:not(.btn){padding:11px 16px;border-radius:999px;font-size:15.5px;font-weight:800;color:var(--ink);transition:background .25s,color .25s}
+nav a:not(.btn):hover{background:rgba(61,123,255,.16);color:var(--acc)}
+.tog{width:44px;height:44px;border-radius:var(--r-sm);border:0;background:var(--paper);box-shadow:var(--soft);color:var(--acc);font-size:19px;font-weight:800;cursor:pointer;line-height:1;margin:0 4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:18px 34px;border-radius:999px;border:0;font:800 15px/1 var(--body);letter-spacing:.06em;cursor:pointer;transition:transform .25s ease,filter .3s;will-change:transform;color:#fff}
+.btn.pri{background:linear-gradient(120deg,var(--s1),var(--s2) 55%,var(--s2-d));box-shadow:0 14px 28px -12px rgba(37,99,235,.8)}
+.btn.pri:hover{filter:brightness(1.1)}
+.btn.soft{background:var(--paper);color:var(--ink);box-shadow:var(--soft)}
+nav .btn{padding:14px 24px;margin-left:6px}
+.burger{display:none;width:44px;height:44px;flex:none;border-radius:var(--r-sm);border:0;background:var(--paper);box-shadow:var(--soft);color:var(--acc);font-size:20px;font-weight:800;cursor:pointer}
+@media(max-width:1040px){.burger{display:block}.brand{font-size:17px;overflow:hidden;text-overflow:ellipsis}
+nav{display:none;position:absolute;left:0;right:0;top:calc(100% + 10px);flex-direction:column;align-items:stretch;gap:4px;padding:14px;border-radius:var(--r);background:var(--paper);box-shadow:var(--soft),0 20px 40px -20px var(--lift-c)}
+nav.open{display:flex}nav a:not(.btn){padding:15px 16px;font-size:17px;border-radius:var(--r-sm)}nav .tog{align-self:flex-start;margin:6px 0}nav .btn{margin:4px 0 0}}
+.eyebrow{display:inline-block;padding:7px 16px;border-radius:999px;background:linear-gradient(120deg,var(--cl),var(--cd));color:#fff;font:800 11px var(--body);letter-spacing:.18em}
+.grad{font-weight:500;background:linear-gradient(100deg,var(--s2),var(--s1) 55%,var(--s3));-webkit-background-clip:text;background-clip:text;color:transparent}
+section.blk{padding:110px 0;position:relative}
+.band{background:linear-gradient(180deg,transparent,var(--tint),transparent)}
+.rv{transform:translateY(26px);transition:transform .9s cubic-bezier(.2,.7,.2,1)}.rv.in{transform:none}
+.sec-h{max-width:620px;margin:0 0 44px}
+.sec-h h2{font-size:clamp(32px,4.6vw,56px);margin:14px 0 12px;letter-spacing:-.02em}.sec-h p{color:var(--muted);font-size:17px}
+.ph{border-radius:var(--r);overflow:hidden;position:relative}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+#problems{--cl:var(--s2-l);--cd:var(--s2-d)}#proof{--cl:var(--s3-l);--cd:var(--s3-d)}#about2{--cl:var(--s4-l);--cd:var(--s4-d)}#ways{--cl:var(--s1-l);--cd:var(--s1-d)}#contact{--cl:var(--s5-l);--cd:var(--s5-d)}
+@media(max-width:700px){section.blk{padding:72px 0}.btn{padding:17px 26px}}
+</style>
+<div class="mesh"></div><div class="prog" id="prog"></div>
+<header><div class="wrap"><div class="bar">
+  <a class="brand" href="#top">Dr. Wasim<i> Ahmad Khan</i></a>
+  <nav id="nav"><a href="#proof">In action</a><a href="#problems">Problems I solve</a><a href="#ways">Work together</a><a href="#talent-seeker">Talent hub</a><button class="tog" id="tog" type="button" aria-label="Switch between light and dark">☾</button><a class="btn pri mag" href="#contact">Book a 1:1</a></nav>
+  <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="Open menu">☰</button>
+</div></div></header>
+<main id="home">
+
+<style>
+.hero{position:relative;padding:140px 0 90px;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.frame{padding:46px 42px 42px;border-radius:var(--r);border:2px solid rgba(61,123,255,.3);background:var(--paper);box-shadow:var(--soft)}
+.frame .eyebrow{--cl:var(--s2-l);--cd:var(--s2-d)}
+.hero h1{font-size:clamp(38px,5vw,66px);letter-spacing:-.03em;margin:18px 0 18px}
+.hero p.lead{color:var(--muted);font-size:18px;max-width:44ch}
+.cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.facts b{padding:9px 16px;border-radius:999px;font-size:13px;font-weight:800;color:#fff;background:linear-gradient(120deg,var(--l),var(--d))}
+.facts b:nth-child(1){--l:var(--s1);--d:var(--s1-d)}.facts b:nth-child(2){--l:var(--s3);--d:var(--s3-d)}.facts b:nth-child(3){--l:var(--s4);--d:var(--s4-d)}
+.stage{position:relative;height:590px;perspective:1200px}
+.layer{position:absolute;transform-style:preserve-3d;will-change:transform}
+.layer>div{width:100%;height:100%;border-radius:var(--r);animation:bob 8s ease-in-out infinite alternate}
+@keyframes bob{to{transform:translateY(-12px)}}
+.main,.p1,.p2{left:50%;top:40px;width:340px;height:490px;margin-left:-170px}
+.main>div{box-shadow:var(--lift),0 0 0 8px var(--ring);overflow:hidden}
+.main img{width:100%;height:100%;object-fit:cover;object-position:72% 22%}
+.p1>div{background:linear-gradient(150deg,var(--s1-l),var(--s2-d));rotate:-7deg;animation-duration:10s}
+.p2>div{background:linear-gradient(150deg,var(--s3),var(--s4-d));rotate:6deg;animation-duration:9s}
+.chip{left:50%;bottom:6px;width:280px;margin-left:-140px}
+.chip>div{padding:14px 20px;background:var(--paper);box-shadow:var(--soft);font-size:13px;line-height:1.35;font-weight:700;color:var(--muted)}
+.chip b{display:block;font:700 17px var(--display);color:var(--ink)}
+@media(max-width:900px){.hero{padding:120px 0 60px}.hero .wrap{grid-template-columns:1fr}.stage{height:530px}.main,.p1,.p2{width:280px;height:420px;margin-left:-140px}}
+@media(max-width:520px){.frame{padding:30px 22px 26px}.cta .btn{flex:1 1 100%}.stage{height:480px}.main,.p1,.p2{width:240px;height:370px;margin-left:-120px}.chip{width:250px;margin-left:-125px}}
+</style>
+<section class="oh" id="top" aria-label="Introduction"><div class="oh-stage">
+  <div class="oh-copy">
+    <h1 class="h1"><span class="l1">Make AI solve</span><span class="l2">real problems.</span></h1>
+    <p class="sub">AI consultant &middot; Forward Deployed Engineer (FDE), MachXel Technologies</p>
+    <div class="oh-cta"><a class="btn pri mag" href="#contact">Book a 1:1</a><a class="btn soft mag" href="#problems">See problems</a></div>
+  </div>
+  <svg class="abs lines" viewBox="0 0 1440 981" aria-hidden="true"><path d="M219 450C219 530 262 600 420 614"/><path d="M1216 552C1214 606 1176 648 1016 664"/></svg>
+  <div class="oh-view"><div class="scene"><div class="world">
+    <img class="man lt" src="images/hero-ai.webp" width="720" height="720" alt="" fetchpriority="high"><img class="man dk" src="images/hero-ai-dark.webp" width="760" height="760" alt="" loading="lazy">
+    <div class="ringwrap" aria-hidden="true"><div class="orb"><div class="spin"></div></div></div>
+  </div></div></div>
+  <a class="card cardL" href="/lectures"><div class="fl"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span><h4>Lectures</h4><p>Slides online</p></div></a>
+  <a class="card cardR" href="/talent"><div class="fl"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.900 6.500 5.500M17 5.500a3.500 3.500 0 010 6.500M18.500 14.800c1.800.7 2.800 2.400 3 5.200"/></svg></span><h4>Talent hub</h4><p>Hire or get hired</p></div></a>
+  <div class="abs badge" aria-hidden="true"><svg class="ring" viewBox="0 0 90 90"><defs><path id="oh-circ" d="M45 45m-36 0a36 36 0 1 1 72 0a36 36 0 1 1 -72 0"/></defs><text><textPath href="#oh-circ" startOffset="0" textLength="222">AI CONSULTANT &bull; FDE MACHXEL &bull;</textPath></text></svg><svg class="star" viewBox="-15 -15 30 30"><path d="M0-15C1-4 3-1.600 13 0C3 1.600 1 4 0 15C-1 4-3 1.600-13 0C-3-1.600-1-4 0-15Z"/></svg></div>
+</div></section>
+
+<style>
+.stack{display:grid;gap:30px;padding-bottom:30px}
+.sc{--p:0;position:sticky;top:calc(96px + var(--i)*18px);height:430px;display:grid;grid-template-columns:1.05fr .95fr;gap:8px;padding:14px;border-radius:var(--r);background:var(--cd);background:linear-gradient(135deg,var(--cd),color-mix(in srgb,var(--cd) 55%,var(--c)));box-shadow:0 30px 60px -30px var(--cd);transform-origin:50% 0;will-change:transform;color:#fff;overflow:hidden}
+.sc::after{content:"";position:absolute;inset:0;background:#000;opacity:calc(var(--p)*.38);pointer-events:none}
+.sc .ph{border-radius:calc(var(--r) - 8px);height:100%}
+.sc .ph img{position:absolute;inset:0;transition:opacity .7s,transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.sc .ph img.b{opacity:0}
+.sc:hover .ph img{transform:scale(1.06)}.sc:hover .ph img.b,.sc.alt .ph img.b{opacity:1}
+.sc .nm{position:absolute;left:14px;bottom:14px;z-index:2;padding:8px 14px;border-radius:999px;background:rgba(5,10,25,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font:700 12px var(--body);letter-spacing:.05em;color:#fff}
+.sc .tx{display:flex;flex-direction:column;justify-content:center;padding:18px 26px 18px 22px;position:relative;z-index:1}
+.sc .num{font:600 clamp(60px,8vw,96px)/.9 var(--display);color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.6);letter-spacing:-.03em}
+.sc h3{font-size:clamp(26px,3vw,38px);color:#fff;margin:14px 0 12px}
+.sc p{color:rgba(255,255,255,.92);font-size:17px;max-width:34ch}
+.sc .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.sc .tags b{padding:8px 15px;border-radius:999px;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.45);font-size:12px;letter-spacing:.08em;font-weight:800}
+.sc:nth-child(1){--c:var(--s2);--cd:var(--s2-d)}.sc:nth-child(2){--c:var(--s1);--cd:var(--s1-d)}.sc:nth-child(3){--c:var(--s4);--cd:var(--s4-d)}.sc:nth-child(4){--c:var(--s3);--cd:var(--s3-d)}.sc:nth-child(5){--c:var(--s5);--cd:var(--s5-d)}.sc:nth-child(6){--c:var(--s6);--cd:var(--s6-d)}
+@media(max-width:760px){.sc{grid-template-columns:1fr;grid-template-rows:200px auto;height:auto;top:calc(84px + var(--i)*10px)}.sc .tx{padding:14px 12px 12px}.sc .num{font-size:52px}.sc h3{margin:8px 0}.sc p{font-size:16px}.sc .tags{margin-top:14px}}
+</style>
+<section class="blk band" id="problems" style="--tint:rgba(61,123,255,.1)"><div class="wrap">
+  <div class="sec-h rv"><span class="eyebrow">PROBLEMS I SOLVE</span><h2>Pick the one that sounds <span class="grad">like yours.</span></h2><p>Each one has a clear fix. Scroll and the cards stack up.</p></div>
+  <div class="ot-wrap" id="orbit">
+  <div class="ot-stage rv"><div class="ot-ring"></div>
+    <div class="ot-core" aria-hidden="true"><i></i><i></i><b></b></div>
+<button type="button" class="ot-node" data-i="images/ai-lectures2.webp" data-n="01" data-t="AI that makes things up" data-d="Systems that answer from your own data, accurately and privately." data-g="Enterprise RAG" data-l="Enterprise RAG" aria-pressed="false" aria-label="AI that makes things up"><span class="ot-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></span><span class="ot-lb">Enterprise RAG</span></button>
+<button type="button" class="ot-node" data-i="images/present.webp" data-n="02" data-t="No clear AI plan" data-d="A practical roadmap for where AI fits, built responsibly." data-g="Strategy" data-l="Strategy" aria-pressed="false" aria-label="No clear AI plan"><span class="ot-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></span><span class="ot-lb">Strategy</span></button>
+<button type="button" class="ot-node" data-i="images/slide.webp" data-n="03" data-t="A team that can&#x27;t build with AI" data-d="Hands-on sessions that leave real skills in the room." data-g="Workshops|Mentorship" data-l="Workshops" aria-pressed="false" aria-label="A team that can&#x27;t build with AI"><span class="ot-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5M16 4.5a3.5 3.5 0 010 7M18 14.8c2 .6 3.3 2.3 3.7 5.2"/></svg></span><span class="ot-lb">Workshops</span></button>
+<button type="button" class="ot-node" data-i="images/audience.webp" data-n="04" data-t="Machines that can&#x27;t share what they learn" data-d="Cloud frameworks so robots think together." data-g="Cloud robotics" data-l="Cloud robotics" aria-pressed="false" aria-label="Machines that can&#x27;t share what they learn"><span class="ot-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18a4.5 4.5 0 01-.5-9A6 6 0 0118 10a4 4 0 01-1 8z"/></svg></span><span class="ot-lb">Cloud robotics</span></button>
+<button type="button" class="ot-node" data-i="images/walk.webp" data-n="05" data-t="Quality checks you can&#x27;t trust" data-d="Vision systems for detection and automation." data-g="Edge|Cloud" data-l="Edge" aria-pressed="false" aria-label="Quality checks you can&#x27;t trust"><span class="ot-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><span class="ot-lb">Edge</span></button>
+<button type="button" class="ot-node" data-i="images/side.webp" data-n="06" data-t="Research that never ships" data-d="Long-horizon ideas turned into systems you can use." data-g="AGI research" data-l="AGI research" aria-pressed="false" aria-label="Research that never ships"><span class="ot-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 00-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0012 3z"/></svg></span><span class="ot-lb">AGI research</span></button>
+  </div>
+  <div class="ot-panel" id="otpanel" aria-live="polite"></div>
+</div>
+</div></section>
+
+<style>
+.moments{display:flex;gap:16px;height:500px}
+.mo{position:relative;flex:1;border-radius:var(--r);overflow:hidden;isolation:isolate;transition:flex .8s cubic-bezier(.2,.7,.2,1),box-shadow .4s;box-shadow:var(--soft);cursor:pointer}
+.mo:nth-child(1){--cl:var(--s1-l);--cd:var(--s1-d)}.mo:nth-child(2){--cl:var(--s3-l);--cd:var(--s3-d)}.mo:nth-child(3){--cl:var(--s4-l);--cd:var(--s4-d)}
+.moments:not(:hover) .mo:nth-child(1),.mo:hover{flex:2.6}
+.mo:hover{box-shadow:var(--lift)}
+.mo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:opacity .7s,transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.mo img.b{opacity:0}.mo:hover img.b,.moments:not(:hover) .mo:nth-child(1) img.b,.mo.alt img.b{opacity:1}
+.mo:hover img,.moments:not(:hover) .mo:nth-child(1) img{transform:scale(1.06)}
+.mo::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 32%,var(--cd) 118%);opacity:.92}
+.mo .tx{position:absolute;left:0;right:0;bottom:0;padding:26px 26px 30px;color:#fff}
+.mo small{display:inline-block;padding:7px 14px;border-radius:999px;background:linear-gradient(120deg,var(--cl),var(--cd));font:800 11px var(--body);letter-spacing:.18em;color:#fff}
+.mo h3{font-size:28px;margin:14px 0 0;color:#fff}
+.mo p{max-width:34ch;font-size:16px;color:rgba(255,255,255,.92);max-height:0;opacity:0;overflow:hidden;transition:max-height .7s,opacity .6s .1s,margin .5s}
+.mo:hover p,.moments:not(:hover) .mo:nth-child(1) p{max-height:110px;opacity:1;margin-top:10px}
+@media(max-width:860px){.moments{flex-direction:column;height:auto}.mo,.moments:not(:hover) .mo:nth-child(1),.mo:hover{flex:none;height:360px}.mo p{max-height:110px;opacity:1;margin-top:10px}.mo:not(.alt) img.b{opacity:0!important}.mo.alt img.b{opacity:1!important}}
+</style>
+<section class="blk band" id="proof" style="--tint:rgba(40,185,232,.12)"><div class="wrap">
+  <div class="sec-h rv"><span class="eyebrow">IN ACTION</span><h2>Real rooms. <span class="grad">Real people.</span></h2><p>Hover or tap a panel.</p></div>
+  <div class="moments rv">
+    <article class="mo"><img class="a" src="images/gesture.webp" alt="Dr. Wasim Ahmad Khan giving a talk" style="object-position:50% 34%"><img class="b" src="images/talk.webp" alt="" style="object-position:50% 36%"><div class="tx"><small>TALKS</small><h3>Keynotes</h3><p>AI explained clearly, without the hype.</p></div></article>
+    <article class="mo"><img class="a" src="images/hall.webp" alt="Dr. Wasim Ahmad Khan teaching" style="object-position:72% 50%"><img class="b" src="images/board.webp" alt="" style="object-position:50% 52%"><div class="tx"><small>TEACHING</small><h3>Workshops</h3><p>Hands-on, so your team can build after.</p></div></article>
+    <article class="mo"><img class="a" src="images/award.webp" alt="Dr. Wasim Ahmad Khan receiving a certificate" style="object-position:50% 45%"><img class="b" src="images/group.webp" alt="" style="object-position:50% 50%"><div class="tx"><small>RECOGNITION</small><h3>Awards</h3><p>Programs and partners who trust the work.</p></div></article>
+  </div>
+</div></section>
+
+<style>
+.ways{border-top:1px solid var(--line)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:28px 4px;border-bottom:1px solid var(--line);cursor:pointer}
+.row h3{font-size:clamp(28px,4.4vw,52px);font-weight:500;letter-spacing:-.02em;transition:transform .5s cubic-bezier(.2,.7,.2,1),color .3s}
+.row span{color:var(--muted);font-size:16px;max-width:32ch;text-align:right}
+.row i{font:800 12px var(--body);letter-spacing:.14em;color:#fff;background:linear-gradient(120deg,var(--cl),var(--cd));padding:6px 12px;border-radius:999px;margin-right:18px;vertical-align:middle;font-style:normal}
+.row:hover h3{transform:translateX(16px);color:var(--cd)}
+:root[data-theme="dark"] .row:hover h3{color:var(--cl)}
+.row:nth-child(1){--cl:var(--s1-l);--cd:var(--s1-d)}.row:nth-child(2){--cl:var(--s2-l);--cd:var(--s2-d)}.row:nth-child(3){--cl:var(--s3-l);--cd:var(--s3-d)}.row:nth-child(4){--cl:var(--s4-l);--cd:var(--s4-d)}
+.float{position:fixed;left:0;top:0;width:260px;height:190px;border-radius:var(--r);pointer-events:none;z-index:70;overflow:hidden;opacity:0;transform:scale(.7);transition:opacity .3s,transform .4s;box-shadow:var(--lift),0 0 0 6px var(--paper);will-change:left,top}
+.float.on{opacity:1;transform:scale(1)}.float img{width:100%;height:100%;object-fit:cover}
+@media(max-width:700px){.row{flex-direction:column;align-items:flex-start;gap:6px}.row span{text-align:left}.float{display:none}}
+</style>
+<section class="blk band" id="ways" style="padding-top:60px;--tint:rgba(79,176,255,.1)"><div class="wrap">
+  <div class="sec-h rv"><span class="eyebrow">WORK TOGETHER</span><h2>Four ways <span class="grad">in.</span></h2></div>
+  <div class="ways rv">
+    <div class="row" data-img="images/smile.webp" data-pos="70% 22%"><h3><i>01</i>1:1 consultancy</h3><span>Private sessions until it is solved.</span></div>
+    <div class="row" data-img="images/ai.webp" data-pos="50% 40%"><h3><i>02</i>Keynotes</h3><span>Clear, honest talks for your event.</span></div>
+    <div class="row" data-img="images/hall.webp" data-pos="50% 50%"><h3><i>03</i>Workshops</h3><span>Hands-on training for teams.</span></div>
+    <div class="row" data-img="images/award.webp" data-pos="50% 45%"><h3><i>04</i>Mentorship</h3><span>Ongoing guidance for builders.</span></div>
+  </div>
+</div></section>
+<div class="float" id="float"><img alt="" src="images/smile.webp"></div>
+
+<style>
+.bento{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:240px;gap:18px;perspective:1400px}
+.bt{position:relative;border-radius:var(--r);overflow:hidden;isolation:isolate;color:#fff;box-shadow:var(--soft);transition:transform .25s ease-out,box-shadow .4s;will-change:transform;cursor:pointer}
+.bt:hover{box-shadow:0 34px 56px -26px var(--cd)}
+.bt img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-3;transition:opacity .7s,transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.bt img.b{opacity:0}.bt:hover img.b,.bt.alt img.b{opacity:1}.bt:hover img{transform:scale(1.07)}
+.bt::before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(180deg,transparent 18%,var(--cd) 108%);opacity:.94}
+.bt::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(115deg,transparent 38%,rgba(255,255,255,.32) 50%,transparent 62%);transform:translateX(-130%);transition:transform 1s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+.bt:hover::after{transform:translateX(130%)}
+.bt .in{position:absolute;left:0;right:0;bottom:0;padding:22px 24px 24px}
+.bt .lb{display:inline-block;padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.45);font:800 11px var(--body);letter-spacing:.2em}
+.bt h3{font-size:clamp(24px,2.6vw,34px);color:#fff;margin-top:12px;line-height:1.1}
+.bt .sub{font-size:14px;font-weight:700;letter-spacing:.04em;color:rgba(255,255,255,.92);margin-top:6px}
+.bt .big{font:600 clamp(60px,7vw,92px)/.9 var(--display);color:rgba(255,255,255,.16);-webkit-text-stroke:1.6px rgba(255,255,255,.9);letter-spacing:-.03em;margin-top:12px}
+.bt .pl{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.bt .pl b{padding:8px 15px;border-radius:999px;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.45);font-size:13px;font-weight:800;letter-spacing:.04em;transition:transform .4s cubic-bezier(.2,.7,.2,1),background .3s}
+.bt:hover .pl b{transform:translateY(-4px);background:rgba(255,255,255,.32)}
+.bt.a{grid-column:span 2;grid-row:span 2;--cl:var(--s2-l);--c:var(--s2);--cd:var(--s2-d)}
+.bt.b2{--cl:var(--s3-l);--c:var(--s3);--cd:var(--s3-d)}
+.bt.c{grid-row:span 2;--cl:var(--s4-l);--c:var(--s4);--cd:var(--s4-d)}
+.bt.d{--cl:var(--s1-l);--c:var(--s1);--cd:var(--s1-d)}
+.bt.b2::before,.bt.d::before{background:linear-gradient(180deg,rgba(0,0,0,.05) 0%,var(--cd) 82%)}
+.bt.a h3{font-size:clamp(30px,3.6vw,48px)}
+@media(max-width:900px){.bento{grid-template-columns:1fr 1fr}.bt.c{grid-row:span 1;grid-column:span 2}.bt.a{grid-row:span 2}}
+@media(max-width:560px){.bento{grid-template-columns:1fr;grid-auto-rows:260px}.bt.a,.bt.c{grid-column:auto;grid-row:auto}.bt.a{grid-row:span 2}}
+</style>
+<style>
+.tz{display:grid;grid-template-columns:1.3fr 1fr;gap:30px;align-items:center;padding:40px;border-radius:var(--r);color:#fff;background:linear-gradient(135deg,var(--s2-d),color-mix(in srgb,var(--s2-d) 45%,var(--s1)));box-shadow:0 30px 60px -30px var(--s2-d)}
+.tz .eyebrow{background:rgba(255,255,255,.22);--cl:transparent}
+.tz h2{font-size:clamp(28px,3.6vw,44px);margin:14px 0 10px;color:#fff}.tz p{font-size:17px;color:rgba(255,255,255,.92);max-width:44ch;font-weight:600}
+.tz .cta{margin:0;justify-content:flex-end}
+.tz .btn.pri{background:#fff;color:var(--s2-d);box-shadow:0 12px 26px -12px rgba(0,0,0,.5)}
+.tz .btn.soft{background:rgba(255,255,255,.16);color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.7)}
+@media(max-width:860px){.tz{grid-template-columns:1fr;padding:28px 22px}.tz .cta{justify-content:flex-start}}
+</style>
+<section class="blk" style="padding:20px 0"><div class="wrap rv"><div class="tz"><div><span class="eyebrow">TALENT HUB</span><h2>Looking for a job, or hiring?</h2><p>Fresh grads and job seekers create a profile. Recruiters find a match and write directly.</p></div><div class="cta"><a class="btn pri mag" href="#talent-seeker">Create my profile</a><a class="btn soft mag" href="#talent-recruiter">Find talent</a></div></div></div></section>
+
+<section class="blk" id="about2" style="padding-top:20px"><div class="wrap rv"><div class="bento">
+  <article class="bt tilt a"><img class="a" src="images/smile.webp" alt="Dr. Wasim Ahmad Khan" style="object-position:72% 22%"><img class="b" src="images/gesture.webp" alt="" style="object-position:50% 34%"><div class="in"><span class="lb">YOU WRITE TO</span><h3>Dr. Wasim Ahmad Khan</h3><div class="sub">Forward Deployed Engineer (FDE) at MachXel Technologies</div></div></article>
+  <article class="bt tilt b2"><img class="a" src="images/award.webp" alt="" style="object-position:50% 38%"><img class="b" src="images/group.webp" alt="" style="object-position:50% 50%"><div class="in"><span class="lb">CREDENTIAL</span><div class="big">PhD</div><div class="sub">Computer Science</div></div></article>
+  <article class="bt tilt c"><img class="a" src="images/slide.webp" alt="" style="object-position:70% 40%"><img class="b" src="images/board.webp" alt="" style="object-position:50% 40%"><div class="in"><span class="lb">FOCUS</span><div class="pl"><b>LLMs</b><b>Super AI</b><b>Quantum</b><b>AGI</b><b>Vision</b><b>Robotics</b></div></div></article>
+  <article class="bt tilt d"><img class="a" src="images/group.webp" alt="" style="object-position:50% 50%"><img class="b" src="images/hall.webp" alt="" style="object-position:70% 50%"><div class="in"><span class="lb">FORMAT</span><div class="big">1:1</div><div class="sub">Worldwide</div></div></article>
+</div></div></section>
+
+<style>
+.contact{display:grid;grid-template-columns:.85fr 1.15fr;gap:56px;align-items:start}
+.contact h2{font-size:clamp(40px,6vw,76px);margin:16px 0 18px;letter-spacing:-.03em}
+.steps{list-style:none;padding:0;display:grid;gap:16px;margin-top:20px}
+.steps li{display:flex;gap:16px;color:var(--muted)}.steps b{font:600 22px var(--display);color:var(--c)}.steps strong{color:var(--ink);display:block;font-weight:800}
+.steps li:nth-child(1){--c:var(--s2)}.steps li:nth-child(2){--c:var(--s3)}.steps li:nth-child(3){--c:var(--s4)}
+form{--cl:var(--s1-l);--cd:var(--s2-d);padding:34px;border-radius:var(--r);background:var(--paper);box-shadow:var(--soft);display:grid;grid-template-columns:1fr 1fr;gap:18px;position:relative;overflow:hidden}
+form::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:linear-gradient(90deg,var(--cl),var(--cd))}
+form .full{grid-column:1/-1}
+label{display:grid;gap:7px;font:800 11.5px var(--body);letter-spacing:.14em;color:var(--acc)}
+input,select,textarea{font:600 16px var(--body);color:var(--ink);background:var(--paper);border:0;border-radius:var(--r-sm);padding:15px 16px;width:100%;box-shadow:inset 4px 4px 10px var(--sh-lo),inset -4px -4px 10px var(--sh-hi)}
+input:focus,select:focus,textarea:focus{outline:2px solid rgba(61,123,255,.55)}
+select option{background:var(--paper)}
+textarea{min-height:110px;resize:vertical}
+.note{font-size:14px;font-weight:700;color:var(--acc);min-height:20px}
+@media(max-width:860px){.contact{grid-template-columns:1fr}form{grid-template-columns:1fr;padding:24px 20px}}
+footer{padding:54px 0 30px;color:var(--ink);font-weight:700;font-size:16px;position:relative;z-index:2;border-top:1px solid var(--line);background:var(--paper2)}
+.fg{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
+.fg .bn{font:700 28px var(--display);color:var(--ink);line-height:1.1}.fg .bn i{font-weight:500;color:var(--acc)}
+.fg h4{font:800 11px var(--body);letter-spacing:.2em;color:var(--acc);margin-bottom:14px}
+.fg ul{list-style:none;padding:0;display:grid;gap:10px;font-weight:800;font-size:16px}
+.fg p{font-weight:700;opacity:.92}
+footer a:hover{color:var(--acc)}.fb{font-weight:800}
+.fb{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);font-size:12px;letter-spacing:.06em}
+.top{position:fixed;right:18px;bottom:18px;z-index:55;width:48px;height:48px;border-radius:var(--r-sm);border:0;background:linear-gradient(120deg,var(--s1),var(--s2-d));color:#fff;font-size:20px;font-weight:800;cursor:pointer;box-shadow:0 14px 26px -10px rgba(37,99,235,.8);opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .3s,transform .3s}
+.top.on{opacity:1;pointer-events:auto;transform:none}
+@media(max-width:760px){.fg{grid-template-columns:1fr}}
+</style>
+<section class="blk band" id="contact" style="--tint:rgba(27,167,181,.1)"><div class="wrap contact">
+  <div class="rv"><span class="eyebrow">WRITE TO DR. WASIM AHMAD KHAN</span><h2>Tell me the <span class="grad">problem.</span></h2>
+    <ol class="steps"><li><b>01</b><span><strong>You write</strong>What is stuck, and a preferred slot.</span></li><li><b>02</b><span><strong>I reply</strong>A personal email from me.</span></li><li><b>03</b><span><strong>We agree</strong>The fix and the scope.</span></li></ol></div>
+  <form id="f" class="rv" novalidate>
+    <label>NAME<input required></label><label>EMAIL<input type="email" required></label>
+    <label>I AM<select><option>Company</option><option>Student</option><option>Researcher</option><option>Individual</option></select></label>
+    <label>MODE<select><option>Online, anywhere</option><option>Onsite, in person</option></select></label>
+    <label class="full">WHAT IS THE PROBLEM?<textarea></textarea></label>
+    <div class="full" style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><button class="btn pri mag" type="submit">Send inquiry →</button><span class="note" id="note" role="status"></span></div>
+  </form>
+</div></section>
+</main>
+
+<style>
+.seg{display:inline-flex;gap:6px;padding:6px;border-radius:999px;background:var(--paper);box-shadow:var(--soft);margin:4px 0 24px;flex-wrap:wrap}
+.seg button{padding:14px 26px;border:0;border-radius:999px;background:transparent;color:var(--ink);font:800 15px var(--body);cursor:pointer;transition:background .25s,color .25s}
+.seg button[aria-selected="true"]{background:linear-gradient(120deg,var(--s1),var(--s2-d));color:#fff;box-shadow:0 10px 22px -10px rgba(37,99,235,.8)}
+.notice{padding:14px 18px;border-radius:var(--r-sm);background:rgba(61,123,255,.12);border:1px solid rgba(61,123,255,.32);font-size:14.5px;font-weight:700;margin-bottom:26px}
+.tgrid{display:grid;grid-template-columns:1.25fr .95fr;gap:26px;align-items:start}
+.panel{padding:30px;border-radius:var(--r);background:var(--paper);box-shadow:var(--soft);position:relative;overflow:hidden}
+.panel::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:linear-gradient(90deg,var(--s1-l),var(--s2-d))}
+#sf{display:block}
+.panel h3{font-size:26px;margin-bottom:6px}.panel .sub2{color:var(--muted);font-size:15.5px;font-weight:600;margin-bottom:22px}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.fgrid .full{grid-column:1/-1}
+.hint2{font:600 12.5px var(--body);color:var(--muted);letter-spacing:.01em}
+.tagbox{display:flex;flex-wrap:wrap;gap:8px;padding:10px;border-radius:var(--r-sm);background:var(--paper);box-shadow:inset 4px 4px 10px var(--sh-lo),inset -4px -4px 10px var(--sh-hi)}
+.tagbox input{flex:1;min-width:140px;box-shadow:none;background:transparent;padding:7px 8px}
+.tagbox input:focus{outline:none}
+.tagbox:focus-within{outline:2px solid rgba(61,123,255,.55)}
+.tchip{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;background:rgba(61,123,255,.14);border:1px solid rgba(61,123,255,.34);font:800 12.5px var(--body);color:var(--ink);line-height:1.2}
+.tchip.m{background:linear-gradient(120deg,var(--s3),var(--s5-d));border-color:transparent;color:#fff}
+.tchip button{border:0;background:transparent;color:inherit;font-size:15px;font-weight:800;cursor:pointer;padding:0 0 0 2px;line-height:1}
+.sugg{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.sugg button{padding:7px 13px;border-radius:999px;border:1px dashed rgba(61,123,255,.55);background:transparent;color:var(--ink);font:800 12.5px var(--body);cursor:pointer}
+.sugg button:hover,.sugg button[aria-pressed="true"]{background:rgba(61,123,255,.18)}
+.sugg button[aria-pressed="true"]{border-style:solid;background:linear-gradient(120deg,var(--s1),var(--s2-d));color:#fff;border-color:transparent}
+.check{display:flex;gap:12px;align-items:flex-start;font:700 14.5px/1.5 var(--body);letter-spacing:0;color:var(--ink)}
+.check input{width:22px;height:22px;margin-top:2px;flex:none;accent-color:#2563eb;box-shadow:none}
+.err{color:#d6336c;font-weight:800;font-size:14px;min-height:20px}
+:root[data-theme="dark"] .err{color:#ff8fb0}
+.ok{color:var(--acc);font-weight:800;font-size:14.5px;min-height:20px}
+.rowb{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn.sm{padding:13px 22px;font-size:13.5px}
+.btn.danger{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px rgba(214,51,108,.6)}
+.side{display:grid;gap:22px;position:sticky;top:96px}
+.empty{padding:26px;border-radius:var(--r-sm);border:1px dashed var(--line);color:var(--muted);font-weight:700;text-align:center}
+.msg{padding:16px 18px;border-radius:var(--r-sm);background:rgba(61,123,255,.1);border:1px solid rgba(61,123,255,.28);display:grid;gap:6px;font-size:15px}
+.msg b{font-weight:800}.msg small{color:var(--muted);font-weight:700}.msg p{white-space:pre-wrap;word-break:break-word;font-weight:600}
+.msgs{display:grid;gap:12px;max-height:420px;overflow:auto}
+.fbar{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:14px;align-items:end}
+.fbar .full{grid-column:1/-1}
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:24px}
+.pc2{position:relative;border-radius:var(--r);background:var(--paper);box-shadow:var(--soft);padding:22px;display:flex;flex-direction:column;gap:14px;transition:transform .25s,box-shadow .3s;overflow:hidden}
+.pc2:hover{transform:translateY(-4px);box-shadow:var(--lift)}
+.ph2{display:flex;gap:14px;align-items:center;padding-right:64px}
+.av{width:56px;height:56px;flex:none;border-radius:var(--r-sm);display:grid;place-items:center;font:700 22px var(--display);color:#fff;background:linear-gradient(135deg,var(--l),var(--d))}
+.pc2 h4{font:700 20px/1.2 var(--display)}.pc2 .hl{color:var(--muted);font-size:14.5px;font-weight:700;line-height:1.4}
+.meta2{display:flex;flex-wrap:wrap;gap:8px}.meta2 span.mt{padding:5px 11px;border-radius:999px;font-size:12px;font-weight:800;background:rgba(61,123,255,.12)}
+.match{display:grid;gap:6px;font:800 12px var(--body);letter-spacing:.1em;color:var(--acc)}
+.bar2{height:8px;border-radius:999px;background:rgba(61,123,255,.16);overflow:hidden}.bar2 i{display:block;height:100%;background:linear-gradient(90deg,var(--s3),var(--s2));border-radius:999px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto}
+.badge{position:absolute;top:16px;right:16px;font:800 10px var(--body);letter-spacing:.14em;padding:5px 10px;border-radius:999px;background:rgba(61,123,255,.16);color:var(--acc)}
+.cnt{font-weight:800;color:var(--muted);margin-top:18px}
+.mdl{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:20px;background:rgba(4,8,20,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.mdl[hidden]{display:none}
+.mbox{width:min(680px,100%);max-height:calc(100vh - 40px);overflow:auto;border-radius:var(--r);background:var(--paper);box-shadow:var(--lift);padding:32px;position:relative}
+.mx{position:absolute;right:16px;top:16px;width:44px;height:44px;border-radius:var(--r-sm);border:0;background:rgba(61,123,255,.16);color:var(--ink);font-size:18px;font-weight:800;cursor:pointer}
+.mbox h3{font-size:28px;padding-right:50px}.mbox h5{font:800 11.5px var(--body);letter-spacing:.16em;color:var(--acc);margin:20px 0 8px}
+.mbox p{font-weight:600;color:var(--ink)}
+.mbox a.lk{color:var(--acc);font-weight:800;text-decoration:underline;word-break:break-all}
+@media(max-width:1000px){.tgrid{grid-template-columns:1fr}.side{position:static}.pgrid{grid-template-columns:1fr 1fr}.fbar{grid-template-columns:1fr 1fr}.fbar .full{grid-column:1/-1}}
+@media(max-width:640px){.pgrid{grid-template-columns:1fr}.fgrid{grid-template-columns:1fr}.fbar{grid-template-columns:1fr}.panel{padding:22px 18px}.mbox{padding:24px 18px}.seg{display:flex}.seg button{flex:1;padding:14px 10px}.mdl{padding:10px}}
+</style>
+<main id="talent" hidden>
+<section class="blk" style="padding-top:128px"><div class="wrap">
+  <div class="sec-h"><span class="eyebrow" style="--cl:var(--s4-l);--cd:var(--s4-d)">TALENT HUB</span><h2>Get found. Or find your <span class="grad">match.</span></h2><p>Fresh graduates and job seekers create a profile. Recruiters search, match and write directly.</p></div>
+  <div class="seg" role="tablist" aria-label="Choose your role">
+    <button type="button" role="tab" id="tab-seeker" aria-controls="pane-seeker" aria-selected="true">I'm looking for a job</button>
+    <button type="button" role="tab" id="tab-recruiter" aria-controls="pane-recruiter" aria-selected="false">I'm hiring</button>
+  </div>
+  <div class="notice" id="tnote">Preview mode: no database is connected yet. Whatever you save here stays in your own browser only. The live site will store profiles on your server.</div>
+
+  <div id="pane-seeker" role="tabpanel" aria-labelledby="tab-seeker">
+    <div class="tgrid">
+      <form class="panel" id="sf" novalidate>
+        <h3>Create your profile</h3><p class="sub2">Takes two minutes. Recruiters never see your email, they write to you through the site.</p>
+        <div class="fgrid">
+          <label>FULL NAME<input id="s-name" autocomplete="name" maxlength="80"></label>
+          <label>EMAIL (PRIVATE)<input id="s-email" type="email" autocomplete="email" maxlength="120"></label>
+          <label class="full">HEADLINE<input id="s-head" maxlength="90" placeholder="e.g. BS Computer Science · aspiring ML engineer"></label>
+          <label>EXPERIENCE LEVEL<select id="s-level"><option value="">Choose…</option><option>Fresh graduate</option><option>0–2 years</option><option>2–5 years</option><option>5+ years</option></select></label>
+          <label>AVAILABILITY<select id="s-avail"><option>Immediately</option><option>Within 2 weeks</option><option>Within 1 month</option><option>Open to offers</option></select></label>
+          <label>CITY / COUNTRY<input id="s-loc" maxlength="60" placeholder="e.g. Lahore, Pakistan"></label>
+          <label>WORK MODE<select id="s-mode"><option>Remote</option><option>Hybrid</option><option>Onsite</option></select></label>
+          <div class="full"><label for="s-skill">SKILLS (ADD AT LEAST ONE)</label>
+            <div class="tagbox" id="tagbox"><span id="tags" style="display:contents"></span><input id="s-skill" maxlength="30" placeholder="Type a skill, press Enter" aria-label="Add a skill"></div>
+            <div class="sugg" id="sugg" aria-label="Suggested skills"></div></div>
+          <label class="full">EDUCATION<input id="s-edu" maxlength="120" placeholder="e.g. BS Computer Science, 2026"></label>
+          <label class="full">ABOUT YOU<textarea id="s-about" maxlength="500" placeholder="Two or three lines on what you want to work on."></textarea></label>
+          <label>LINKEDIN (OPTIONAL)<input id="s-li" maxlength="200" placeholder="https://"></label>
+          <label>GITHUB OR PORTFOLIO (OPTIONAL)<input id="s-gh" maxlength="200" placeholder="https://"></label>
+          <label class="check full" for="s-consent"><input type="checkbox" id="s-consent"><span>Show my profile to recruiters. I can delete it any time.</span></label>
+          <div class="full err" id="s-err" role="alert"></div>
+          <div class="full rowb"><button class="btn pri" type="submit">Save my profile</button><button class="btn danger sm" type="button" id="s-del" hidden>Delete my profile</button><span class="ok" id="s-ok" role="status"></span></div>
+        </div>
+      </form>
+      <div class="side">
+        <div class="panel"><h3>Your card</h3><p class="sub2">This is what recruiters see.</p><div id="live"></div></div>
+        <div class="panel"><h3>Messages for you</h3><p class="sub2" id="msub">Recruiter messages appear here.</p><div class="msgs" id="inbox"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="pane-recruiter" role="tabpanel" aria-labelledby="tab-recruiter" hidden>
+    <div class="panel">
+      <h3>Find your match</h3><p class="sub2">Pick the skills you need. Candidates are ranked by how many they have.</p>
+      <div class="fbar">
+        <label class="full">SEARCH<input id="r-q" placeholder="Name, role, city or keyword" maxlength="80"></label>
+        <label>LEVEL<select id="r-level"><option value="">Any</option><option>Fresh graduate</option><option>0–2 years</option><option>2–5 years</option><option>5+ years</option></select></label>
+        <label>WORK MODE<select id="r-mode"><option value="">Any</option><option>Remote</option><option>Hybrid</option><option>Onsite</option></select></label>
+        <label>AVAILABILITY<select id="r-avail"><option value="">Any</option><option>Immediately</option><option>Within 2 weeks</option><option>Within 1 month</option><option>Open to offers</option></select></label>
+        <label>SORT BY<select id="r-sort"><option value="match">Best match</option><option value="new">Newest</option></select></label>
+        <div class="full"><div class="hint2" style="margin-bottom:8px;font-weight:800;letter-spacing:.14em;color:var(--acc)">REQUIRED SKILLS</div><div class="sugg" id="r-skills" style="margin-top:0"></div></div>
+        <div class="full rowb"><button class="btn soft sm" type="button" id="r-reset">Clear filters</button></div>
+      </div>
+    </div>
+    <div class="cnt" id="r-count" role="status"></div>
+    <div class="pgrid" id="r-grid"></div>
+  </div>
+</div></section>
+</main>
+<div class="mdl" id="mdl" hidden><div class="mbox" role="dialog" aria-modal="true" aria-labelledby="m-title" id="mbox"><button class="mx" type="button" id="mx" aria-label="Close">✕</button><div id="mbody"></div></div></div>
+
+<footer><div class="wrap"><div class="fg">
+  <div><div class="bn">Dr. Wasim<i> Ahmad Khan</i></div><p style="margin-top:10px;max-width:36ch">Forward Deployed Engineer (FDE) at MachXel Technologies. 1:1 AI consultancy, keynotes and workshops worldwide.</p></div>
+  <div><h4>EXPLORE</h4><ul><li><a href="#proof">In action</a></li><li><a href="#problems">Problems I solve</a></li><li><a href="#ways">Work together</a></li><li><a href="#talent-seeker">Talent hub</a></li><li><a href="#contact">Book a 1:1</a></li></ul></div>
+  <div><h4>CONNECT</h4><ul><li><a href="https://www.linkedin.com/in/wasimahmadkhan/">LinkedIn</a></li><li><a href="https://scholar.google.com/citations?user=v9ERPtQAAAAJ&amp;hl=en">Google Scholar</a></li><li><a href="https://github.com/drwasimahmadkhan">GitHub</a></li></ul></div>
+</div><div class="fb">© 2026 DR. WASIM AHMAD KHAN · FORWARD DEPLOYED ENGINEER AT MACHXEL TECHNOLOGIES</div></div></footer>
+<button class="top" id="top-btn" type="button" aria-label="Back to top">↑</button>
+
+<script>
+(function(){
+var rm=matchMedia('(prefers-reduced-motion:reduce)').matches,fine=matchMedia('(pointer:fine)').matches;
+var $=function(s,c){return [].slice.call((c||document).querySelectorAll(s))};
+var root=document.documentElement,tg=document.getElementById('tog');
+function setTh(d){if(d)root.setAttribute('data-theme','dark');else root.removeAttribute('data-theme');tg.textContent=d?'☀':'☾'}
+try{setTh(localStorage.getItem('wk-theme')==='dark')}catch(e){}
+tg.addEventListener('click',function(){var d=root.getAttribute('data-theme')!=='dark';setTh(d);try{localStorage.setItem('wk-theme',d?'dark':'light')}catch(e){}});
+var bg=document.getElementById('burger'),nv=document.getElementById('nav');
+function menu(o){nv.classList.toggle('open',o);bg.setAttribute('aria-expanded',o);bg.textContent=o?'✕':'☰';bg.setAttribute('aria-label',o?'Close menu':'Open menu')}
+bg.addEventListener('click',function(){menu(!nv.classList.contains('open'))});
+$('a',nv).forEach(function(a){a.addEventListener('click',function(){menu(false)})});
+addEventListener('keydown',function(e){if(e.key==='Escape')menu(false)});
+addEventListener('resize',function(){if(innerWidth>1040)menu(false)});
+$('.mo,.sc,.bt').forEach(function(el){el.addEventListener('click',function(){el.classList.toggle('alt')})});
+var prog=document.getElementById('prog'),tb=document.getElementById('top-btn'),t=false;
+tb.addEventListener('click',function(){scrollTo({top:0,behavior:rm?'auto':'smooth'})});
+function onS(){var h=document.documentElement.scrollHeight-innerHeight;prog.style.transform='scaleX('+(h>0?scrollY/h:0)+')';tb.classList.toggle('on',scrollY>700);t=false}
+addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(onS)}},{passive:true});onS();
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.1});
+$('.rv').forEach(function(el,i){el.style.transitionDelay=(i%3)*80+'ms';io.observe(el)});
+if(rm)$('.rv').forEach(function(el){el.classList.add('in')});
+// hero layered parallax
+var layers=$('.layer'),tx=0,ty=0,cx=0,cy=0;
+if(fine&&!rm){var hero=document.getElementById('top');
+ hero.addEventListener('pointermove',function(e){var r=hero.getBoundingClientRect();tx=(e.clientX-r.left)/r.width-.5;ty=(e.clientY-r.top)/r.height-.5});
+ hero.addEventListener('pointerleave',function(){tx=ty=0});
+ (function loop(){cx+=(tx-cx)*.07;cy+=(ty-cy)*.07;var zs=innerWidth<700?.3:1;
+  layers.forEach(function(l){var d=+l.dataset.d;l.style.transform='translate3d('+(cx*d*-1.1)+'px,'+(cy*d*-.9)+'px,'+(d*zs)+'px) rotateY('+(cx*8)+'deg) rotateX('+(-cy*6)+'deg)'});
+  requestAnimationFrame(loop)})();
+ $('.tilt').forEach(function(c){
+  c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform='rotateY('+(x*10)+'deg) rotateX('+(-y*10)+'deg) translateY(-4px)'});
+  c.addEventListener('pointerleave',function(){c.style.transform=''})});
+ $('.mag').forEach(function(b){
+  b.addEventListener('pointermove',function(e){var r=b.getBoundingClientRect();b.style.transform='translate('+((e.clientX-r.left-r.width/2)*.2)+'px,'+((e.clientY-r.top-r.height/2)*.3)+'px)'});
+  b.addEventListener('pointerleave',function(){b.style.transform=''})});
+ var fl=document.getElementById('float'),fi=fl.querySelector('img'),fx=0,fy=0,mx=0,my=0;
+ addEventListener('pointermove',function(e){mx=e.clientX;my=e.clientY},{passive:true});
+ (function lp(){fx+=(mx-fx)*.14;fy+=(my-fy)*.14;fl.style.left=(fx+30)+'px';fl.style.top=(fy-95)+'px';requestAnimationFrame(lp)})();
+ $('.row').forEach(function(r){r.addEventListener('pointerenter',function(){fi.src=r.dataset.img;fi.style.objectPosition=r.dataset.pos;fl.classList.add('on')});r.addEventListener('pointerleave',function(){fl.classList.remove('on')})});
+}
+// scroll-stack deck
+var sc=$('.sc'),sk=false;
+function stackFx(){sk=false;if(rm)return;sc.forEach(function(c,i){var n=sc[i+1],p=0;if(n){var top=parseFloat(getComputedStyle(c).top)||0,d=n.getBoundingClientRect().top-top;p=Math.min(1,Math.max(0,1-d/c.offsetHeight))}c.style.setProperty('--p',p.toFixed(3));c.style.transform=p?'scale('+(1-p*.055).toFixed(4)+')':''})}
+addEventListener('scroll',function(){if(!sk){sk=true;requestAnimationFrame(stackFx)}},{passive:true});addEventListener('resize',stackFx);stackFx();
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var f=e.target,n=document.getElementById('note'),ins=f.querySelectorAll('input,select,textarea');
+ if(!f.checkValidity()){n.textContent='Please fill your name, a valid email and the problem.';f.reportValidity&&f.reportValidity();return}
+ if(f.querySelector('textarea').value.trim().length<10){n.textContent='Tell me a little more about the problem (10+ characters).';return}
+ n.textContent='Thanks. Preview mode: on the live site this is emailed to Dr. Wasim Ahmad Khan, who replies personally.';f.reset()});
+})();
+</script>
+
+<script>
+(function(){
+var $=function(s,c){return (c||document).querySelector(s)},$$=function(s,c){return [].slice.call((c||document).querySelectorAll(s))};
+var mem={};
+function ld(k,d){try{var v=localStorage.getItem(k);if(v!==null)return JSON.parse(v)}catch(e){}return (k in mem)?mem[k]:d}
+function sv(k,v){mem[k]=v;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function el(t,a,kids){var e=document.createElement(t);if(a)for(var x in a){if(x==='class')e.className=a[x];else if(x==='text')e.textContent=a[x];else e.setAttribute(x,a[x])}(kids||[]).forEach(function(c){if(c==null)return;e.appendChild(typeof c==='string'?document.createTextNode(c):c)});return e}
+var SEEDS=[];
+var SUGG=['Python','JavaScript','React','SQL','Machine Learning','Data analysis','UI/UX','Excel','Communication','Node.js','Java','Cloud'];
+var PAL=[['#9fd3ff','#1c6fc4'],['#8fb8ff','#1b46b8'],['#8fe3ff','#0b6e96'],['#b0b9ff','#3037a8'],['#86e0e0','#0b6470'],['#a9c4e8','#2b4f86']];
+function pal(n){var h=0;for(var i=0;i<(n||'').length;i++)h=(h*31+n.charCodeAt(i))>>>0;return PAL[h%PAL.length]}
+function initials(n){var p=(n||'').trim().split(/\s+/).filter(Boolean);return ((p[0]||'?')[0]+((p[1]||'')[0]||'')).toUpperCase()}
+function profiles(){return SEEDS.concat(ld('wk-profiles',[]))}
+function getMine(){var id=ld('wk-mine',null);if(!id)return null;var l=ld('wk-profiles',[]);for(var i=0;i<l.length;i++)if(l[i].id===id)return l[i];return null}
+function https(u){return typeof u==='string'&&/^https:\/\/[^\s]+$/i.test(u)}
+
+/* ---------- cards ---------- */
+function cardEl(p,o){o=o||{};var c=el('article',{class:'pc2'});
+ if(p.sample)c.appendChild(el('span',{class:'badge',text:'SAMPLE'}));
+ var col=pal(p.name),av=el('div',{class:'av',text:initials(p.name)});av.style.setProperty('--l',col[0]);av.style.setProperty('--d',col[1]);
+ c.appendChild(el('div',{class:'ph2'},[av,el('div',null,[el('h4',{text:p.name||'Your name'}),el('div',{class:'hl',text:p.headline||'Your headline'})])]));
+ var meta=el('div',{class:'meta2'});[p.level,p.location,p.mode,p.avail].forEach(function(x){if(x)meta.appendChild(el('span',{class:'mt',text:x}))});c.appendChild(meta);
+ var sk=el('div',{class:'meta2'});(p.skills||[]).slice(0,8).forEach(function(s){var m=o.req&&o.req.indexOf(s.toLowerCase())>-1;sk.appendChild(el('span',{class:m?'tchip m':'tchip',text:s}))});c.appendChild(sk);
+ if(o.score!=null){c.appendChild(el('div',{class:'match'},[el('span',{text:'MATCH '+o.score+'%'}),(function(){var b=el('div',{class:'bar2'});var i=el('i');i.style.width=o.score+'%';b.appendChild(i);return b})()]))}
+ if(!o.preview){var a=el('div',{class:'acts'});
+  var v=el('button',{class:'btn soft sm',type:'button',text:'View profile'});v.addEventListener('click',function(){openProfile(p)});
+  var k=el('button',{class:'btn pri sm',type:'button',text:'Contact'});k.addEventListener('click',function(){openContact(p)});
+  a.appendChild(v);a.appendChild(k);c.appendChild(a)}
+ return c}
+
+/* ---------- modal ---------- */
+var mdl=$('#mdl'),mbox=$('#mbox'),mbody=$('#mbody'),lastFocus=null;
+function openModal(nodes){lastFocus=document.activeElement;mbody.textContent='';nodes.forEach(function(n){mbody.appendChild(n)});mdl.hidden=false;document.body.style.overflow='hidden';var f=mbox.querySelector('input,textarea,button:not(.mx)')||$('#mx');setTimeout(function(){f&&f.focus()},30)}
+function closeModal(){mdl.hidden=true;document.body.style.overflow='';if(lastFocus&&lastFocus.focus)lastFocus.focus()}
+$('#mx').addEventListener('click',closeModal);
+mdl.addEventListener('click',function(e){if(e.target===mdl)closeModal()});
+addEventListener('keydown',function(e){if(mdl.hidden)return;if(e.key==='Escape')closeModal();if(e.key==='Tab'){var f=$$('button,input,textarea,select,a[href]',mbox).filter(function(x){return !x.disabled});if(!f.length)return;var a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
+
+function openProfile(p){
+ var col=pal(p.name),av=el('div',{class:'av',text:initials(p.name)});av.style.setProperty('--l',col[0]);av.style.setProperty('--d',col[1]);
+ var n=[el('div',{class:'ph2',style:'padding-right:50px'},[av,el('div',null,[el('h3',{id:'m-title',text:p.name,style:'padding:0'}),el('div',{class:'hl',text:p.headline,style:'color:var(--muted);font-weight:700'})])])];
+ var meta=el('div',{class:'meta2',style:'margin-top:16px'});[p.level,p.location,p.mode,p.avail].forEach(function(x){if(x)meta.appendChild(el('span',{class:'mt',text:x}))});n.push(meta);
+ if(p.about){n.push(el('h5',{text:'ABOUT'}));n.push(el('p',{text:p.about}))}
+ if(p.education){n.push(el('h5',{text:'EDUCATION'}));n.push(el('p',{text:p.education}))}
+ n.push(el('h5',{text:'SKILLS'}));var sk=el('div',{class:'meta2'});(p.skills||[]).forEach(function(s){sk.appendChild(el('span',{class:'tchip',text:s}))});n.push(sk);
+ var L=[];[['LinkedIn',p.links&&p.links.linkedin],['GitHub / portfolio',p.links&&p.links.site]].forEach(function(x){if(https(x[1]))L.push(el('p',null,[x[0]+': ',el('a',{class:'lk',href:x[1],target:'_blank',rel:'noopener noreferrer',text:x[1]})]))});
+ if(L.length){n.push(el('h5',{text:'LINKS'}));L.forEach(function(x){n.push(x)})}
+ var b=el('div',{class:'rowb',style:'margin-top:26px'});var k=el('button',{class:'btn pri',type:'button',text:'Contact '+p.name.split(' ')[0]});k.addEventListener('click',function(){openContact(p)});b.appendChild(k);n.push(b);
+ n.push(el('p',{class:'hint2',style:'margin-top:12px',text:'Email addresses stay private. Your message is relayed through the site.'}));
+ openModal(n)}
+
+function openContact(p){
+ var f=el('form',{novalidate:'novalidate'});
+ f.appendChild(el('h3',{id:'m-title',text:'Message '+p.name}));
+ f.appendChild(el('p',{class:'hint2',style:'margin:6px 0 18px',text:'Be specific about the role. '+p.name.split(' ')[0]+' sees your name, company and email, and replies if interested.'}));
+ var g=el('div',{class:'fgrid'});
+ function fld(id,lab,attrs,full,tag){var l=el('label',{class:full?'full':'',for:id,text:lab});var i=el(tag||'input',Object.assign({id:id},attrs||{}));l.appendChild(i);g.appendChild(l);return i}
+ fld('c-name','YOUR NAME',{autocomplete:'name',maxlength:'80'});fld('c-co','COMPANY',{autocomplete:'organization',maxlength:'80'});
+ fld('c-mail','WORK EMAIL',{type:'email',autocomplete:'email',maxlength:'120'});fld('c-role','ROLE YOU ARE HIRING FOR',{maxlength:'80'});
+ var ta=fld('c-msg','MESSAGE',{maxlength:'800',placeholder:'Why you think there is a match, and what happens next.'},true,'textarea');
+ var hp=el('input',{type:'text',id:'c-site',tabindex:'-1',autocomplete:'off','aria-hidden':'true',style:'position:absolute;left:-9999px;width:1px;height:1px;opacity:0'});g.appendChild(hp);
+ var er=el('div',{class:'full err',role:'alert'});g.appendChild(er);
+ var rb=el('div',{class:'full rowb'},[el('button',{class:'btn pri',type:'submit',text:'Send message'})]);g.appendChild(rb);
+ f.appendChild(g);
+ f.addEventListener('submit',function(e){e.preventDefault();er.textContent='';
+  var v=function(id){return $('#'+id,f).value.trim()};
+  if(hp.value){return}
+  if(v('c-name').length<2){er.textContent='Enter your name.';$('#c-name',f).focus();return}
+  if(v('c-co').length<2){er.textContent='Enter your company.';$('#c-co',f).focus();return}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('c-mail'))){er.textContent='Enter a valid work email.';$('#c-mail',f).focus();return}
+  if(v('c-msg').length<20){er.textContent='Write at least 20 characters so the candidate knows what you offer.';$('#c-msg',f).focus();return}
+  var m=ld('wk-messages',[]);m.push({id:'m'+Date.now(),to:p.id,toName:p.name,fromName:v('c-name'),company:v('c-co'),email:v('c-mail'),role:v('c-role'),text:v('c-msg'),created:Date.now()});sv('wk-messages',m);renderInbox();
+  openModal([el('h3',{id:'m-title',text:'Message sent'}),el('p',{style:'margin-top:12px',text:p.name.split(' ')[0]+' will see your message and can reply to '+v('c-mail')+'. In this preview it is saved in your browser only; on the live site it is emailed through the relay.'}),el('div',{class:'rowb',style:'margin-top:22px'},[(function(){var b=el('button',{class:'btn pri',type:'button',text:'Done'});b.addEventListener('click',closeModal);return b})()])])});
+ openModal([f])}
+
+/* ---------- seeker ---------- */
+var tags=[],tagsEl=$('#tags'),skillIn=$('#s-skill');
+function renderTags(){tagsEl.textContent='';tags.forEach(function(t,i){var b=el('button',{type:'button','aria-label':'Remove '+t,text:'×'});b.addEventListener('click',function(){tags.splice(i,1);renderTags();updateLive()});tagsEl.appendChild(el('span',{class:'tchip'},[t,b]))});
+ $$('button',$('#sugg')).forEach(function(b){b.setAttribute('aria-pressed',tags.map(function(x){return x.toLowerCase()}).indexOf(b.textContent.toLowerCase())>-1)})}
+function addTag(t){t=t.trim().replace(/\s+/g,' ');if(!t||t.length>30)return;if(tags.length>=15)return;if(tags.map(function(x){return x.toLowerCase()}).indexOf(t.toLowerCase())>-1)return;tags.push(t);renderTags();updateLive()}
+skillIn.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===','){e.preventDefault();addTag(skillIn.value);skillIn.value=''}else if(e.key==='Backspace'&&!skillIn.value&&tags.length){tags.pop();renderTags();updateLive()}});
+skillIn.addEventListener('blur',function(){if(skillIn.value.trim()){addTag(skillIn.value);skillIn.value=''}});
+SUGG.forEach(function(s){var b=el('button',{type:'button','aria-pressed':'false',text:s});b.addEventListener('click',function(){var i=tags.map(function(x){return x.toLowerCase()}).indexOf(s.toLowerCase());if(i>-1)tags.splice(i,1);else addTag(s);renderTags();updateLive()});$('#sugg').appendChild(b)});
+function formData(){var g=function(id){return $('#'+id).value.trim()};return {name:g('s-name'),email:g('s-email'),headline:g('s-head'),level:g('s-level'),avail:g('s-avail'),location:g('s-loc'),mode:g('s-mode'),skills:tags.slice(),education:g('s-edu'),about:g('s-about'),links:{linkedin:g('s-li'),site:g('s-gh')}}}
+function updateLive(){var l=$('#live');l.textContent='';l.appendChild(cardEl(formData(),{preview:true}))}
+['s-name','s-head','s-level','s-avail','s-loc','s-mode','s-edu'].forEach(function(id){$('#'+id).addEventListener('input',updateLive);$('#'+id).addEventListener('change',updateLive)});
+function fillForm(p){var set=function(id,v){$('#'+id).value=v||''};set('s-name',p.name);set('s-email',p.email);set('s-head',p.headline);set('s-level',p.level);set('s-avail',p.avail||'Immediately');set('s-loc',p.location);set('s-mode',p.mode||'Remote');set('s-edu',p.education);set('s-about',p.about);set('s-li',p.links&&p.links.linkedin);set('s-gh',p.links&&p.links.site);$('#s-consent').checked=true;tags=(p.skills||[]).slice();renderTags();updateLive()}
+$('#sf').addEventListener('submit',function(e){e.preventDefault();var er=$('#s-err'),ok=$('#s-ok');er.textContent='';ok.textContent='';var d=formData();
+ function bad(m,id){er.textContent=m;$('#'+id).focus()}
+ if(d.name.length<2)return bad('Enter your full name.','s-name');
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email))return bad('Enter a valid email. It stays private.','s-email');
+ if(d.headline.length<3)return bad('Add a short headline.','s-head');
+ if(!d.level)return bad('Choose your experience level.','s-level');
+ if(!d.skills.length)return bad('Add at least one skill.','s-skill');
+ if(d.links.linkedin&&!https(d.links.linkedin))return bad('LinkedIn link must start with https://','s-li');
+ if(d.links.site&&!https(d.links.site))return bad('Portfolio link must start with https://','s-gh');
+ if(!$('#s-consent').checked)return bad('Please tick the box to show your profile to recruiters.','s-consent');
+ var list=ld('wk-profiles',[]),mine=ld('wk-mine',null),found=-1;list.forEach(function(p,i){if(p.id===mine)found=i});
+ var rec=Object.assign({},d,{id:found>-1?mine:'u'+Date.now(),created:found>-1?list[found].created:Date.now()});
+ if(found>-1)list[found]=rec;else list.push(rec);sv('wk-profiles',list);sv('wk-mine',rec.id);
+ ok.textContent='Profile saved. Recruiters can find you now.';$('#s-del').hidden=false;renderInbox();rebuildRecruiter()});
+var delArm=null;
+$('#s-del').addEventListener('click',function(){var b=this;if(!delArm){b.textContent='Click again to confirm';delArm=setTimeout(function(){b.textContent='Delete my profile';delArm=null},4000);return}
+ clearTimeout(delArm);delArm=null;var mine=ld('wk-mine',null);sv('wk-profiles',ld('wk-profiles',[]).filter(function(p){return p.id!==mine}));sv('wk-mine',null);$('#sf').reset();tags=[];renderTags();updateLive();b.hidden=true;b.textContent='Delete my profile';$('#s-ok').textContent='Your profile was deleted.';renderInbox();rebuildRecruiter()});
+function renderInbox(){var box=$('#inbox'),mine=getMine();box.textContent='';
+ if(!mine){$('#msub').textContent='Save your profile to receive messages.';box.appendChild(el('div',{class:'empty',text:'No profile yet.'}));return}
+ var ms=ld('wk-messages',[]).filter(function(m){return m.to===mine.id}).sort(function(a,b){return b.created-a.created});
+ $('#msub').textContent=ms.length?ms.length+' message'+(ms.length>1?'s':'')+' from recruiters.':'Recruiter messages appear here.';
+ if(!ms.length){box.appendChild(el('div',{class:'empty',text:'No messages yet.'}));return}
+ ms.forEach(function(m){var mail=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m.email)?el('a',{class:'lk',href:'mailto:'+m.email,text:m.email,style:'color:var(--acc);font-weight:800'}):null;
+  box.appendChild(el('div',{class:'msg'},[el('b',{text:m.fromName+' · '+m.company}),el('small',{text:(m.role?m.role+' · ':'')+new Date(m.created).toLocaleDateString()}),el('p',{text:m.text}),mail]))})}
+
+/* ---------- recruiter ---------- */
+var req=[];
+function rebuildRecruiter(){var counts={},names={};profiles().forEach(function(p){(p.skills||[]).forEach(function(s){var k=s.toLowerCase();counts[k]=(counts[k]||0)+1;if(!names[k])names[k]=s})});
+ var keys=Object.keys(counts).sort(function(a,b){return counts[b]-counts[a]||a.localeCompare(b)}).slice(0,18);var box=$('#r-skills');box.textContent='';
+ keys.forEach(function(k){var b=el('button',{type:'button','aria-pressed':req.indexOf(k)>-1?'true':'false',text:names[k]});b.addEventListener('click',function(){var i=req.indexOf(k);if(i>-1)req.splice(i,1);else req.push(k);b.setAttribute('aria-pressed',req.indexOf(k)>-1);renderResults()});box.appendChild(b)});renderResults()}
+function renderResults(){var q=$('#r-q').value.trim().toLowerCase(),lv=$('#r-level').value,md=$('#r-mode').value,av=$('#r-avail').value,so=$('#r-sort').value;
+ var out=profiles().map(function(p){var have=(p.skills||[]).map(function(s){return s.toLowerCase()});var m=req.filter(function(r){return have.indexOf(r)>-1}).length;return {p:p,score:req.length?Math.round(100*m/req.length):null,m:m}}).filter(function(x){var p=x.p;
+  if(lv&&p.level!==lv)return false;if(md&&p.mode!==md)return false;if(av&&p.avail!==av)return false;if(req.length&&x.m===0)return false;
+  if(q){var hay=[p.name,p.headline,p.location,p.about,p.education].concat(p.skills||[]).join(' ').toLowerCase();if(hay.indexOf(q)<0)return false}return true});
+ out.sort(function(a,b){if(so==='match'&&req.length&&b.score!==a.score)return b.score-a.score;return (b.p.created||0)-(a.p.created||0)});
+ var g=$('#r-grid');g.textContent='';$('#r-count').textContent=out.length+' candidate'+(out.length===1?'':'s')+(req.length?' with at least one required skill':'');
+ if(!out.length){g.style.display='block';g.appendChild(el('div',{class:'empty',text:profiles().length?'No candidates match. Try fewer skills or clear the filters.':'No profiles yet. Job seekers who create a profile will appear here.'}));return}
+ g.style.display='';out.forEach(function(x){g.appendChild(cardEl(x.p,{req:req,score:x.score}))})}
+['r-q'].forEach(function(id){$('#'+id).addEventListener('input',renderResults)});['r-level','r-mode','r-avail','r-sort'].forEach(function(id){$('#'+id).addEventListener('change',renderResults)});
+$('#r-reset').addEventListener('click',function(){req=[];$('#r-q').value='';['r-level','r-mode','r-avail'].forEach(function(id){$('#'+id).value=''});$('#r-sort').value='match';rebuildRecruiter()});
+
+/* ---------- tabs + routing ---------- */
+function setTab(n){var s=n==='seeker';$('#tab-seeker').setAttribute('aria-selected',s);$('#tab-recruiter').setAttribute('aria-selected',!s);$('#pane-seeker').hidden=!s;$('#pane-recruiter').hidden=s}
+$('#tab-seeker').addEventListener('click',function(){location.hash='talent-seeker'});
+$('#tab-recruiter').addEventListener('click',function(){location.hash='talent-recruiter'});
+$$('#tab-seeker,#tab-recruiter').forEach(function(b){b.addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();location.hash=b.id==='tab-seeker'?'talent-recruiter':'talent-seeker'}})});
+var home=$('#home'),tal=$('#talent');
+function route(){var h=location.hash,isT=h.indexOf('#talent')===0;home.hidden=isT;tal.hidden=!isT;
+ if(isT){setTab(h==='#talent-recruiter'?'recruiter':'seeker');scrollTo(0,0)}
+ else if(h.length>1){var t=document.getElementById(h.slice(1));if(t)requestAnimationFrame(function(){t.scrollIntoView()})}
+ setTimeout(function(){dispatchEvent(new Event('scroll'));dispatchEvent(new Event('resize'))},60)}
+addEventListener('hashchange',route);
+
+var mine=getMine();if(mine){fillForm(mine);$('#s-del').hidden=false}else updateLive();
+renderTags();renderInbox();rebuildRecruiter();route();
+})();
+</script>
+</body>
+</html>

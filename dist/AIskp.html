@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>AI Unleashed: From User to Builder — Dr. Wasim Ahmad Khan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --bg-page: #f8fafc;
+      --bg-card: #ffffff;
+      --bg-box: #f1f5f9;
+      --border-main: #cbd5e1;
+      --border-light: #e2e8f0;
+      --text-title: #0f172a;
+      --text-body: #1e293b;
+      --text-muted: #475569;
+      --primary: #1d4ed8;
+      --emerald: #059669;
+      --rose: #dc2626;
+      --amber: #b45309;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-body);
+      min-height: 100vh;
+      width: 100vw;
+      overflow-x: hidden;
+      user-select: none;
+      position: relative;
+    }
+
+    /* Top Progress Line */
+    .top-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 4px;
+      width: 100%;
+      background: #e2e8f0;
+      z-index: 100;
+    }
+    .top-progress-fill {
+      height: 100%;
+      background: var(--primary);
+      width: 0%;
+      transition: width 0.25s ease-out;
+    }
+
+    /* Minimalist Floating Controls */
+    .floating-hud {
+      position: fixed;
+      top: 14px;
+      right: 16px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      padding: 5px 12px;
+      border-radius: 9999px;
+      border: 1.5px solid var(--border-main);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+    }
+
+    .hud-btn {
+      background: none;
+      border: none;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text-title);
+      cursor: pointer;
+      padding: 6px 10px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s ease;
+      min-width: 32px;
+      min-height: 32px;
+    }
+    .hud-btn:hover {
+      background: #e2e8f0;
+    }
+
+    .hud-counter {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      padding: 0 8px;
+      border-left: 1.5px solid var(--border-light);
+      border-right: 1.5px solid var(--border-light);
+      white-space: nowrap;
+    }
+
+    /* Slide Frame */
+    .slide {
+      display: none;
+      width: 100vw;
+      min-height: 100vh;
+      background: #ffffff;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 54px 50px 30px 50px;
+      overflow-x: hidden;
+    }
+
+    .slide.active {
+      display: flex;
+    }
+
+    /* Header */
+    .slide-header {
+      border-bottom: 2.5px solid var(--text-title);
+      padding-bottom: 12px;
+      flex-shrink: 0;
+    }
+
+    .slide-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .slide-title {
+      font-size: clamp(1.8rem, 3.2vw, 2.7rem);
+      font-weight: 800;
+      color: var(--text-title);
+      line-height: 1.2;
+    }
+
+    .slide-subtitle {
+      font-size: clamp(1rem, 1.6vw, 1.3rem);
+      color: var(--text-muted);
+      margin-top: 6px;
+      font-weight: 600;
+    }
+
+    /* Body */
+    .slide-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 18px;
+      padding: 18px 0;
+    }
+
+    /* Responsive Grids */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      width: 100%;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      width: 100%;
+    }
+
+    /* Cards */
+    .card-box {
+      background: var(--bg-page);
+      border: 2px solid var(--border-main);
+      border-radius: 14px;
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.03);
+    }
+
+    .card-box-title {
+      font-size: clamp(1.2rem, 1.8vw, 1.45rem);
+      font-weight: 800;
+      color: var(--text-title);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 1.5px solid var(--border-light);
+      padding-bottom: 8px;
+    }
+
+    /* Clean List Flow */
+    .clean-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .clean-list li {
+      font-size: clamp(1.05rem, 1.5vw, 1.25rem);
+      line-height: 1.45;
+      font-weight: 500;
+      color: var(--text-body);
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      text-align: left;
+    }
+
+    .clean-list li strong {
+      color: var(--text-title);
+      font-weight: 700;
+    }
+
+    .sym-check {
+      color: var(--emerald);
+      font-size: 1.3rem;
+      font-weight: 800;
+      flex-shrink: 0;
+      line-height: 1.3;
+    }
+
+    .sym-arrow {
+      color: var(--primary);
+      font-size: 1.3rem;
+      font-weight: 800;
+      flex-shrink: 0;
+      line-height: 1.3;
+    }
+
+    .sym-cross {
+      color: var(--rose);
+      font-size: 1.25rem;
+      font-weight: 800;
+      flex-shrink: 0;
+      line-height: 1.3;
+    }
+
+    .sym-bullet {
+      color: var(--amber);
+      font-size: 1.35rem;
+      line-height: 1.2;
+      flex-shrink: 0;
+    }
+
+    /* Callout Strip */
+    .callout-strip {
+      background: #eff6ff;
+      border-left: 6px solid var(--primary);
+      border-radius: 0 10px 10px 0;
+      padding: 14px 20px;
+      font-size: clamp(1.1rem, 1.6vw, 1.3rem);
+      font-weight: 700;
+      color: #1e3a8a;
+      line-height: 1.4;
+      flex-shrink: 0;
+    }
+
+    /* Flow Sequence (Slide 4) */
+    .step-flow {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+    }
+
+    .step-card {
+      flex: 1;
+      background: var(--bg-page);
+      border: 2px solid var(--border-main);
+      border-radius: 12px;
+      padding: 16px 12px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .step-num {
+      width: 38px;
+      height: 38px;
+      background: var(--text-title);
+      color: white;
+      font-size: 1.15rem;
+      font-weight: 800;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .step-title {
+      font-size: clamp(1.1rem, 1.4vw, 1.3rem);
+      font-weight: 800;
+      color: var(--text-title);
+    }
+
+    .step-desc {
+      font-size: clamp(0.85rem, 1.1vw, 1rem);
+      font-weight: 600;
+      color: var(--text-muted);
+      line-height: 1.3;
+    }
+
+    .step-chevron {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--border-main);
+    }
+
+    /* Notebook Footer */
+    .slide-footer {
+      border-top: 2px solid var(--border-light);
+      padding-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: clamp(0.85rem, 1.1vw, 1rem);
+      font-weight: 700;
+      color: var(--text-muted);
+      font-family: 'JetBrains Mono', monospace;
+      flex-shrink: 0;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* =========================================================
+       MOBILE-FIRST RESPONSIVE BREAKPOINTS (Smartphones & Tablets)
+       ========================================================= */
+    @media (max-width: 900px) {
+      body {
+        overflow-y: auto;
+      }
+      .slide {
+        padding: 56px 20px 24px 20px;
+        min-height: 100vh;
+        height: auto;
+      }
+      .grid-2, .grid-3 {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+      .step-flow {
+        flex-direction: column;
+        gap: 12px;
+      }
+      .step-card {
+        width: 100%;
+        padding: 14px;
+      }
+      .step-chevron {
+        transform: rotate(90deg);
+        font-size: 1.4rem;
+        margin: -4px 0;
+      }
+      .floating-hud {
+        top: 10px;
+        right: 10px;
+        padding: 4px 10px;
+      }
+      .slide-footer {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+        padding-top: 12px;
+        margin-top: 16px;
+      }
+    }
+
+    /* Print to PDF */
+    @media print {
+      body {
+        background: white !important;
+        overflow: visible !important;
+      }
+      .top-progress, .floating-hud {
+        display: none !important;
+      }
+      .slide {
+        display: flex !important;
+        page-break-after: always !important;
+        break-after: page !important;
+        width: 100vw !important;
+        height: 100vh !important;
+        padding: 20mm 16mm !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Progress Indicator -->
+  <div class="top-progress">
+    <div class="top-progress-fill" id="progressFill"></div>
+  </div>
+
+  <!-- Minimal Floating HUD Controls -->
+  <div class="floating-hud">
+    <button class="hud-btn" onclick="prevSlide()" title="Previous (Left Arrow / Swipe Right)">‹</button>
+    <span class="hud-counter" id="hudCounter">0 / 10</span>
+    <button class="hud-btn" onclick="nextSlide()" title="Next (Right Arrow / Swipe Left)">›</button>
+    <button class="hud-btn" onclick="window.print()" title="Export PDF" style="font-size: 0.88rem;">🖨️</button>
+    <button class="hud-btn" onclick="toggleFullScreen()" title="Fullscreen" style="font-size: 0.88rem;">⛶</button>
+  </div>
+
+  <!-- ==========================================
+       SLIDE 0: TITLE SLIDE
+       ========================================== -->
+  <section class="slide active" id="slide-0">
+    <div class="slide-header" style="border: none;">
+      <span class="slide-tag">KEYNOTE PRESENTATION</span>
+    </div>
+
+    <div class="slide-body" style="align-items: center; justify-content: center;">
+      <div style="text-align: center; max-width: 950px; display: flex; flex-direction: column; align-items: center; gap: 20px;">
+        <h1 style="font-size: clamp(2.4rem, 6vw, 4.4rem); font-weight: 800; color: var(--primary); line-height: 1.15; letter-spacing: -0.02em;">
+          AI Unleashed: From User to Builder
+        </h1>
+
+        <div style="width: 70px; height: 4px; background: var(--text-title); border-radius: 2px;"></div>
+
+        <div style="display: flex; flex-direction: column; gap: 8px;">
+          <div style="font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 800; color: var(--text-title);">
+            Dr. Wasim Ahmad Khan
+          </div>
+          <div style="font-size: clamp(1.2rem, 2.5vw, 1.8rem); font-weight: 700; color: var(--primary);">
+            CTO, MachXel Technologies
+          </div>
+          <div style="font-size: clamp(1rem, 2vw, 1.35rem); font-weight: 600; color: var(--text-muted); font-family: 'JetBrains Mono', monospace; margin-top: 6px;">
+            ✉️ drwasimahmadkhan@gmail.com
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <span>AI Unleashed Notebook</span>
+      <span>Slide 0 of 10</span>
+      <span>Dr. Wasim Ahmad Khan • CTO MachXel Technologies</span>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       SLIDE 1: HOW TO SEE AI
+       ========================================== -->
+  <section class="slide" id="slide-1">
+    <div class="slide-header">
+      <span class="slide-tag">SLIDE 01 • PERSPECTIVE</span>
+      <h2 class="slide-title">1. How to See AI: Use vs. Development</h2>
+      <p class="slide-subtitle">Are you just a software consumer, or an engineering architect?</p>
+    </div>
+
+    <div class="slide-body">
+      <div class="grid-2">
+        <div class="card-box" style="border-left: 8px solid var(--rose);">
+          <div class="card-box-title" style="color: var(--rose);">
+            ❌ The Use of AI (Consumer Layer)
+          </div>
+          <ul class="clean-list">
+            <li><span class="sym-cross">✕</span> <span><strong>Typing in third-party chat UIs:</strong> Fully dependent on external closed platforms.</span></li>
+            <li><span class="sym-cross">✕</span> <span><strong>Zero defensible IP:</strong> Anyone who types your prompt gets identical output.</span></li>
+            <li><span class="sym-cross">✕</span> <span><strong>Passive output:</strong> Generates static text responses rather than functioning software.</span></li>
+          </ul>
+        </div>
+
+        <div class="card-box" style="border-left: 8px solid var(--emerald);">
+          <div class="card-box-title" style="color: var(--emerald);">
+            ☑ The Development of AI (Builder Layer)
+          </div>
+          <ul class="clean-list">
+            <li><span class="sym-check">☑</span> <span><strong>System integration:</strong> Connecting models to databases, APIs, and microservices.</span></li>
+            <li><span class="sym-check">☑</span> <span><strong>Autonomous pipelines:</strong> Engineering agents, GraphRAG, and self-healing tools.</span></li>
+            <li><span class="sym-check">☑</span> <span><strong>Asset ownership:</strong> You own the code, execution loops, schemas, and data privacy.</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout-strip">
+        "If you only prompt AI, you are a consumer. When you engineer the pipelines, you own the infrastructure."
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <span>AI Unleashed Notebook</span>
+      <span>Slide 1 of 10</span>
+      <span>Dr. Wasim Ahmad Khan • CTO MachXel Technologies</span>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       SLIDE 2: FLAVOURS OF AI
+       ========================================== -->
+  <section class="slide" id="slide-2">
+    <div class="slide-header">
+      <span class="slide-tag">SLIDE 02 • TAXONOMY</span>
+      <h2 class="slide-title">2. The Flavours of AI</h2>
+      <p class="slide-subtitle">Select the right architecture for the specific technical challenge.</p>
+    </div>
+
+    <div class="slide-body">
+      <div class="grid-2">
+        <div class="card-box">
+          <div class="card-box-title">1. Classical & Predictive AI</div>
+          <ul class="clean-list">
+            <li><span class="sym-arrow">→</span> <span><strong>Core Models:</strong> XGBoost, Random Forests, Linear Regression.</span></li>
+            <li><span class="sym-check">☑</span> <span><strong>Best For:</strong> Tabular data, credit scoring, fraud detection. Fast & deterministic.</span></li>
+          </ul>
+        </div>
+
+        <div class="card-box">
+          <div class="card-box-title">2. Perception & Deep Vision</div>
+          <ul class="clean-list">
+            <li><span class="sym-arrow">→</span> <span><strong>Core Models:</strong> CNNs, Vision Transformers (ViTs), Audio Encoders.</span></li>
+            <li><span class="sym-check">☑</span> <span><strong>Best For:</strong> Medical scans, OCR, object detection, and spatial signals.</span></li>
+          </ul>
+        </div>
+
+        <div class="card-box">
+          <div class="card-box-title">3. Generative AI (LLMs)</div>
+          <ul class="clean-list">
+            <li><span class="sym-arrow">→</span> <span><strong>Core Models:</strong> Transformer Decoders, Mixture of Experts (MoE).</span></li>
+            <li><span class="sym-check">☑</span> <span><strong>Best For:</strong> Natural language generation, translation, and code drafting.</span></li>
+          </ul>
+        </div>
+
+        <div class="card-box" style="border-color: var(--primary); background: #eff6ff;">
+          <div class="card-box-title" style="color: var(--primary);">4. Agentic AI & Swarms</div>
+          <ul class="clean-list">
+            <li><span class="sym-arrow">→</span> <span><strong>Core Models:</strong> ReAct loops, Model Context Protocol (MCP), State Machines.</span></li>
+            <li><span class="sym-check">☑</span> <span><strong>Best For:</strong> Autonomous systems that plan, execute tools, verify results, and self-correct.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <span>AI Unleashed Notebook</span>
+      <span>Slide 2 of 10</span>
+      <span>Dr. Wasim Ahmad Khan • CTO MachXel Technologies</span>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       SLIDE 3: EXPLORE AI
+       ========================================== -->
+  <section class="slide" id="slide-3">
+    <div class="slide-header">
+      <span class="slide-tag">SLIDE 03 • METHODOLOGY</span>
+      <h2 class="slide-title">3. Explore AI: The Builder's Map</h2>
+      <p class="slide-subtitle">Cut through media noise with hands-on technical exploration.</p>
+    </div>
+
+    <div class="slide-body">
+      <div class="grid-3">
+        <div class="card-box">
+          <div class="card-box-title">1. Open Weights</div>
+          <ul class="clean-list">
+            <li><span class="sym-check">☑</span> <span>Run models 100% locally.</span></li>
+            <li><span class="sym-arrow">→</span> <span>Serve via <strong>Ollama</strong> or <strong>vLLM</strong>.</span></li>
+            <li><span class="sym-bullet">•</span> <span>Llama 3, DeepSeek, Mistral. Zero cloud bill.</span></li>
+          </ul>
+        </div>
+
+        <div class="card-box">
+          <div class="card-box-title">2. Tool Integration</div>
+          <ul class="clean-list">
+            <li><span class="sym-check">☑</span> <span>Master <strong>Model Context Protocol (MCP)</strong>.</span></li>
+            <li><span class="sym-arrow">→</span> <span>Connect models directly to SQL & vector DBs.</span></li>
+            <li><span class="sym-bullet">•</span> <span>Build agents that execute real code.</span></li>
+          </ul>
+        </div>
+
+        <div class="card-box">
+          <div class="card-box-title">3. Rapid Sandboxes</div>
+          <ul class="clean-list">
+            <li><span class="sym-check">☑</span> <span>Prototype with Python & Streamlit.</span></li>
+            <li><span class="sym-arrow">→</span> <span>Lightweight API endpoints with FastAPI.</span></li>
+            <li><span class="sym-bullet">•</span> <span>Deploy working prototypes within 48 hours.</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout-strip">
+        "Spend 20% of your time reading research, and 80% executing live scripts and pipelines!"
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <span>AI Unleashed Notebook</span>
+      <span>Slide 3 of 10</span>
+      <span>Dr. Wasim Ahmad Khan • CTO MachXel Technologies</span>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       SLIDE 4: THE TRADITIONAL PLAYBOOK
+       ========================================== -->
+  <section class="slide" id="slide-4">
+    <div class="slide-header">
+      <span class="slide-tag">SLIDE 04 • CONVENTIONAL FUNNEL</span>
+      <h2 class="slide-title">4. Learn → Certifications → Degree → Internships → Earn</h2>
+      <p class="slide-subtitle">The standard industrial pipeline every tech student is taught to follow.</p>
+    </div>
+
+    <div class="slide-body">
+      <div class="step-flow">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <div class="step-title">Learn</div>
+          <div class="step-desc">Months spent on theoretical video courses.</div>
+        </div>
+        <div class="step-chevron">→</div>
+
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <div class="step-title">Certs</div>
+          <div class="step-desc">Collecting PDF completion badges from tests.</div>
+        </div>
+        <div class="step-chevron">→</div>
+
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <div class="step-title">Degree</div>
+          <div class="step-desc">3 to 4 years of static classroom curriculum.</div>
+        </div>
+        <div class="step-chevron">→</div>
+
+        <div class="step-card">
+          <div class="step-num">4</div>
+          <div class="step-title">Internship</div>
+          <div class="step-desc">Applying to hundreds of company openings.</div>
+        </div>
+        <div class="step-chevron">→</div>
+
+        <div class="step-card" style="border-color: var(--primary); background: #eff6ff;">
+          <div class="step-num" style="background: var(--primary);">5</div>
+          <div class="step-title" style="color: var(--primary);">Earn</div>
+          <div class="step-desc">Attempting monetization after years of delay.</div>
+        </div>
+      </div>
+
+      <div class="card-box" style="border-left: 8px solid var(--amber);">
+        <div class="card-box-title" style="color: var(--amber);">
+          ⚠️ The Obsolescence Trap
+        </div>
+        <ul class="clean-list">
+          <li><span class="sym-bullet">•</span> <span><strong>Too Slow:</strong> AI advances every 6 months. A 4-year sequence leaves you behind before you graduate.</span></li>
+          <li><span class="sym-bullet">•</span> <span><strong>Passive Illusion:</strong> Multiple-choice certificates do not prove you can debug production software.</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <span>AI Unleashed Notebook</span>
+      <span>Slide 4 of 10</span>
+      <span>Dr. Wasim Ahmad Khan • CTO MachXel Technologies</span>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       SLIDE 5: DOERS ARE THE BEST THINKERS
+       ========================================== -->
+  <section class="slide" id="slide-5">
+    <div class="slide-header">
+      <span class="slide-tag">SLIDE 05 • CORE PHILOSOPHY</span>
+      <h2 class="slide-title">5. Doers are the Best Thinkers</h2>
+      <p class="slide-subtitle">Learn swimming where there is little water — do not rely on theory alone!</p>
+    </div>
+
+    <div class="slide-body">
+      <div class="grid-2">
+        <div class="card-box" style="border-left: 8px solid var(--emerald); background: #f0fdf4;">
+          <div class="card-box-title" style="color: var(--emerald);">
+            🏊 The "Little Water" Rule
+          </div>
+          <ul class="clean-list">
+            <li><span class="sym-check">☑</span> <span><strong>Jump into shallow water:</strong> Start in an environment where you cannot drown.</span></li>
+            <li><span class="sym-check">☑</span> <span><strong>Write a 15-line script:</strong> Call an API, parse JSON, and handle the output.</span></li>
+            <li><span class="sym-check">☑</span> <span><strong>Instant feedback:</strong> When code crashes, you learn in 5 seconds what a 2-hour lecture cannot teach.</span></li>
+            <li><span class="sym-check">☑</span> <span><strong>Real muscle memory:</strong> Practical debugging beats 100 pages of theoretical slides.</span></li>
+          </ul>
+        </div>
+
+        <div class="card-box" style="border-left: 8px solid var(--rose);">
+          <div class="card-box-title" style="color: var(--rose);">
+            📚 The "Theory Only" Trap
+          </div>
+          <ul class="clean-list">
+            <li><span class="sym-cross">✕</span> <span>Reading swimming textbooks for years without touching actual water.</span></li>
+            <li><span class="sym-cross">✕</span> <span>Hiding behind endless online courses instead of shipping code.</span></li>
+            <li><span class="sym-cross">✕</span> <span>Freezing in panic the moment an unhandled error appears in the terminal.</span></li>
+            <li><span class="sym-cross">✕</span> <span>Nobody becomes an engineer by passively watching someone else type.</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout-strip">
+        "Build something tiny that runs today. Then read the theory to understand WHY it worked!"
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <span>AI Unleashed Notebook</span>
+      <span>Slide 5 of 10</span>
+      <span>Dr. Wasim Ahmad Khan • CTO MachXel Technologies</span>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       SLIDE 6: JUST BUILD IT
+       ========================================== -->
+  <section class="slide" id="slide-6">
+    <div class="slide-header">
+      <span class="slide-tag">SLIDE 06 • THE REALITY CHECK</span>
+      <h2 class="slide-title">6. The Action Bias: Just Build It!</h2>
+      <p class="slide-subtitle">Building IS the learning — you do not need formal permission to ship software.</p>
+    </div>
+
+    <div class="slide-body">
+      <div class="card-box">
+        <ul class="clean-list" style="gap: 16px;">
+          <li>
+            <span class="sym-cross">✕</span>
+            <span><strong>The Myth:</strong> "I need 10 certifications before I am qualified to write real AI tools."<br>
+            <strong style="color:var(--emerald);">☑ The Reality:</strong> A single public GitHub repository with live code carries far more weight than 20 paper badges.</span>
+          </li>
+          <li>
+            <span class="sym-cross">✕</span>
+            <span><strong>The Myth:</strong> "I have to wait for an official company internship before I can touch real problems."<br>
+            <strong style="color:var(--emerald);">☑ The Reality:</strong> Cloud APIs and dev tools are open to everyone. Build and launch your own solution today.</span>
+          </li>
+          <li>
+            <span class="sym-cross">✕</span>
+            <span><strong>The Myth:</strong> "Study for 5 years first; earning is strictly the final phase."<br>
+            <strong style="color:var(--emerald);">☑ The Reality:</strong> Earn while you learn. Solving small paid problems gives instant market feedback on what skills actually matter.</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="callout-strip" style="border-left-color: var(--emerald); background: #ecfdf5; color: #065f46;">
+        "Write code, trigger errors, and fix them. Direct execution is the ultimate masterclass."
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <span>AI Unleashed Notebook</span>
+      <span>Slide 6 of 10</span>
+      <span>Dr. Wasim Ahmad Khan • CTO MachXel Technologies</span>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       SLIDE 7: COMMAND-CODE OR CURSOR + MENTOR
+       ========================================== -->
+  <section class="slide" id="slide-7">
+    <div class="slide-header">
+      <span class="slide-tag">SLIDE 07 • MODERN WORKFLOW</span>
+      <h2 class="slide-title">7. Command-Code & Cursor: Build Under a Mentor</h2>
+      <p class="slide-subtitle">AI IDEs deliver 100x speed, but only a mentor provides architectural direction.</p>
+    </div>
+
+    <div class="slide-body">
+      <div class="grid-2">
+        <div class="card-box">
+          <div class="card-box-title">⚡ The Speed: Cursor & CLI Agents</div>
+          <ul class="clean-list">
+            <li><span class="sym-check">☑</span> <span><strong>No more boilerplate:</strong> Never type repetitive syntax by hand again.</span></li>
+            <li><span class="sym-check">☑</span> <span><strong>Full codebase context:</strong> Cursor indexes files and refactors across your system.</span></li>
+            <li><span class="sym-check">☑</span> <span><strong>Solo leverage:</strong> One focused builder ships features at the speed of an entire team.</span></li>
+          </ul>
+        </div>
+
+        <div class="card-box" style="border-color: var(--primary); background: #eff6ff;">
+          <div class="card-box-title" style="color: var(--primary);">🧭 The Steering: Why You Need a Mentor</div>
+          <ul class="clean-list">
+            <li><span class="sym-cross">✕</span> <span><strong>The Trap:</strong> AI IDEs can produce unmaintainable spaghetti code very quickly.</span></li>
+            <li><span class="sym-check">☑</span> <span><strong>System architecture:</strong> A mentor teaches state design, database normalization, and security.</span></li>
+            <li><span class="sym-check">☑</span> <span><strong>The Winning Formula:</strong> AI is the engine, but the Mentor holds the steering wheel.</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout-strip">
+        "Speed without guidance causes crashes. Speed with a Mentor produces enterprise software."
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <span>AI Unleashed Notebook</span>
+      <span>Slide 7 of 10</span>
+      <span>Dr. Wasim Ahmad Khan • CTO MachXel Technologies</span>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       SLIDE 8: INTRODUCING IWASIM.COM (UNCLUTTERED)
+       ========================================== -->
+  <section class="slide" id="slide-8">
+    <div class="slide-header">
+      <span class="slide-tag">SLIDE 08 • THE ECOSYSTEM</span>
+      <h2 class="slide-title">8. iWasim.com: The Builder Ecosystem</h2>
+      <p class="slide-subtitle">A dedicated platform bridging mentorship, modern architectures, and careers.</p>
+    </div>
+
+    <div class="slide-body">
+      <div class="card-box" style="background: linear-gradient(180deg, #ffffff 0%, #eff6ff 100%); border: 2.5px solid var(--primary); padding: 18px 24px; text-align: center; align-items: center; gap: 6px;">
+        <div style="font-size: clamp(2rem, 4vw, 2.7rem); font-weight: 800; color: var(--primary); letter-spacing: -0.02em;">
+          🌐 iWasim.com
+        </div>
+        <p style="font-size: clamp(1.05rem, 1.6vw, 1.3rem); font-weight: 700; color: var(--text-title); max-width: 900px; line-height: 1.4;">
+          Your dedicated launchpad to transition from an AI consumer into an autonomous system architect.
+        </p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card-box" style="border-top: 6px solid var(--primary);">
+          <div class="card-box-title" style="color: var(--primary);">
+            🤝 1:1 Mentorship
+          </div>
+          <ul class="clean-list">
+            <li><span class="sym-check">☑</span> <span>Personalized 1-on-1 strategy sessions.</span></li>
+            <li><span class="sym-arrow">→</span> <span>Direct system architecture & code reviews.</span></li>
+            <li><span class="sym-bullet">•</span> <span>Custom roadmaps: From user to production builder.</span></li>
+          </ul>
+        </div>
+
+        <div class="card-box" style="border-top: 6px solid var(--emerald);">
+          <div class="card-box-title" style="color: var(--emerald);">
+            🚀 Frontier Fields
+          </div>
+          <ul class="clean-list">
+            <li><span class="sym-check">☑</span> <span>Autonomous Multi-Agent loops & swarms.</span></li>
+            <li><span class="sym-arrow">→</span> <span>Model Context Protocol (MCP) integrations.</span></li>
+            <li><span class="sym-bullet">•</span> <span>Enterprise GraphRAG & private local pipelines.</span></li>
+          </ul>
+        </div>
+
+        <div class="card-box" style="border-top: 6px solid var(--amber);">
+          <div class="card-box-title" style="color: var(--amber);">
+            💼 Jobs & Solutions
+          </div>
+          <ul class="clean-list">
+            <li><span class="sym-check">☑</span> <span>Hands-on project internships for doers.</span></li>
+            <li><span class="sym-arrow">→</span> <span>End-to-end AI consulting & development.</span></li>
+            <li><span class="sym-bullet">•</span> <span>Direct engineering referrals to industry teams.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <span>AI Unleashed Notebook</span>
+      <span>Slide 8 of 10</span>
+      <span>Dr. Wasim Ahmad Khan • CTO MachXel Technologies</span>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       SLIDE 9: REVISION & ACTIONABLE TASKS
+       ========================================== -->
+  <section class="slide" id="slide-9">
+    <div class="slide-header">
+      <span class="slide-tag">SLIDE 09 • ACTION PLAN</span>
+      <h2 class="slide-title">9. The 7-Day Builder Blueprint</h2>
+      <p class="slide-subtitle">Move beyond passive listening — commit to an immediate execution sprint.</p>
+    </div>
+
+    <div class="slide-body">
+      <div class="card-box">
+        <ul class="clean-list" style="gap: 14px;">
+          <li><span class="sym-check">☑</span> <span><strong>Day 1 (Today):</strong> Identify ONE repetitive manual bottleneck you or your team faces daily.</span></li>
+          <li><span class="sym-check">☑</span> <span><strong>Day 3:</strong> Open Cursor, connect an API key, and write a 20-line functional automation script.</span></li>
+          <li><span class="sym-check">☑</span> <span><strong>Day 5:</strong> Push your code to GitHub and deploy a live interface using Streamlit or Vercel.</span></li>
+          <li><span class="sym-check">☑</span> <span><strong>Day 7:</strong> Connect on <strong>iwasim.com</strong> for architectural review and system scaling.</span></li>
+        </ul>
+      </div>
+
+      <div class="callout-strip" style="border-left-color: var(--emerald); background: #ecfdf5; color: #065f46;">
+        "Start small, fail fast, and ship weekly. That is the definition of a true Builder."
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <span>AI Unleashed Notebook</span>
+      <span>Slide 9 of 10</span>
+      <span>Dr. Wasim Ahmad Khan • CTO MachXel Technologies</span>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       SLIDE 10: QUESTIONS & OPEN FLOOR
+       ========================================== -->
+  <section class="slide" id="slide-10">
+    <div class="slide-header">
+      <span class="slide-tag">SLIDE 10 • Q&amp;A</span>
+      <h2 class="slide-title">10. Questions & Open Floor</h2>
+      <p class="slide-subtitle">What system are you building next? Let's discuss architecture and roadmaps.</p>
+    </div>
+
+    <div class="slide-body">
+      <div class="grid-2">
+        <div class="card-box">
+          <div class="card-box-title">💬 Key Discussion Topics</div>
+          <ul class="clean-list">
+            <li><span class="sym-bullet">•</span> <span>What is stopping you from shipping your first autonomous agent?</span></li>
+            <li><span class="sym-bullet">•</span> <span>How to run private, secure AI pipelines on company data.</span></li>
+            <li><span class="sym-bullet">•</span> <span>Booking 1:1 mentorship and project architecture reviews.</span></li>
+          </ul>
+        </div>
+
+        <div class="card-box" style="border-color: var(--primary); background: #eff6ff; text-align: center; justify-content: center; gap: 12px;">
+          <div style="font-size: clamp(1.8rem, 3.5vw, 2.3rem); font-weight: 800; color: var(--text-title);">
+            Dr. Wasim Ahmad Khan
+          </div>
+          <div style="font-size: clamp(1.15rem, 2vw, 1.45rem); font-weight: 700; color: var(--primary);">
+            CTO, MachXel Technologies
+          </div>
+          <div style="font-size: clamp(1.2rem, 2.2vw, 1.5rem); font-weight: 700; color: var(--text-body);">
+            🌐 <strong>iwasim.com</strong>
+          </div>
+          <div style="font-size: clamp(0.95rem, 1.8vw, 1.25rem); font-weight: 600; color: var(--text-muted); font-family: 'JetBrains Mono', monospace;">
+            ✉️ drwasimahmadkhan@gmail.com
+          </div>
+        </div>
+      </div>
+
+      <div class="callout-strip">
+        "The future belongs to those who build sovereign systems, not those who consume prompts."
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <span>AI Unleashed Notebook</span>
+      <span>Slide 10 of 10</span>
+      <span>Dr. Wasim Ahmad Khan • CTO MachXel Technologies</span>
+    </div>
+  </section>
+
+  <!-- Slide Controller Script with Touch-Swipe Support -->
+  <script>
+    const slides = document.querySelectorAll('.slide');
+    const total = slides.length;
+    let currentIndex = 0;
+
+    const progressFill = document.getElementById('progressFill');
+    const hudCounter = document.getElementById('hudCounter');
+
+    function updateDeck() {
+      slides.forEach((s, idx) => {
+        s.classList.toggle('active', idx === currentIndex);
+      });
+
+      const percent = (currentIndex / (total - 1)) * 100;
+      progressFill.style.width = percent + '%';
+      hudCounter.textContent = `${currentIndex} / ${total - 1}`;
+      window.scrollTo(0, 0);
+    }
+
+    function nextSlide() {
+      if (currentIndex < total - 1) {
+        currentIndex++;
+        updateDeck();
+      }
+    }
+
+    function prevSlide() {
+      if (currentIndex > 0) {
+        currentIndex--;
+        updateDeck();
+      }
+    }
+
+    function toggleFullScreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else {
+        if (document.exitFullscreen) document.exitFullscreen();
+      }
+    }
+
+    // Keyboard support
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+        e.preventDefault();
+        nextSlide();
+      } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+        e.preventDefault();
+        prevSlide();
+      } else if (e.key === 'f' || e.key === 'F') {
+        toggleFullScreen();
+      } else if (e.key >= '0' && e.key <= '9') {
+        const num = parseInt(e.key);
+        if (num < total) {
+          currentIndex = num;
+          updateDeck();
+        }
+      }
+    });
+
+    // Touch Swipe Support for Mobile & Tablets
+    let touchStartX = 0;
+    let touchStartY = 0;
+    let touchEndX = 0;
+    let touchEndY = 0;
+
+    window.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+      touchStartY = e.changedTouches[0].screenY;
+    }, { passive: true });
+
+    window.addEventListener('touchend', (e) => {
+      touchEndX = e.changedTouches[0].screenX;
+      touchEndY = e.changedTouches[0].screenY;
+      handleSwipe();
+    }, { passive: true });
+
+    function handleSwipe() {
+      const diffX = touchEndX - touchStartX;
+      const diffY = touchEndY - touchStartY;
+      
+      // Horizontal swipe detected
+      if (Math.abs(diffX) > Math.abs(diffY) && Math.abs(diffX) > 45) {
+        if (diffX < 0) {
+          nextSlide(); // Swipe left -> Next
+        } else {
+          prevSlide(); // Swipe right -> Previous
+        }
+      }
+    }
+
+    updateDeck();
+  </script>
+</body>
+</html>

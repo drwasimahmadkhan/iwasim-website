@@ -1,0 +1,5 @@
+# block direct access to config and bootstrap
+<FilesMatch "^(config(\.sample)?\.php|_bootstrap\.php|_lib_lectures\.php)$">
+Require all denied
+</FilesMatch>
+Options -Indexes
