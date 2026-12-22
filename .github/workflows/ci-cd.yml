@@ -86,15 +86,24 @@ jobs:
         with:
           name: site
           path: out
-      - name: Deploy over FTPS
+      - name: Split out the Attention hub
+        run: |
+          mkdir -p attn && mv out/Attention/* attn/ && rmdir out/Attention
+          mv out site && mkdir out
+          echo "ATTN_DIR=${FTP_DIR%/}/Attention/" >> "$GITHUB_ENV"
+        env:
+          FTP_DIR: ${{ secrets.FTP_DIR }}
+      - name: Deploy site over FTPS
+        id: site
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
           protocol: ftps
-          server-dir: ${{ secrets.FTP_DIR }}   # e.g. /public_html/
-          local-dir: out/
+          server-dir: ${{ secrets.FTP_DIR }}
+          local-dir: site/
+          state-name: .ftp-deploy-sync-state.json
           dangerous-clean-slate: false
           exclude: |
             **/.git*/**
@@ -112,3 +121,53 @@ jobs:
             .hc_secret
             **/.env*
             error_log
+            Attention/**
+      - name: Deploy Attention (try 1)
+        id: att1
+        continue-on-error: true
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          server-dir: ${{ env.ATTN_DIR }}
+          local-dir: attn/
+          state-name: .ftp-deploy-attention-state.json
+          dangerous-clean-slate: false
+          exclude: |
+            **/.git*/**
+            **/.env*
+      - name: Deploy Attention (try 2)
+        id: att2
+        if: steps.att1.outcome == 'failure'
+        continue-on-error: true
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          server-dir: ${{ env.ATTN_DIR }}
+          local-dir: attn/
+          state-name: .ftp-deploy-attention-state.json
+          dangerous-clean-slate: false
+          exclude: |
+            **/.git*/**
+            **/.env*
+      - name: Deploy Attention (try 3)
+        id: att3
+        if: steps.att2.outcome == 'failure'
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          server-dir: ${{ env.ATTN_DIR }}
+          local-dir: attn/
+          state-name: .ftp-deploy-attention-state.json
+          dangerous-clean-slate: false
+          exclude: |
+            **/.git*/**
+            **/.env*
