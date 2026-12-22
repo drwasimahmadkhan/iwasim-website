@@ -60,7 +60,7 @@ ErrorDocument 403 /404.html
   RedirectMatch 404 /\.(git|svn|hg)(/|$)
   RedirectMatch 404 ^/(data|lib|Send-Mail|talent-data|node_modules|_next)(/|$)
 </IfModule>
-<FilesMatch "(^\.env.*|\.bak.*|\.(sql|sqlite3?|log|ini|zip|tar|gz|csv|ya?ml|lock|sh|inc)|^(config|config\.sample|mail-config|gas-mail|hc-lib|_bootstrap|_lib_lectures)\.php|^composer\.(json|lock)|^package(-lock)?\.json|^(UPLOAD-README|index)\.txt)$">
+<FilesMatch "(^\.env.*|^\.ftp-deploy.*|\.bak.*|\.(sql|sqlite3?|log|ini|zip|tar|gz|csv|ya?ml|lock|sh|inc)|^(config|config\.sample|mail-config|gas-mail|hc-lib|_bootstrap|_lib_lectures)\.php|^composer\.(json|lock)|^package(-lock)?\.json|^(UPLOAD-README|index)\.txt)$">
   <IfModule mod_authz_core.c>
     Require all denied
   </IfModule>

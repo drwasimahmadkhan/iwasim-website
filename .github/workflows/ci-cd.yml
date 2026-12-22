@@ -1,0 +1,113 @@
+name: CI/CD
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-cd-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Lint, build, check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.2"
+      - name: PHP syntax check
+        run: |
+          fail=0
+          while IFS= read -r f; do php -l "$f" >/dev/null || fail=1; done < <(find backend hardened -name '*.php')
+          exit $fail
+
+      - name: Block secrets in the repo
+        run: |
+          if git ls-files | grep -Ei '(^|/)(config\.php|\.env.*|mail-config\.php|gas-mail\.php|\.hc_secret|.*\.sqlite3?|.*\.bak.*|.*\.zip)$'; then
+            echo "Secret or backup file is tracked"; exit 1; fi
+          if git grep -nIE "(password|secret|token|api[_-]?key)['\"]?\s*[=:]\s*['\"][A-Za-z0-9+/_=-]{20,}['\"]" -- . ':!*.md' ':!.github' ':!scripts'; then
+            echo "Possible hard-coded secret"; exit 1; fi
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Install build tools
+        run: |
+          pip install pillow
+          mkdir -p /tmp/fnt && cp build/package.json /tmp/fnt/
+          npm install --prefix /tmp/fnt --no-audit --no-fund
+
+      - name: Lay out the paths build.py expects
+        run: |
+          sudo mkdir -p /home/claude && sudo chown "$USER" /home/claude
+          for d in build preview backend hardened site_src; do ln -s "$GITHUB_WORKSPACE/$d" "/home/claude/$d"; done
+      - name: Build
+        run: python3 /home/claude/build/build.py
+
+      - name: Site checks (links, anchors, SEO basics, forbidden files)
+        run: python3 scripts/check_site.py /home/claude/site_out
+
+      - name: Package
+        run: |
+          cp -r /home/claude/site_out site-ci
+          (cd site-ci && zip -rq -X ../iwasim-site.zip .)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: site-ci
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        with:
+          name: iwasim-site-zip
+          path: iwasim-site.zip
+          retention-days: 14
+
+  deploy:
+    name: Deploy to cPanel
+    needs: build
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    environment: production   # add required reviewers in Settings > Environments for a manual approval
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: site
+          path: out
+      - name: Deploy over FTPS
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          server-dir: ${{ secrets.FTP_DIR }}   # e.g. /public_html/
+          local-dir: out/
+          dangerous-clean-slate: false
+          exclude: |
+            **/.git*/**
+            api/config.php
+            api/storage/**
+            data/**
+            talent-data/**
+            Attention/**
+            .well-known/**
+            cgi-bin/**
+            lib/**
+            hc-lib.php
+            human-check.php
+            gas-mail.php
+            mail-config.php
+            .hc_secret
+            **/.env*
+            error_log

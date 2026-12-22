@@ -68,3 +68,7 @@ for fn,title,desc,kw in [
  ('lectures.html','AI Lecture Slides: Talks and Decks | Dr. Wasim Ahmad Khan','Slides from AI lectures, keynotes and guest talks by Dr. Wasim Ahmad Khan on transformers, RAG, machine learning and AI ethics. View online or download.','AI lecture slides, AI keynote slides, transformers lecture, machine learning slides, AI ethics talk'),
  ('talent.html','AI Talent Hub: Jobs for Fresh Graduates | Dr. Wasim Ahmad Khan','Fresh graduates and job seekers create a profile. Recruiters search by skills and write directly. Free talent hub by Dr. Wasim Ahmad Khan.','AI jobs for fresh graduates, talent hub, hire AI engineers, recruiters, job seekers profile')]:
     t=open(f'{OUT}/{fn}').read();open(f'{OUT}/{fn}','w').write(seo(t,title,desc,kw,'/'+fn[:-5]))
+
+t=open(f'{OUT}/talent.html').read()
+t=re.sub(r'(<div class="cs-copy">)<h2>(.*?)</h2>',r'\1<h1>\2</h1>',t,1,flags=re.S)
+open(f'{OUT}/talent.html','w').write(t)

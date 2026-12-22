@@ -18,3 +18,12 @@ Upload the contents of `dist/` to `public_html`. On the server, create `api/conf
 
 ## Not in this repo (on purpose)
 `config.php`, `.env*`, `mail-config.php`, `gas-mail.php`, `.hc_secret`, the SQLite data, `talent-data/`, and the private `/Attention` files. Rotate any secret that has ever been in an old backup.
+
+## CI/CD (GitHub Actions, `.github/workflows/ci-cd.yml`)
+Every push and pull request runs: PHP lint, a check that no secret or backup file is tracked, a full build, then `scripts/check_site.py` (broken links and anchors, title, description, canonical, one h1 per page, forbidden files, robots/sitemap present). The built site is saved as an artifact (`site`, plus `iwasim-site-zip`).
+
+A push to `main` that passes then deploys `site` to cPanel over FTPS, in the `production` environment.
+
+One-time setup in GitHub: Settings > Secrets and variables > Actions, add `FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD` and `FTP_DIR` (for example `/public_html/`). Use a dedicated cPanel FTP account limited to the web root. For a manual approval before each deploy, add required reviewers to the `production` environment (Settings > Environments).
+
+The deploy skips server-only files (`api/config.php`, `api/storage`, `data`, `talent-data`, `Attention`, `.well-known`, mail and secret files), so they are never overwritten. `dist/` is a snapshot; the pipeline builds fresh.
