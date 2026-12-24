@@ -16,7 +16,7 @@ if ($method === 'GET' && $action === 'list') {
         (SELECT COUNT(*) FROM messages m WHERE m.profile_id=p.id) AS msgs FROM profiles p";
   $args = [];
   if (in_array($f, ['pending','approved','rejected'], true)) { $q .= ' WHERE p.status=?'; $args[] = $f; }
-  $st = db()->prepare($q . ' ORDER BY p.created DESC LIMIT 300'); $st->execute($args);
+  $st = db()->prepare($q . " ORDER BY CASE WHEN p.status='pending' THEN 0 ELSE 1 END, p.created DESC LIMIT 300"); $st->execute($args);
   $rows = $st->fetchAll(); foreach ($rows as &$r) { $r['skills'] = json_decode($r['skills'] ?: '[]', true) ?: []; $r['msgs'] = (int)$r['msgs']; }
   $c = db()->query("SELECT status, COUNT(*) n FROM profiles GROUP BY status")->fetchAll(PDO::FETCH_KEY_PAIR);
   out(['profiles'=>$rows,'counts'=>['pending'=>(int)($c['pending']??0),'approved'=>(int)($c['approved']??0),'rejected'=>(int)($c['rejected']??0)]]);

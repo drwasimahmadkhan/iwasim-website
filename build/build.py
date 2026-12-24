@@ -226,7 +226,7 @@ admin_main='''<main id="admin"><section class="blk" style="padding-top:128px"><d
   <div id="panel" hidden>
     <div class="tabs2" role="tablist"><button id="m-prof" type="button" aria-pressed="true">Talent profiles</button><button id="m-lec" type="button" aria-pressed="false">Lectures</button><button id="m-msg" type="button" aria-pressed="false">Messages</button><button id="m-mail" type="button" aria-pressed="false">Email settings</button><button id="exp" type="button" style="margin-left:auto">Download backup</button><button id="out" type="button">Sign out</button></div>
     <div id="pane-prof">
-      <div class="tabs2"><button id="t-pending" type="button" aria-pressed="true">Pending</button><button id="t-approved" type="button" aria-pressed="false">Approved</button><button id="t-rejected" type="button" aria-pressed="false">Rejected</button></div>
+      <div class="tabs2"><button id="t-all" type="button" aria-pressed="true">All</button><button id="t-pending" type="button" aria-pressed="false">Pending</button><button id="t-approved" type="button" aria-pressed="false">Approved</button><button id="t-rejected" type="button" aria-pressed="false">Rejected</button></div>
       <div id="amsg" role="status"></div><div class="adm" id="alist"></div>
     </div>
     <div id="pane-msg" hidden><div id="gmsg" role="status"></div><div class="adm one" id="g-list"></div></div>

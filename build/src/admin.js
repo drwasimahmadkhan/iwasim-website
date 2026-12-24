@@ -2,7 +2,7 @@
 (function(){
 'use strict';
 var W=window.WK,el=W.el,$=function(s){return document.querySelector(s)};
-var LAPI='/api/lectures_admin.php',API='/api/admin.php',TK='wk-admin',status='pending',token='';
+var LAPI='/api/lectures_admin.php',API='/api/admin.php',TK='wk-admin',status='all',token='';
 try{token=sessionStorage.getItem(TK)||''}catch(e){}
 function api(path,data,base){var h={'X-Admin-Token':token},o={cache:'no-store',headers:h};if(data){o.method='POST';h['Content-Type']='application/json';o.body=JSON.stringify(data)}
  return fetch((base||API)+path,o).then(function(r){return r.json().catch(function(){return {error:'Unexpected reply from the server.'}}).then(function(j){if(r.status===401){var e=new Error('Wrong admin token.');e.auth=true;throw e}if(!r.ok||j.error)throw new Error(j.error||'Request failed.');return j})},function(){throw new Error('Network problem.')})}
@@ -28,13 +28,14 @@ function row(p){
  act('Delete','danger','delete',true);c.appendChild(a);return c}
 function load(){var list=$('#alist');
  return api('?action=list&status='+status).then(function(r){
-  ['pending','approved','rejected'].forEach(function(k){$('#t-'+k).textContent=k[0].toUpperCase()+k.slice(1)+' ('+r.counts[k]+')'});
-  list.textContent='';if(!r.profiles.length)list.appendChild(el('div',{class:'empty',text:'Nothing here.'}));
+  r.counts.all=r.counts.pending+r.counts.approved+r.counts.rejected;
+  ['all','pending','approved','rejected'].forEach(function(k){$('#t-'+k).textContent=k[0].toUpperCase()+k.slice(1)+' ('+r.counts[k]+')'});
+  list.textContent='';if(!r.profiles.length)list.appendChild(el('div',{class:'empty',text:status==='all'?'No profiles yet. New student profiles appear here.':'No '+status+' profiles. Open "All" to see every profile.'}));
   r.profiles.forEach(function(p){list.appendChild(row(p))})})
  .catch(function(e){if(e.auth){token='';try{sessionStorage.removeItem(TK)}catch(x){}show(false);$('#lerr').textContent=e.message}else msg(e.message,1)})}
-['pending','approved','rejected'].forEach(function(k){$('#t-'+k).addEventListener('click',function(){status=k;['pending','approved','rejected'].forEach(function(j){$('#t-'+j).setAttribute('aria-pressed',j===k)});load()})});
+['all','pending','approved','rejected'].forEach(function(k){$('#t-'+k).addEventListener('click',function(){status=k;['all','pending','approved','rejected'].forEach(function(j){$('#t-'+j).setAttribute('aria-pressed',j===k)});load()})});
 $('#lf').addEventListener('submit',function(e){e.preventDefault();token=$('#tok').value.trim();$('#lerr').textContent='';if(!token)return;
- api('?action=list&status=pending').then(function(){try{sessionStorage.setItem(TK,token)}catch(x){}$('#tok').value='';show(true);return load()}).catch(function(x){token='';$('#lerr').textContent=x.message})});
+ api('?action=list&status=pending').then(function(){try{sessionStorage.setItem(TK,token)}catch(x){}$('#tok').value='';curMain='prof';show(true);return load()}).catch(function(x){token='';$('#lerr').textContent=x.message})});
 $('#exp').addEventListener('click',function(){api('?action=export').then(function(r){var u=URL.createObjectURL(new Blob([JSON.stringify(r,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download='talent-backup-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},2000);msg('Backup downloaded.')}).catch(function(e){msg(e.message,1)})});
 $('#out').addEventListener('click',function(){token='';try{sessionStorage.removeItem(TK)}catch(e){}show(false)});
 
