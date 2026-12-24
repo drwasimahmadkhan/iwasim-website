@@ -21,3 +21,10 @@ h1,h2,h3,.h1{font-weight:500!important}
 .brand i{font-style:normal!important}
 .wc .go,.wc .n,.lc .n,.ot-node.on .ot-ic{background:var(--acc)!important}
 .tz{background-image:none!important}
+/* student-first contact form */
+#contact{position:relative}.anch{position:absolute;top:0;left:0}
+#f [hidden]{display:none!important}
+.oh-cta{display:flex;gap:12px;flex-wrap:wrap}
+#note.good,#note.bad{flex:1 1 260px;font:500 15px/1.5 var(--body);padding:12px 14px;border-radius:8px;border:1px solid currentColor}
+#note.good{color:#1d6b3a}#note.bad{color:#b3261e}
+:root[data-theme="dark"] #note.good{color:#8fd6a8}:root[data-theme="dark"] #note.bad{color:#ffb4ab}

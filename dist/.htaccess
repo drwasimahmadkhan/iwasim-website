@@ -46,7 +46,7 @@ ErrorDocument 403 /404.html
 
 # Strict CSP only for the pages built for this package. /Attention and the two slide decks are left exactly as they are.
   <IfModule mod_setenvif.c>
-    SetEnvIf Request_URI "^/((index|talent|talent-admin|lectures|404)(\.html)?/?)?$" WK_CSP=1
+    SetEnvIf Request_URI "^/((index|talent|talent-admin|404)(\.html)?/?|ai/(index\.html)?)?$" WK_CSP=1
   </IfModule>
   Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; frame-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'" env=WK_CSP
   # API answers are never cached
@@ -84,6 +84,9 @@ ErrorDocument 403 /404.html
 
   # Old address of the learning hub -> its original address
   RewriteRule ^learn/transformers/?(.*)$ /Attention/$1 [R=301,L]
+
+  # Lectures moved to the unlisted learning page
+  RewriteRule ^lectures(\.html)?/?$ /ai/ [R=301,L]
 
   # Clean URLs: /talent instead of /talent.html, /Attention/ instead of /Attention/index.html.
   # Old links that still end in .html keep working: they redirect to the clean address.

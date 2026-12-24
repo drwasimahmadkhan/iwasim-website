@@ -73,7 +73,9 @@ if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
     echo json_encode(['ok' => false, 'error' => 'Please enter a valid email.']);
     exit;
 }
-if (strlen(preg_replace('/\D+/', '', $phone)) < 7) {
+// Students only need a name, an email and a message. Phone, date and mode are for booking a 1:1.
+$isStudent = $audience === 'Student';
+if (!($isStudent && $phone === '') && strlen(preg_replace('/\D+/', '', $phone)) < 7) {
     http_response_code(400);
     echo json_encode(['ok' => false, 'error' => 'Please enter a valid phone number.']);
     exit;
@@ -83,17 +85,18 @@ if (!in_array($audience, ['Company', 'Student', 'Researcher', 'Individual'], tru
     echo json_encode(['ok' => false, 'error' => 'Please choose who you are.']);
     exit;
 }
-if ($preferredDate === '' || $preferredTime === '') {
+$noSlot = $isStudent && $preferredDate === '' && $preferredTime === '';
+if (!$noSlot && ($preferredDate === '' || $preferredTime === '')) {
     http_response_code(400);
     echo json_encode(['ok' => false, 'error' => 'Please choose a preferred date and time.']);
     exit;
 }
-if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $preferredDate) || !preg_match('/^\d{2}:\d{2}( [A-Za-z0-9_\/+\-]{1,40})?$/', $preferredTime)) {
+if (!$noSlot && (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $preferredDate) || !preg_match('/^\d{2}:\d{2}( [A-Za-z0-9_\/+\-]{1,40})?$/', $preferredTime))) {
     http_response_code(400);
     echo json_encode(['ok' => false, 'error' => 'Please choose a valid date and time.']);
     exit;
 }
-if (!in_array($mode, ['Online', 'Onsite'], true)) {
+if (!($isStudent && $mode === '') && !in_array($mode, ['Online', 'Onsite'], true)) {
     http_response_code(400);
     echo json_encode(['ok' => false, 'error' => 'Please choose Online or Onsite.']);
     exit;
@@ -106,7 +109,10 @@ if (strlen($message) < 10) {
 
 $id = 'IN-' . random_int(100000, 999999);
 $createdAt = gmdate('c');
-$schedule = trim($preferredDate . ' ' . $preferredTime);
+$schedule = trim($preferredDate . ' ' . $preferredTime) ?: '—';
+$phone = $phone !== '' ? $phone : '—';
+$mode = $mode !== '' ? $mode : '—';
+$kind = $isStudent ? 'Student connection' : '1:1 inquiry';
 $orgLine = $organization !== '' ? $organization : '—';
 
 function ensure_data_dir(): string
@@ -357,7 +363,7 @@ try {
     exit;
 }
 
-$adminHtml = '<p>New 1:1 inquiry from <strong>iwasim.com</strong></p>'
+$adminHtml = '<p>New ' . $kind . ' from <strong>iwasim.com</strong></p>'
     . '<table cellpadding="6" style="border-collapse:collapse;font-family:Arial,sans-serif;font-size:14px">'
     . '<tr><td><strong>Reference</strong></td><td>' . htmlspecialchars($id) . '</td></tr>'
     . '<tr><td><strong>Name</strong></td><td>' . htmlspecialchars($fullName) . '</td></tr>'
@@ -371,7 +377,7 @@ $adminHtml = '<p>New 1:1 inquiry from <strong>iwasim.com</strong></p>'
     . '</table>'
     . '<p style="color:#666;font-size:12px">Also saved to data/inquiries.csv on the server.</p>';
 
-$adminText = "New 1:1 inquiry {$id}\nName: {$fullName}\nEmail: {$email}\nPhone: {$phone}\n"
+$adminText = "New {$kind} {$id}\nName: {$fullName}\nEmail: {$email}\nPhone: {$phone}\n"
     . "Audience: {$audience}\nOrganization: {$orgLine}\nSchedule: {$schedule}\nMode: {$mode}\n\n{$message}\n";
 
 $clientHtml = '<p>Hi ' . htmlspecialchars($fullName) . ',</p>'
@@ -384,11 +390,22 @@ $clientHtml = '<p>Hi ' . htmlspecialchars($fullName) . ',</p>'
 $clientText = "Hi {$fullName},\n\nThank you for writing. I have your note and preferred slot ({$schedule}, {$mode}). "
     . "I will reply personally by email.\n\nYour reference is {$id}.\n\n— Dr. Wasim Ahmad Khan\n";
 
-require __DIR__ . '/gas-mail.php';
+// gas-mail.php lives only on the server and is optional. The inquiry is already saved at this point,
+// so a missing or broken mail helper must never turn a good submission into an error page.
+$gasMail = __DIR__ . '/gas-mail.php';
+if (is_readable($gasMail)) {
+    ob_start();
+    try {
+        require $gasMail;
+    } catch (Throwable $e) {
+        error_log('[inquire] gas-mail.php: ' . $e->getMessage());
+    }
+    ob_end_clean(); // stray output would break the JSON reply
+}
 
 $adminMail = send_php_mail(
     $admin,
-    '1:1 inquiry ' . $id . ' — ' . $fullName,
+    $kind . ' ' . $id . ' — ' . $fullName,
     $adminHtml,
     $adminText,
     $fromEmail,

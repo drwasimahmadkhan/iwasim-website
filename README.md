@@ -9,6 +9,7 @@ Static site plus a small PHP backend for Dr. Wasim Ahmad Khan's site.
 | `backend/`, `hardened/` | PHP API (talent hub, lectures, admin) and the contact form handler. |
 | `site_src/ai/` | Hand-written pages served as-is (`/ai/ml`, `/ai/r`, `/ai/ethics_ai`, notebook). Do not edit by script. |
 | `site_src/Attention/` | The Attention-is-all-you-need hub. CI copies it to `/Attention` on the server (set `INCLUDE_ATTENTION=1` to include it in a local build). |
+| `/ai/` (built) | Unlisted learning page: lecture slides, decks and notebooks. Nothing on the site links to it; `check_site.py` enforces that. `/lectures` redirects there. |
 | `docs/` | Changelog, deploy steps and security report (kept in the repo, not deployed). |
 | `dist/` | The built site, the same files as the cPanel zip. |
 

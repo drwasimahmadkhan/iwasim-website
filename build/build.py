@@ -30,11 +30,10 @@ def fix_links(h):
     h=h.replace('images/','/assets/images/')
     return h
 header=fix_links(header);footer=fix_links(footer);home=fix_links(home);talent=fix_links(talent)
-header=header.replace('<a href="/talent">Talent hub</a>','<a href="/lectures">Lectures</a><a href="/talent">Talent hub</a>')
-footer=footer.replace('<li><a href="/talent">Talent hub</a></li>','<li><a href="/lectures">Lectures</a></li><li><a href="/talent">Talent hub</a></li>')
-header=header.replace('<a href="/lectures">Lectures</a>','<a href="/lectures">Lectures</a><a href="/#learn">Learn</a>')
-footer=footer.replace('<li><a href="/lectures">Lectures</a></li>','<li><a href="/lectures">Lectures</a></li><li><a href="/#learn">Learn free</a></li>')
-assert '/lectures' in header and '/lectures' in footer
+_bk='<a class="btn pri mag" href="/#contact">Book a 1:1</a>'
+assert _bk in header
+header=header.replace(_bk,'<a href="/#contact">Book a 1:1</a><a class="btn pri mag" href="/#student">Connect with me</a>')
+# Lectures and learning material are unlisted: they live at /ai/ and nothing on the site links there.
 footer=footer.replace('<li><a href="https://www.linkedin','<li><a rel="noopener" target="_blank" href="https://www.linkedin').replace('<li><a href="https://scholar','<li><a rel="noopener" target="_blank" href="https://scholar').replace('<li><a href="https://github','<li><a rel="noopener" target="_blank" href="https://github')
 home=home.replace('href="/talent#recruiter">Find talent','href="/talent#recruiter">Find talent').replace('<a class="btn pri mag" href="/talent">Create my profile</a>','<a class="btn pri mag" href="/talent#seeker">Create my profile</a>')
 header=header.replace('href="/talent">Talent hub','href="/talent">Talent hub')
@@ -46,12 +45,6 @@ home=home.replace('<section class="blk band" id="contact"',SC_C+'<section class=
 
 talent=talent.replace('<section class="blk" style="padding-top:128px">',SC_T+'<section class="blk" id="talent-forms" style="padding-top:64px">',1)
 
-slides_sec='''<section class="blk band" id="slides" style="padding-top:60px;--tint:rgba(40,185,232,.1)"><div class="wrap">
-    <div class="sec-h rv"><span class="eyebrow" style="--cl:var(--s3-l);--cd:var(--s3-d)">SLIDES</span><h2>Lectures &amp; <span class="grad">slides.</span></h2><p>Slides from talks and lectures, free to view and download.</p></div>
-    <div class="lgrid" id="lec-home" data-limit="3"><div class="empty">Loading…</div></div>
-    <div class="cta" style="margin-top:28px"><a class="btn pri mag" href="/lectures">All lectures</a><a class="btn soft mag" href="/#learn">Free learning notes</a></div>
-  </div></section>
-'''
 mark='<section class="blk" style="padding:20px 0"><div class="wrap rv"><div class="tz">'
 assert mark in home
 ICO={'cal':'<path d="M7 3v3M17 3v3M4 9h16M5 5h14a1 1 0 011 1v13a1 1 0 01-1 1H5a1 1 0 01-1-1V6a1 1 0 011-1z"/>',
@@ -60,7 +53,7 @@ ICO={'cal':'<path d="M7 3v3M17 3v3M4 9h16M5 5h14a1 1 0 011 1v13a1 1 0 01-1 1H5a1
  'bk':'<path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2V5zM4 19a2 2 0 012-2h13"/>',
  'mic':'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/>'}
 def _ic(k): return '<span class="qa-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICO[k]+'</svg></span>'
-_qa=[('/#contact','cal','Book a 1:1','Describe the problem, pick a time','pri'),('/#ways','mic','Keynotes and workshops','For your event or team',''),('/lectures','sl','Lectures and slides','View or download',''),('/talent','tal','Talent hub','Hire or get hired',''),('/#learn','bk','Learn free','Guides, decks and notebooks','')]
+_qa=[('/#contact','cal','Book a 1:1','Describe the problem, pick a time','pri'),('/#ways','mic','Keynotes and workshops','For your event or team',''),('/talent','tal','Talent hub','Hire or get hired','')]
 quick='<section class="blk qa" id="start" aria-label="Where to go"><div class="wrap"><div class="sec-h rv"><span class="eyebrow" style="--cl:var(--s2);--cd:var(--s2-d)">START HERE</span><h2>What do you <span class="grad">need?</span></h2></div><div class="qa-g">'
 for _i,(_h_,_k,_t,_d,_c) in enumerate(_qa):
     quick+='<a class="qa-c rv %s" href="%s" style="transition-delay:%.2fs">%s<span class="qa-t"><b>%s</b><small>%s</small></span><span class="qa-go" aria-hidden="true">\u2192</span></a>'%(_c,_h_,_i*.06,_ic(_k),_t,_d)
@@ -70,33 +63,28 @@ _LR=[('/Attention/','board','Learning hub','Attention is all you need','A visual
  ('/ai/r','hall','Workshop','R programming','From R basics to statistics and graphics.',[('Open page','/ai/r',0),('Notebook','/ai/r.ipynb',1)]),
  ('/ai/ethics_ai','group','Slides','Ethics of AI','Fairness, risk and responsible use.',[('Open slides','/ai/ethics_ai',0)]),
  ('/AIskp','present','Talk','AI unleashed','From using AI to building with it.',[('Open talk','/AIskp',0)])]
-learn='<section class="blk band" id="learn" style="padding-top:60px"><div class="wrap"><div class="sec-h rv"><span class="eyebrow" style="--cl:var(--s2);--cd:var(--s2-d)">LEARN FREE</span><h2>Guides, decks <span class="grad">and notebooks.</span></h2></div><div class="lrn">'
+learn='<section class="blk band" id="learn"><div class="wrap"><div class="sec-h rv"><span class="eyebrow" style="--cl:var(--s2);--cd:var(--s2-d)">DECKS AND NOTEBOOKS</span><h2>Guides, decks <span class="grad">and notebooks.</span></h2></div><div class="lrn">'
 for _i,(_u,_im,_tg,_t,_d,_bt) in enumerate(_LR):
     learn+='<article class="lrc rv" style="transition-delay:%.2fs"><a class="lri" href="%s" tabindex="-1" aria-hidden="true"><img src="/assets/images/%s.webp" alt="" width="1000" height="563" loading="lazy" decoding="async"><b>%s</b></a><div class="lrb"><h3>%s</h3><p>%s</p><div class="lra">'%(_i*.07,_u,_im,_tg,_t,_d)
     for _j,(_l,_hh,_dl) in enumerate(_bt):
         learn+='<a class="btn %s sm" href="%s"%s>%s</a>'%('pri' if _j==0 else 'soft',_hh,' download' if _dl else '',_l)
     learn+='</div></div></article>'
-learn+='<article class="lrc cta rv" style="transition-delay:.35s"><div class="lrb"><span class="eyebrow" style="--cl:transparent;--cd:transparent">FOR YOUR TEAM</span><h3>Want this taught live?</h3><p>Workshops and keynotes, online or onsite.</p><div class="lra"><a class="btn pri sm" href="/#contact">Book a session</a></div></div></article></div></div></section>\n'
-slides_sec+=learn
-home=home.replace(mark,slides_sec+mark,1)
+learn+='</div></div></section>\n'
 
 # ---- real contact form
 i=home.index('<form id="f"');j=home.index('</form>',i)+7
 form='''<form id="f" class="rv" novalidate autocomplete="on">
     <label>NAME<input name="full_name" required autocomplete="name" maxlength="80"></label>
     <label>EMAIL<input name="email" type="email" required autocomplete="email" inputmode="email" maxlength="120"></label>
-    <label>PHONE<input name="phone" type="tel" required autocomplete="tel" inputmode="tel" placeholder="+92 300 1234567" maxlength="30"></label>
-    <label>ORGANIZATION OR SCHOOL (OPTIONAL)<input name="organization" autocomplete="organization" maxlength="120"></label>
-    <fieldset class="full" style="border:0;padding:0;min-width:0"><legend class="cap">I AM</legend><div class="aud">
-      <label><input type="radio" name="audience" value="Company"><span>Company</span></label><label><input type="radio" name="audience" value="Student"><span>Student</span></label>
-      <label><input type="radio" name="audience" value="Researcher"><span>Researcher</span></label><label><input type="radio" name="audience" value="Individual"><span>Individual</span></label></div></fieldset>
+    <label><span id="phl">PHONE</span><input name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+92 300 1234567" maxlength="30"></label>
+    <label><span id="orl">ORGANIZATION OR SCHOOL (OPTIONAL)</span><input name="organization" autocomplete="organization" maxlength="120"></label>
     <div><span class="cap">PREFERRED DATE AND TIME</span><button type="button" class="field dtbtn" id="dtbtn" aria-haspopup="dialog"><span id="dttxt" class="ph">Select date &amp; time</span><span aria-hidden="true">▦</span></button>
       <input type="hidden" name="preferred_date" value=""><input type="hidden" name="preferred_time" value=""></div>
-    <label>MODE<select name="mode" required><option value="" disabled selected>Choose mode</option><option value="Online">Online, anywhere</option><option value="Onsite">Onsite, in person</option></select></label>
+    <label class="bk">MODE<select name="mode"><option value="" disabled selected>Choose mode</option><option value="Online">Online, anywhere</option><option value="Onsite">Onsite, in person</option></select></label>
     <label class="full">WHAT IS THE PROBLEM?<textarea name="message" required maxlength="3000" rows="4"></textarea></label>
     <label class="full" for="hca"><span id="hcq" class="hcq" role="button" tabindex="0">QUICK CHECK</span><input id="hca" inputmode="numeric" autocomplete="off" maxlength="3" aria-describedby="hcq"></label>
     <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-    <div class="full" style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><button class="btn pri mag" id="send" type="submit">Send inquiry <span aria-hidden="true">→</span></button><span class="note" id="note" role="status"></span></div>
+    <div class="full" style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><button class="btn pri mag" id="send" type="submit"><span id="sendt">Send inquiry</span> <span aria-hidden="true">→</span></button><span class="note" id="note" role="status"></span></div>
   </form>'''
 home=home[:i]+form+home[j:]
 
@@ -104,21 +92,21 @@ home=home[:i]+form+home[j:]
 _m=re.search(r'<div class="rv"><span class="eyebrow">WRITE TO[^<]*</span><h2>.*?</ol></div>',home,re.S)
 assert _m,'contact head not found'
 WT=('<aside class="wt rv" id="wt"><div class="wt-card"><i class="wt-r r1" data-px=".14" aria-hidden="true"></i><i class="wt-r r2" data-px="-.1" aria-hidden="true"></i>'
- '<span class="eyebrow">WRITE TO DR. WASIM AHMAD KHAN</span><h2>Tell me the <span class="grad">problem.</span></h2>'
- '<ol class="wt-steps"><li><b>01</b><span>Describe it</span></li><li><b>02</b><span>Pick a time</span></li><li><b>03</b><span>We solve it</span></li></ol>'
+ '<span class="eyebrow" id="wte">FOR STUDENTS</span><h2 id="wth">Students, let\'s connect.</h2>'
+ '<ol class="wt-steps"><li><b>01</b><span>Say who you are</span></li><li><b>02</b><span>Write a short message</span></li><li><b>03</b><span>I reply by email</span></li></ol>'
  '<div class="wt-mode"><span>Online</span><span>Onsite</span></div>'
  '<div class="wt-alt"><small>Prefer another way?</small><div class="wt-lk"><a href="https://www.linkedin.com/in/wasimahmadkhan/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://scholar.google.com/citations?user=v9ERPtQAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Google Scholar</a><a href="https://github.com/drwasimahmadkhan" target="_blank" rel="noopener noreferrer">GitHub</a></div></div></div></aside>')
 home=home.replace(_m.group(0),WT,1)
-home=home.replace('<form id="f" class="rv" novalidate autocomplete="on">','<form id="f" class="rv" novalidate autocomplete="on"><div class="full fs"><b>01</b><span>About you</span></div>',1)
-home=home.replace('<div><span class="cap">PREFERRED DATE AND TIME</span>','<div class="full fs"><b>02</b><span>When and how</span></div><div><span class="cap">PREFERRED DATE AND TIME</span>',1)
-home=home.replace('<label class="full">WHAT IS THE PROBLEM?','<div class="full fs"><b>03</b><span>The problem</span></div><label class="full">WHAT IS THE PROBLEM?',1)
+home=home.replace('<form id="f" class="rv" novalidate autocomplete="on">','<form id="f" class="rv" novalidate autocomplete="on"><fieldset class="full" style="border:0;padding:0;min-width:0"><legend class="cap">I AM A</legend><div class="aud"><label><input type="radio" name="audience" value="Student" checked><span>Student</span></label><label><input type="radio" name="audience" value="Company"><span>Company</span></label><label><input type="radio" name="audience" value="Researcher"><span>Researcher</span></label><label><input type="radio" name="audience" value="Individual"><span>Individual</span></label></div></fieldset><div class="full fs"><b>01</b><span>About you</span></div>',1)
+home=home.replace('<div><span class="cap">PREFERRED DATE AND TIME</span>','<div class="full fs bk"><b>02</b><span>When and how</span></div><div class="bk"><span class="cap">PREFERRED DATE AND TIME</span>',1)
+home=home.replace('<label class="full">WHAT IS THE PROBLEM?','<div class="full fs"><b id="msn">03</b><span id="msh">The problem</span></div><label class="full"><span id="msl">WHAT IS THE PROBLEM?</span>',1)
 # --- order: "In action" (proof) right after the hero
 _pr=re.search(r'<section class="blk band" id="proof".*?</section>',home,re.S)
 _pb=home.find('<section class="blk band" id="problems"')
 assert _pr and _pb>-1,'proof/problems not found'
 if _pr.start()>_pb:
     _blk=_pr.group(0);home=home.replace(_blk,'',1);_pb=home.find('<section class="blk band" id="problems"');home=home[:_pb]+_blk+'\n'+home[_pb:]
-home+='<a class="fab off" id="fab" href="/#contact">Book a 1:1</a>'
+home+='<a class="fab off" id="fab" href="/#student">Connect with me</a>'
 home=home.replace('<section class="blk band" id="proof"',quick+'<section class="blk band" id="proof"',1)
 # --- hero centrepiece: animated canvas instead of the neural-network picture
 _m=re.search(r'<img class="man lt"[^>]*>\s*<img class="man dk"[^>]*>',home)
@@ -260,16 +248,19 @@ admin_main='''<main id="admin"><section class="blk" style="padding-top:128px"><d
   </div>
 </div></section></main>'''
 # login form hides when logged in: JS toggles #login, so wrap form in #login
-lectures_main='''<main id="lectures"><section class="blk lp"><div class="wrap">
-  <div class="lh rv"><div><span class="eyebrow">SLIDES</span><h1>Lectures &amp; <span class="grad">slides.</span></h1><p>Slides from every talk, free to view and download.</p>
-   <div class="lh-c"><span class="lh-n" id="lh-n" role="status">Loading</span><a class="btn soft sm" href="/#learn">Free notes</a><a class="btn soft sm" href="/#contact">Invite me to speak</a></div></div>
+ai_main='''<main id="ai"><section class="blk lp"><div class="wrap">
+  <div class="lh rv"><div><span class="eyebrow">LEARNING</span><h1>Lectures &amp; <span class="grad">learning material.</span></h1><p>Slides, guides and notebooks, free to view and download.</p>
+   <div class="lh-c"><a class="btn soft sm" href="#learn">Guides and decks</a><a class="btn soft sm" href="#slides">Lecture slides</a></div></div>
    <div class="lh-m" aria-hidden="true"><img src="/assets/images/hall.webp" alt="" width="1100" height="828"><img src="/assets/images/group.webp" alt="" width="1100" height="825"><img src="/assets/images/present.webp" alt="" width="828" height="1100"></div></div>
+</div></section>
+'''+learn+'''<section class="blk" id="slides"><div class="wrap"><div class="sec-h"><span class="eyebrow">SLIDES</span><h2>Lecture slides</h2></div>
   <div class="panel" style="padding:22px"><div class="lbar"><label>SEARCH<input id="lec-q" maxlength="80" placeholder="Title, topic, venue"></label><div class="sugg" id="lec-tags" aria-label="Filter by topic" style="margin-top:0"></div></div></div>
   <div class="cnt" id="lec-count" role="status"></div>
   <div class="lgrid" id="lec-grid"><div class="empty">Loading…</div></div>
 </div></section></main>'''
-open(f'{OUT}/lectures.html','w').write(page('Lectures and slides | Dr. Wasim Ahmad Khan','Slides from lectures and talks by Dr. Wasim Ahmad Khan on AI, transformers and ethics. View online or download.','/lectures',lectures_main,S('site.js','lectures.js')))
-adm_header=header.replace('<a class="btn pri mag" href="/#contact">Book a 1:1</a>','')
+# built at the top level so every later step treats it like the other pages; moved to /ai/index.html at the end
+open(f'{OUT}/ai-hub.html','w').write(page('Lectures and learning material | Dr. Wasim Ahmad Khan','Slides, guides and notebooks by Dr. Wasim Ahmad Khan on AI, transformers and ethics. View online or download.','/ai/',ai_main,S('site.js','lectures.js')))
+adm_header=header.replace('<a class="btn pri mag" href="/#student">Connect with me</a>','')
 open(f'{OUT}/talent-admin.html','w').write(head('Admin | Talent profiles','Private admin panel.','/talent-admin','',True)+mesh+'<a class="skip" href="#admin">Skip to content</a>\n'+adm_header+'\n'+admin_main.replace('<main id="admin">','<main tabindex="-1" id="admin">')+'\n'+modal+'\n'+top_btn+'\n'+S('site.js','admin.js')+'\n</body>\n</html>\n')
 
 nf='''<main><section class="nf"><div class="wrap"><span class="eyebrow" style="--cl:var(--s4-l);--cd:var(--s4-d)">PAGE NOT FOUND</span><h1 class="grad">404</h1><a class="btn pri mag" href="/">Back to home</a></div></section></main>'''
@@ -338,3 +329,5 @@ for _p in glob.glob(OUT+'/*.html')+glob.glob(OUT+'/assets/css/*.css')+glob.glob(
 
 import subprocess as _sp
 _sp.run(['python3','/home/claude/build/optimize.py'],check=True)
+# the unlisted learning page goes to /ai/ (site_src/ai pages sit next to it, untouched)
+os.replace(f'{OUT}/ai-hub.html',f'{OUT}/ai/index.html')

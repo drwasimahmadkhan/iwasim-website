@@ -100,6 +100,9 @@ function client_ip(): string {
     $v = trim(explode(',', (string)$_SERVER[$h])[0]);
     if (filter_var($v, FILTER_VALIDATE_IP)) return $v;
   }
+  // Not configured: recognise Cloudflare by itself, so visitors do not share one limit.
+  $lib = dirname(__DIR__) . '/hc-lib.php';
+  if ($h === '' && is_readable($lib)) { require_once $lib; return hc_client_ip(); }
   return $ra;
 }
 

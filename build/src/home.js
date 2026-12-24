@@ -39,26 +39,40 @@ function openPicker(){
  W.openModal([el('h3',{text:'Pick a preferred slot',style:'margin-bottom:16px;padding-right:50px'}),box]);draw()}
 dtb.addEventListener('click',openPicker);
 
+/* ---- students get a short form; everyone else also picks a time ---- */
+var byId=function(i){return document.getElementById(i)},touched=false;
+function who(){var a=f.querySelector('input[name=audience]:checked');return a?a.value:''}
+function mode(){var s=who()==='Student';
+ [].forEach.call(f.querySelectorAll('.bk'),function(x){x.hidden=s});
+ byId('phl').textContent=s?'PHONE (OPTIONAL)':'PHONE';byId('orl').textContent=s?'UNIVERSITY OR SCHOOL (OPTIONAL)':'ORGANIZATION OR SCHOOL (OPTIONAL)';
+ byId('msn').textContent=s?'02':'03';byId('msh').textContent=s?'Your message':'The problem';byId('msl').textContent=s?'WHAT WOULD YOU LIKE TO CONNECT ABOUT?':'WHAT IS THE PROBLEM?';
+ byId('sendt').textContent=s?'Connect':'Send inquiry';byId('wte').textContent=s?'For students':'Book a 1:1';byId('wth').textContent=s?'Students, let\u2019s connect':'Tell me the problem'}
+function pick(v){if(touched)return;var r=f.querySelector('input[name=audience][value='+v+']');if(r){r.checked=true;mode()}}
+[].forEach.call(f.querySelectorAll('input[name=audience]'),function(r){r.addEventListener('change',function(){touched=true;mode()})});
+function fromHash(){if(location.hash==='#student')pick('Student');else if(location.hash==='#contact')pick('Individual')}
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href$="#contact"],a[href$="#student"]');if(a)pick(/#student$/.test(a.getAttribute('href'))?'Student':'Individual')});
+addEventListener('hashchange',fromHash);mode();fromHash();
+
 /* ---- submit ---- */
 var EMAIL=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-function say(m,bad){note.textContent=m;note.style.color=bad?'#d6336c':'';}
+function say(m,bad){note.textContent=m;note.className='note'+(m?(bad?' bad':' good'):'')}
 f.addEventListener('submit',function(e){e.preventDefault();
- var g=function(n){return (f.elements[n].value||'').trim()},aud=f.querySelector('input[name=audience]:checked');
+ var g=function(n){return (f.elements[n].value||'').trim()},aud=f.querySelector('input[name=audience]:checked'),stu=who()==='Student',sent=byId('sendt'),lab=sent.textContent;
  if(g('website')!=='')return;
  if(g('full_name').length<2)return say('Please enter your name.',1),f.elements.full_name.focus();
  if(!EMAIL.test(g('email')))return say('Please enter a valid email.',1),f.elements.email.focus();
- if(g('phone').replace(/\D+/g,'').length<7)return say('Please enter a valid phone number.',1),f.elements.phone.focus();
+ if(!(stu&&!g('phone'))&&g('phone').replace(/\D+/g,'').length<7)return say('Please enter a valid phone number.',1),f.elements.phone.focus();
  if(!aud)return say('Please choose who you are.',1);
- if(!pd.value||!pt.value)return say('Please pick a preferred date and time.',1),dtb.focus();
- if(!g('mode'))return say('Please choose Online or Onsite.',1),f.elements.mode.focus();
- if(g('message').length<10)return say('Please share a little more about the problem.',1),f.elements.message.focus();
+ if(!stu&&(!pd.value||!pt.value))return say('Please pick a preferred date and time.',1),dtb.focus();
+ if(!stu&&!g('mode'))return say('Please choose Online or Onsite.',1),f.elements.mode.focus();
+ if(g('message').length<10)return say('Please write a little more (at least 10 characters).',1),f.elements.message.focus();
  var h=hc.get();if(!h)return say('Please answer the quick check.',1),document.getElementById('hca').focus();
- var body={full_name:g('full_name'),email:g('email'),phone:g('phone'),audience:aud.value,organization:g('organization'),preferred_date:pd.value,preferred_time:pt.value,mode:g('mode'),message:g('message'),website:'',hc_token:h.hc_token,hc_answer:h.hc_answer};
- btn.disabled=true;btn.firstChild.textContent='Sending… ';say('');
+ var body={full_name:g('full_name'),email:g('email'),phone:g('phone'),audience:aud.value,organization:g('organization'),preferred_date:stu?'':pd.value,preferred_time:stu?'':pt.value,mode:stu?'':g('mode'),message:g('message'),website:'',hc_token:h.hc_token,hc_answer:h.hc_answer};
+ btn.disabled=true;sent.textContent='Sending…';say('');
  fetch('/inquire.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
   .then(function(r){return r.json().catch(function(){return {ok:false,error:'Unexpected reply from the server. Please try again.'}}).then(function(j){return {ok:r.ok&&j&&j.ok,j:j||{}}})})
-  .then(function(x){if(x.ok){say(x.j.message||'Thank you. I will read this and email you back.');f.reset();pd.value=pt.value='';dtt.textContent='Select date & time';dtt.className='ph'}else say(x.j.error||'Could not send. Please try again.',1);hc.reload()})
+  .then(function(x){if(x.ok){say((x.j.message||'Thank you. I will read this and email you back.')+(x.j.inquiry_id?' Reference: '+x.j.inquiry_id:''));f.reset();f.querySelector('input[name=audience][value='+aud.value+']').checked=true;pd.value=pt.value='';dtt.textContent='Select date & time';dtt.className='ph'}else say(x.j.error||'Could not send. Please try again.',1);hc.reload()})
   .catch(function(){say('Network problem. Please check your connection and try again.',1);hc.reload()})
-  .then(function(){btn.disabled=false;btn.firstChild.textContent='Send inquiry '});
+  .then(function(){btn.disabled=false;sent.textContent=lab});
 });
 })();

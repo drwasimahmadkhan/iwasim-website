@@ -20,14 +20,6 @@ H=H.replace('<div class="wt-mode"><span>Online</span><span>Onsite</span></div>',
 H=re.sub(r'<div class="wt-alt">.*?</div></div>(?=</div></aside>)','</div>',H,flags=re.S) if False else H
 H=re.sub(r'<div class="wt-alt">.*?</div></div>','',H,count=1,flags=re.S)
 H=H.replace('<a class="btn pri mag"','<a class="btn pri"').replace('<a class="btn soft mag"','<a class="btn soft"').replace(' mag"','"')
-H=H.replace('<div class="cta" style="margin-top:28px"><a class="btn pri" href="/lectures">All lectures</a><a class="btn soft" href="/#learn">Free learning notes</a></div>','<div class="cta" style="margin-top:28px"><a class="btn pri" href="/lectures">All lectures</a></div>')
-# learn: keep the first three cards, drop the CTA card
-ls=H.find('<section class="blk band" id="learn"');le=H.find('</section>',ls)+10
-L=H[ls:le]
-cards=re.findall(r'<article class="lrc.*?</article>',L,re.S)
-if cards:
-    L2=L[:L.find('<div class="lrn">')]+'<div class="lrn">'+''.join(cards[:3])+'</div></div></section>'
-    H=H[:ls]+L2+H[le:]
 # FAQ
 FAQ=[
 ("What does an AI consultant do?","An AI consultant helps a company decide where AI is worth using, then gets the first use cases working. That means defining the problem and a measurable outcome, checking the data, building or guiding a small working system, and teaching your team to run it."),
@@ -35,16 +27,18 @@ FAQ=[
 ("What is a forward deployed engineer (FDE)?","A forward deployed engineer works inside a customer's team and builds working systems on the customer's own data, instead of handing over slides. The title began at Palantir and is now common at AI companies. Dr. Wasim Ahmad Khan is an FDE at MachXel Technologies."),
 ("How do I choose an AI consultant?","Ask what problem they would solve first and how success will be measured. Ask who owns what is built, what your team will be able to run alone afterwards, and what happens in week one. Be wary of anyone who starts with tools instead of your problem."),
 ("What does an AI workshop for teams include?","A hands-on session on your team's real work: how modern AI models behave, where they fail, and how to use them safely on your tasks. Teams leave with working examples and a short plan. Length and depth are agreed beforehand, from a single session to several."),
-("How does a 1:1 session work?","You describe the problem in the form below, pick a time, and we work on it together online or onsite. Tell me the problem and we agree the fix."),
-("Do you give keynotes and talks?","Yes. Keynotes, workshops and guest lectures are available worldwide. Slides from past talks are on the lectures page."),
+("How does a 1:1 session work?","You describe the problem in the contact form, pick a time, and we work on it together online or onsite. Tell me the problem and we agree the fix."),
+("Do you give keynotes and talks?","Yes. Keynotes, workshops and guest lectures are available worldwide."),
 ]
 faq='<section class="blk" id="faq"><div class="wrap"><div class="sec-h rv"><span class="eyebrow" style="--cl:var(--s2);--cd:var(--s2-d)">QUESTIONS</span><h2>Common questions.</h2></div><div class="faq rv">'
 for q,a in FAQ: faq+=f'<details><summary>{q}</summary><p>{a}</p></details>'
 faq+='</div></div></section>\n'
 H=H.replace('<section class="blk band" id="contact"',faq+'<section class="blk band" id="contact"',1)
-# footer: learn column + fewer explore links
-H=H.replace('<li><a href="/#learn">Learn free</a></li>','')
-H=H.replace('<div><h4>CONNECT</h4>','<div><h4>LEARN FREE</h4><ul><li><a href="/Attention/">Attention is all you need</a></li><li><a href="/ai/ml">Modern AI engineering</a></li><li><a href="/ai/r">R programming</a></li><li><a href="/ai/ethics_ai">Ethics of AI</a></li><li><a href="/AIskp">AI unleashed</a></li></ul></div><div><h4>CONNECT</h4>',1)
+# the site is for making connections: the form comes right after the hero
+_c=re.search(r'<section class="blk band" id="contact".*?</section>\n?',H,re.S).group(0)
+H=H.replace(_c,'',1).replace('<section class="blk band" id="proof"',_c.replace('id="contact">','id="contact"><span id="student" class="anch"></span>',1)+'<section class="blk band" id="proof"',1)
+H=H.replace('<div class="oh-cta"><a class="btn pri" href="/#contact">Book a 1:1</a></div>','<div class="oh-cta"><a class="btn pri" href="/#student">Students: connect with me</a><a class="btn soft" href="/#contact">Book a 1:1</a></div>',1)
+assert 'id="student"' in H and 'Students: connect with me' in H
 H=H.replace('<li><a href="/#problems">Problems I solve</a></li>','<li><a href="/#problems">Problems I solve</a></li><li><a href="/#faq">Questions</a></li>',1)
 # SEO
 TITLE='AI Consultant &amp; Forward Deployed Engineer | Dr. Wasim Ahmad Khan'
@@ -67,7 +61,7 @@ H=H.replace('</head>','<link rel="preload" as="image" href="/assets/images/gestu
 H=H.replace('<img class="a" src="/assets/images/gesture.webp"','<img class="a" fetchpriority="high" src="/assets/images/gesture.webp"',1)
 open(f'{OUT}/index.html','w').write(H)
 for fn,title,desc,kw in [
- ('lectures.html','AI Lecture Slides: Talks and Decks | Dr. Wasim Ahmad Khan','Slides from AI lectures, keynotes and guest talks by Dr. Wasim Ahmad Khan on transformers, RAG, machine learning and AI ethics. View online or download.','AI lecture slides, AI keynote slides, transformers lecture, machine learning slides, AI ethics talk'),
+ ('ai-hub.html','AI Lectures and Learning Material | Dr. Wasim Ahmad Khan','Slides, guides and notebooks by Dr. Wasim Ahmad Khan on transformers, RAG, machine learning, R and AI ethics. View online or download.','AI lecture slides, transformers guide, machine learning slides, R programming, AI ethics'),
  ('talent.html','AI Talent Hub: Jobs for Fresh Graduates | Dr. Wasim Ahmad Khan','Fresh graduates and job seekers create a profile. Recruiters search by skills and write directly. Free talent hub by Dr. Wasim Ahmad Khan.','AI jobs for fresh graduates, talent hub, hire AI engineers, recruiters, job seekers profile')]:
     t=open(f'{OUT}/{fn}').read();open(f'{OUT}/{fn}','w').write(seo(t,title,desc,kw,'/'+fn[:-5]))
 
@@ -94,7 +88,7 @@ for _f in _g.glob(OUT+'/*.html'):
         return m.group(1)+(t[:-1] if t.endswith('.') and not t.endswith('..') else t)+m.group(3)
     _h=_r.sub(r'(<h[12][^>]*>(?:(?!</h[12]>).)*?)(?=</h[12]>)',lambda m:_r.sub(r'\.(?=\s*(?:</span>)*$)','',m.group(1)),_h,flags=_r.S)
     _h=_r.sub(r'(<span class="eyebrow"[^>]*>)([^<]+)(</span>)',lambda m:m.group(1)+((m.group(2)[:1]+m.group(2)[1:].lower()) if m.group(2).isupper() else m.group(2))+m.group(3),_h)
-    _h=_r.sub(r'(<h3>)(EXPLORE|LEARN FREE|CONNECT)(</h3>)',lambda m:m.group(1)+m.group(2)[:1]+m.group(2)[1:].lower()+m.group(3),_h)
+    _h=_r.sub(r'(<h3>)(EXPLORE|CONNECT)(</h3>)',lambda m:m.group(1)+m.group(2)[:1]+m.group(2)[1:].lower()+m.group(3),_h)
     if _f.endswith('index.html') and 'unslop' not in _h:
         _h=_h.replace('<body','<!-- design pass: unslop by @heydamir (CC BY 4.0) -->\n<body',1)
     _h=_h.replace('Problems i solve','Problems I solve').replace('Write to dr. wasim ahmad khan','Write to Dr. Wasim Ahmad Khan')
