@@ -27,6 +27,18 @@ if ($method === 'GET' && $action === 'messages') {
   foreach ($rows as &$r) { $r['created'] = (int)$r['created']; $r['emailed'] = $r['emailed'] === null ? null : (int)$r['emailed']; }
   out(['messages'=>$rows]);
 }
+if ($method === 'GET' && $action === 'inquiries') {   // "Connect with me" form, saved by inquire.php
+  $dir = dirname(__DIR__) . '/data'; $file = $dir . '/inquiries.json'; $rows = []; $problem = '';
+  if (!is_dir($dir) || !is_writable($dir)) $problem = 'The server cannot save messages: the "data" folder is missing or not writable.';
+  elseif (is_file($file)) {
+    $rows = json_decode((string)@file_get_contents($file), true);
+    if (!is_array($rows)) { $rows = []; $problem = 'data/inquiries.json could not be read. The messages are still in data/inquiries.csv.'; }
+    elseif (!is_writable($file)) $problem = 'The server cannot save new messages: data/inquiries.json is not writable.';
+  }
+  $keep = array_flip(['id','created_at','full_name','email','phone','audience','organization','preferred_date','preferred_time','mode','message']);
+  $rows = array_values(array_filter($rows, 'is_array'));
+  out(['total'=>count($rows),'problem'=>$problem,'inquiries'=>array_map(static fn($r) => array_map(static fn($v) => is_scalar($v) ? (string)$v : '', array_intersect_key($r, $keep)), array_slice(array_reverse($rows), 0, 300))]);
+}
 if ($method === 'GET' && $action === 'mail') {   // the password itself is never sent back
   $c = setting_get('mail'); out(['connected'=>(bool)$c,'user'=>$c['user']??'','host'=>$c['host']??'','port'=>(int)($c['port']??0)]);
 }

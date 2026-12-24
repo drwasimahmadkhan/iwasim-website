@@ -8,7 +8,7 @@ function api(path,data,base){var h={'X-Admin-Token':token},o={cache:'no-store',h
  return fetch((base||API)+path,o).then(function(r){return r.json().catch(function(){return {error:'Unexpected reply from the server.'}}).then(function(j){if(r.status===401){var e=new Error('Wrong admin token.');e.auth=true;throw e}if(!r.ok||j.error)throw new Error(j.error||'Request failed.');return j})},function(){throw new Error('Network problem.')})}
 function show(logged){$('#login').hidden=logged;$('#panel').hidden=!logged;if(logged)setMain(curMain)}
 var curMain='prof';
-function setMain(n){curMain=n;['prof','lec','msg','mail'].forEach(function(k){$('#pane-'+k).hidden=n!==k;$('#m-'+k).setAttribute('aria-pressed',n===k)});if(n==='lec')loadLec();if(n==='msg')loadMsgs();if(n==='mail')loadMail()}
+function setMain(n){curMain=n;['prof','lec','inq','msg','mail'].forEach(function(k){$('#pane-'+k).hidden=n!==k;$('#m-'+k).setAttribute('aria-pressed',n===k)});if(n==='lec')loadLec();if(n==='msg')loadMsgs();if(n==='inq')loadInq();if(n==='mail')loadMail()}
 function msg(t,bad){var m=$('#amsg');m.textContent=t||'';m.className=bad?'err':'ok'}
 function row(p){
  var c=el('article',{class:'pc2'}),st=el('span',{class:'stat '+(p.status==='approved'?'live':p.status==='rejected'?'no':''),text:p.status.toUpperCase()});
@@ -85,6 +85,19 @@ function drawLec(){var list=$('#l-list');list.textContent='';if(!lecs.length)lis
   pb.addEventListener('click',function(){pb.disabled=true;lapi('?action=save',{id:l.id,title:l.title,event:l.event,venue:l.venue,date:l.date,summary:l.summary,tags:l.tags,published:!l.published}).then(function(){lmsg(l.published?'Unpublished.':'Published. It is now on the website.');return loadLec()}).catch(function(e){lmsg(e.message,1);pb.disabled=false})});
   dl.addEventListener('click',function(){if(!arm){dl.textContent='Click again to delete everything';arm=setTimeout(function(){dl.textContent='Delete lecture';arm=null},4000);return}clearTimeout(arm);dl.disabled=true;lapi('?action=delete',{id:l.id}).then(function(){lmsg('Lecture deleted.');return loadLec()}).catch(function(e){lmsg(e.message,1);dl.disabled=false})});
   a.appendChild(ed);a.appendChild(pb);a.appendChild(dl);c.appendChild(a);list.appendChild(c)})}
+/* ---------------- Connect form messages ---------------- */
+function im(t,bad){var m=$('#imsg');m.textContent=t||'';m.className=bad?'err':'ok'}
+function has(x){return x&&x!=='—'}
+function inqRow(q){var c=el('article',{class:'pc2'}),when=new Date(q.created_at);
+ c.appendChild(el('span',{class:'stat '+(q.audience==='Student'?'live':''),text:(q.audience||'Message').toUpperCase()}));
+ c.appendChild(el('div',null,[el('h4',{text:q.full_name||''}),el('div',{class:'hl',text:[q.organization,q.phone].filter(has).join(' · ')})]));
+ c.appendChild(el('p',{class:'abt',style:'white-space:pre-wrap',text:q.message||''}));
+ var slot=[q.preferred_date,q.preferred_time,q.mode].filter(has).join(' ');if(slot)c.appendChild(el('p',{class:'abt',text:'Preferred time: '+slot}));
+ c.appendChild(el('p',{class:'hint2',text:[isNaN(when)?'':when.toLocaleString(),q.email,q.id].filter(Boolean).join(' · ')}));
+ c.appendChild(el('div',{class:'acts'},[el('a',{class:'btn pri sm',target:'_blank',rel:'noopener noreferrer',text:'Reply in Gmail',href:'https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(q.email||'')+'&su='+encodeURIComponent('Your message to Dr. Wasim Ahmad Khan ('+(q.id||'')+')')+'&body='+encodeURIComponent('Hi '+(q.full_name||'')+',\n\n')})]));return c}
+function loadInq(){im('');return api('?action=inquiries').then(function(r){var l=$('#i-list');l.textContent='';im(r.problem||r.total+' message'+(r.total===1?'':'s')+' from the "Connect with me" form.',!!r.problem);if(!r.inquiries.length)l.appendChild(el('div',{class:'empty',text:'No messages yet.'}));r.inquiries.forEach(function(q){l.appendChild(inqRow(q))})}).catch(function(e){authOut(e,im)})}
+$('#m-inq').addEventListener('click',function(){setMain('inq')});
+
 /* ---------------- Recruiter messages ---------------- */
 function gm(t,bad){var m=$('#gmsg');m.textContent=t||'';m.className=bad?'err':'ok'}
 function authOut(e,say){if(e.auth){token='';show(false);$('#lerr').textContent=e.message}else say(e.message,1)}

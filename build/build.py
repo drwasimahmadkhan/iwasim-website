@@ -224,11 +224,12 @@ admin_main='''<main id="admin"><section class="blk" style="padding-top:128px"><d
   <div id="login"><form class="panel" id="lf" style="max-width:520px;display:block" novalidate><h3>Sign in</h3><p class="sub2">Enter the admin token from api/config.php.</p>
     <label>ADMIN TOKEN<input id="tok" type="password" autocomplete="off" aria-label="Admin token"></label><div class="err" id="lerr" role="alert"></div><div class="rowb" style="margin-top:12px"><button class="btn pri" type="submit">Sign in</button></div></form></div>
   <div id="panel" hidden>
-    <div class="tabs2" role="tablist"><button id="m-prof" type="button" aria-pressed="true">Talent profiles</button><button id="m-lec" type="button" aria-pressed="false">Lectures</button><button id="m-msg" type="button" aria-pressed="false">Messages</button><button id="m-mail" type="button" aria-pressed="false">Email settings</button><button id="exp" type="button" style="margin-left:auto">Download backup</button><button id="out" type="button">Sign out</button></div>
+    <div class="tabs2" role="tablist"><button id="m-prof" type="button" aria-pressed="true">Talent profiles</button><button id="m-lec" type="button" aria-pressed="false">Lectures</button><button id="m-inq" type="button" aria-pressed="false">Student messages</button><button id="m-msg" type="button" aria-pressed="false">Recruiter messages</button><button id="m-mail" type="button" aria-pressed="false">Email settings</button><button id="exp" type="button" style="margin-left:auto">Download backup</button><button id="out" type="button">Sign out</button></div>
     <div id="pane-prof">
       <div class="tabs2"><button id="t-all" type="button" aria-pressed="true">All</button><button id="t-pending" type="button" aria-pressed="false">Pending</button><button id="t-approved" type="button" aria-pressed="false">Approved</button><button id="t-rejected" type="button" aria-pressed="false">Rejected</button></div>
       <div id="amsg" role="status"></div><div class="adm" id="alist"></div>
     </div>
+    <div id="pane-inq" hidden><div id="imsg" role="status"></div><div class="adm one" id="i-list"></div></div>
     <div id="pane-msg" hidden><div id="gmsg" role="status"></div><div class="adm one" id="g-list"></div></div>
     <div id="pane-mail" hidden><div class="hint2" id="e-state" role="status" style="margin-bottom:16px"></div>
       <form class="panel" id="ef" novalidate autocomplete="off" style="max-width:640px">
