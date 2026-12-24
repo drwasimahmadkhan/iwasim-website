@@ -3,7 +3,7 @@
  * iwasim.com — simple human check (no external keys).
  *  - Math question token signed with a server-side secret (HMAC)
  *  - Token expires after 15 minutes, must be at least 2 seconds old, single use
- *  - Rate limit: max 20 inquiries per IP per hour (a whole class can share one campus connection)
+ *  - No limit on the number of inquiries (owner's choice); the check above is the spam protection
  *  - Requests from other websites (Origin header) are refused
  */
 
@@ -97,44 +97,6 @@ function hc_is_cloudflare(string $ip): bool
     return false;
 }
 
-/** Rate limit: $max requests per $window seconds per IP. */
-function hc_rate_limit(int $max = 5, int $window = 3600): void
-{
-    $file = hc_data_dir() . DIRECTORY_SEPARATOR . 'ratelimit.json';
-    $fp = @fopen($file, 'c+');
-    if (!$fp) {
-        return;
-    }
-    flock($fp, LOCK_EX);
-    $raw = stream_get_contents($fp);
-    $all = json_decode($raw ?: '{}', true);
-    if (!is_array($all)) {
-        $all = [];
-    }
-    $now = time();
-    $key = hash('sha256', hc_client_ip() . '|' . hc_secret());
-    foreach ($all as $k => $times) {
-        $all[$k] = array_values(array_filter((array) $times, function ($t) use ($now, $window) { return $t > $now - $window; }));
-        if (!$all[$k]) {
-            unset($all[$k]);
-        }
-    }
-    $mine = $all[$key] ?? [];
-    $blocked = count($mine) >= $max;
-    if (!$blocked) {
-        $mine[] = $now;
-        $all[$key] = $mine;
-    }
-    ftruncate($fp, 0);
-    rewind($fp);
-    fwrite($fp, json_encode($all));
-    flock($fp, LOCK_UN);
-    fclose($fp);
-    if ($blocked) {
-        hc_fail(429, 'Too many inquiries from your connection. Please try again in an hour.');
-    }
-}
-
 /** Remember used tokens so each one works only once. */
 function hc_mark_used(string $nonce, int $iat): bool
 {
@@ -196,8 +158,6 @@ function hc_guard(array $data): void
     if (!hc_mark_used($nonce, $iat)) {
         hc_fail(400, 'Please try again.');
     }
-
-    hc_rate_limit(20, 3600);
 }
 
 }

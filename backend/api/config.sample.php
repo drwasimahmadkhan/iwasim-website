@@ -24,5 +24,4 @@ return [
   'max_upload_mb'     => 60,
 
   'rate_contact_per_hour' => 5,   // per IP
-  'rate_create_per_day'   => 3,   // per IP
 ];

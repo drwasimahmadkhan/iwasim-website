@@ -28,7 +28,6 @@ $j = body();
 if ($action === 'create') {
   if (!empty($j['website'])) out(['ok'=>true]);                 // honeypot: pretend success
   if (!human_ok($j)) fail(422, 'Human check failed. Please try again.');
-  rate_limit('create', (int)$CFG['rate_create_per_day'], 86400);
   $d = clean_profile($j);
   $id = bin2hex(random_bytes(8)); $token = bin2hex(random_bytes(24)); $now = time();
   $status = $CFG['require_approval'] ? 'pending' : 'approved';
