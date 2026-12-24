@@ -66,6 +66,9 @@ function db(): PDO {
     file VARCHAR(80), orig_name VARCHAR(160), ext VARCHAR(8), size INTEGER, created INTEGER,
     FOREIGN KEY (lecture_id) REFERENCES lectures(id) ON DELETE CASCADE)');
   $pdo->exec('CREATE TABLE IF NOT EXISTS meta (k VARCHAR(40) PRIMARY KEY, v VARCHAR(40))');
+  $pdo->exec('CREATE TABLE IF NOT EXISTS settings (k VARCHAR(40) PRIMARY KEY, v TEXT)');
+  try { $pdo->query('SELECT emailed, mail_error FROM messages LIMIT 1'); }
+  catch (Throwable $e) { foreach (['emailed INTEGER', 'mail_error VARCHAR(200)'] as $col) { try { $pdo->exec('ALTER TABLE messages ADD COLUMN ' . $col); } catch (Throwable $e2) { /* another request added it */ } } }
   foreach ([
     'CREATE INDEX IF NOT EXISTS ix_profiles_status ON profiles(status, created)',
     'CREATE INDEX IF NOT EXISTS ix_messages_profile ON messages(profile_id, created)',
@@ -116,12 +119,66 @@ function rate_limit(string $bucket, int $max, int $window): void {
 
 function in_tx(callable $fn) { $p = db(); $p->beginTransaction(); try { $r = $fn(); $p->commit(); return $r; } catch (Throwable $e) { if ($p->inTransaction()) $p->rollBack(); throw $e; } }
 function header_safe(string $v): string { return trim(preg_replace('/[\r\n]+/', ' ', $v)); }
+// ---- small settings store (admin panel). Secrets are encrypted with a key derived from hmac_secret.
+function setting_get(string $k): ?array {
+  global $CFG; $st = db()->prepare('SELECT v FROM settings WHERE k=?'); $st->execute([$k]); $v = $st->fetchColumn();
+  if (!is_string($v)) return null;
+  $raw = base64_decode($v, true); if ($raw === false || strlen($raw) < 29) return null;
+  $p = openssl_decrypt(substr($raw, 28), 'aes-256-gcm', hash_hmac('sha256', 'settings', $CFG['hmac_secret'], true), OPENSSL_RAW_DATA, substr($raw, 0, 12), substr($raw, 12, 16));
+  $j = is_string($p) ? json_decode($p, true) : null; return is_array($j) ? $j : null;
+}
+function setting_set(string $k, ?array $val): void {
+  global $CFG; db()->prepare('DELETE FROM settings WHERE k=?')->execute([$k]); if ($val === null) return;
+  $iv = random_bytes(12); $tag = '';
+  $c = openssl_encrypt(json_encode($val), 'aes-256-gcm', hash_hmac('sha256', 'settings', $CFG['hmac_secret'], true), OPENSSL_RAW_DATA, $iv, $tag);
+  if ($c === false) throw new RuntimeException('encrypt failed');
+  db()->prepare('INSERT INTO settings (k,v) VALUES (?,?)')->execute([$k, base64_encode($iv . $tag . $c)]);
+}
+function load_mailer(): void {
+  if (class_exists('PHPMailer\\PHPMailer\\PHPMailer', false)) return;
+  foreach (['Exception', 'PHPMailer', 'SMTP'] as $f) require_once __DIR__ . '/phpmailer/' . $f . '.php';
+}
+/** Sends through the account saved in the admin panel. Returns '' on success, else a readable reason. */
+function smtp_send(array $c, string $to, string $subject, string $text, ?string $replyTo = null): string {
+  global $CFG; load_mailer(); $err = '';
+  $ports = $c['host'] === 'smtp.gmail.com' ? [465, 587] : [(int)$c['port']];
+  foreach ($ports as $port) {
+    $m = new PHPMailer\PHPMailer\PHPMailer(true);
+    try {
+      $m->CharSet = 'UTF-8'; $m->isSMTP(); $m->Timeout = 12; $m->Host = $c['host']; $m->Port = $port; $m->SMTPAuth = true;
+      $m->Username = $c['user']; $m->Password = $c['pass'];
+      $m->SMTPSecure = $port === 465 ? PHPMailer\PHPMailer\PHPMailer::ENCRYPTION_SMTPS : PHPMailer\PHPMailer\PHPMailer::ENCRYPTION_STARTTLS;
+      $m->setFrom($c['user'], header_safe($CFG['site_name'])); $m->addAddress($to);
+      if ($replyTo && valid_email($replyTo)) $m->addReplyTo($replyTo);
+      $m->Subject = header_safe($subject); $m->Body = $text; $m->isHTML(false); $m->send(); return '';
+    } catch (Throwable $e) {
+      $err = trim($m->ErrorInfo ?: $e->getMessage());
+      if (stripos($err, 'connect') === false) break;   // only a blocked port is worth a second try
+    }
+  }
+  error_log('[talent] smtp: ' . $err);
+  if (stripos($err, 'authenticate') !== false) return 'The mail service refused the address or app password.';
+  if (stripos($err, 'connect') !== false) return 'Could not connect to the mail service. The hosting company may be blocking outgoing SMTP (ports 465 and 587).';
+  return mb_substr($err, 0, 180);
+}
+/** How the last send_mail() went: 1 = accepted by the connected account, 2 = handed to the hosting server (not confirmed), 0 = failed. */
+$MAIL_STATE = 0; $MAIL_ERR = '';
 function send_mail(string $to, string $subject, string $text, ?string $replyTo = null): bool {
+  global $CFG, $MAILCFG, $MAIL_STATE, $MAIL_ERR; $MAIL_STATE = 0; $MAIL_ERR = '';
+  // 1) account connected in the admin panel. If it fails we say so instead of falling back to unconfirmed mail.
+  $c = null; try { $c = setting_get('mail'); } catch (Throwable $e) { error_log('[talent] mail settings: ' . $e->getMessage()); }
+  if ($c) { $MAIL_ERR = smtp_send($c, $to, $subject, $text, $replyTo); $MAIL_STATE = $MAIL_ERR === '' ? 1 : 0; return $MAIL_STATE === 1; }
+  $ok = send_mail_host($to, $subject, $text, $replyTo);
+  $MAIL_STATE = $ok ? 2 : 0; if (!$ok) $MAIL_ERR = 'The hosting server could not send it.';
+  return $ok;
+}
+// 2) otherwise the older ways: mail-config.php, then PHP mail()
+function send_mail_host(string $to, string $subject, string $text, ?string $replyTo = null): bool {
   global $CFG, $MAILCFG;
   $from = header_safe($CFG['mail_from']); $name = header_safe($CFG['site_name']);
   $base = dirname(__DIR__) . '/lib/PHPMailer/';
-  if (is_readable($base.'PHPMailer.php') && is_readable($base.'SMTP.php') && is_readable($base.'Exception.php')) {
-    require_once $base.'Exception.php'; require_once $base.'PHPMailer.php'; require_once $base.'SMTP.php';
+  if (class_exists('PHPMailer\\PHPMailer\\PHPMailer', false) || is_readable($base.'PHPMailer.php') && is_readable($base.'SMTP.php') && is_readable($base.'Exception.php')) {
+    if (!class_exists('PHPMailer\\PHPMailer\\PHPMailer', false)) { require_once $base.'Exception.php'; require_once $base.'PHPMailer.php'; require_once $base.'SMTP.php'; }
     $smtp = is_array($MAILCFG['smtp'] ?? null) ? $MAILCFG['smtp'] : [];
     foreach ([true, false] as $useSmtp) {
       if ($useSmtp && (empty($smtp['enabled']) || empty($smtp['host']) || empty($smtp['username']) || empty($smtp['password']))) continue;
@@ -142,6 +199,14 @@ function send_mail(string $to, string $subject, string $text, ?string $replyTo =
   $h = ['From: ' . $name . ' <' . $from . '>', 'MIME-Version: 1.0', 'Content-Type: text/plain; charset=UTF-8'];
   if ($replyTo && valid_email($replyTo)) $h[] = 'Reply-To: ' . header_safe($replyTo);
   return @mail($to, '=?UTF-8?B?' . base64_encode(header_safe($subject)) . '?=', $text, implode("\r\n", $h), '-f' . $from);
+}
+
+function email_candidate(array $m, array $p): bool {
+  global $MAIL_STATE, $MAIL_ERR;
+  $text = "Hello {$p['name']},\n\n{$m['from_name']} from {$m['company']} wrote to you" . ($m['role'] ? " about: {$m['role']}" : '') . ".\n\n{$m['body']}\n\n---\nReply to this email to answer {$m['from_name']} directly. Your address is shared only when you reply.\n";
+  $ok = send_mail($p['email'], "A recruiter wrote to you: {$m['company']}", $text, $m['from_email']);
+  db()->prepare('UPDATE messages SET emailed=?, mail_error=? WHERE id=?')->execute([$MAIL_STATE, mb_substr($MAIL_ERR, 0, 200), $m['id']]);
+  return $ok;
 }
 
 function public_profile(array $r): array {

@@ -70,10 +70,10 @@ if ($action === 'contact') {
   $n = s($j['name']??'',80); $c = s($j['company']??'',80); $e = s($j['email']??'',120); $role = s($j['role']??'',80); $t = s($j['message']??'',800);
   if (mb_strlen($n)<2) fail(422,'Enter your name.'); if (mb_strlen($c)<2) fail(422,'Enter your company.');
   if (!valid_email($e)) fail(422,'Enter a valid work email.'); if (mb_strlen($t)<20) fail(422,'Write at least 20 characters.');
+  $m = ['id'=>bin2hex(random_bytes(8)),'from_name'=>$n,'company'=>$c,'from_email'=>$e,'role'=>$role,'body'=>$t];
   db()->prepare('INSERT INTO messages (id,profile_id,from_name,company,from_email,role,body,created) VALUES (?,?,?,?,?,?,?,?)')
-    ->execute([bin2hex(random_bytes(8)),$p['id'],$n,$c,$e,$role,$t,time()]);
-  $mail = "Hello {$p['name']},\n\n$n from $c wrote to you" . ($role ? " about: $role" : '') . ".\n\n$t\n\n---\nReply to this email to answer $n directly. Your address is shared only when you reply.\n";
-  $sent = send_mail($p['email'], "A recruiter wrote to you: $c", $mail, $e);
+    ->execute([$m['id'],$p['id'],$n,$c,$e,$role,$t,time()]);
+  $sent = email_candidate($m, $p);
   out(['ok'=>true,'emailed'=>$sent]);
 }
 fail(404, 'Unknown action');

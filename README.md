@@ -13,6 +13,9 @@ Static site plus a small PHP backend for Dr. Wasim Ahmad Khan's site.
 | `docs/` | Changelog, deploy steps and security report (kept in the repo, not deployed). |
 | `dist/` | The built site, the same files as the cPanel zip. |
 
+## Email
+Connect a Gmail account (app password) in the admin panel under Email settings. It is stored encrypted in the database and used for recruiter messages, approval mails and the contact form. `backend/api/phpmailer/` is PHPMailer 6.12.0 (LGPL 2.1).
+
 ## Build
 `build.py` uses absolute paths under `/home/claude/` (`preview`, `site_src`, `backend`, `hardened`, `build`). Either keep that layout or change the paths at the top of `build/build.py`. Needs Python 3, Pillow and esbuild; the output goes to `site_out/`.
 

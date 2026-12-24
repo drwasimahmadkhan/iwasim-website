@@ -8,7 +8,7 @@ function api(path,data,base){var h={'X-Admin-Token':token},o={cache:'no-store',h
  return fetch((base||API)+path,o).then(function(r){return r.json().catch(function(){return {error:'Unexpected reply from the server.'}}).then(function(j){if(r.status===401){var e=new Error('Wrong admin token.');e.auth=true;throw e}if(!r.ok||j.error)throw new Error(j.error||'Request failed.');return j})},function(){throw new Error('Network problem.')})}
 function show(logged){$('#login').hidden=logged;$('#panel').hidden=!logged;if(logged)setMain(curMain)}
 var curMain='prof';
-function setMain(n){curMain=n;$('#pane-prof').hidden=n!=='prof';$('#pane-lec').hidden=n!=='lec';$('#m-prof').setAttribute('aria-pressed',n==='prof');$('#m-lec').setAttribute('aria-pressed',n==='lec');if(n==='lec')loadLec()}
+function setMain(n){curMain=n;['prof','lec','msg','mail'].forEach(function(k){$('#pane-'+k).hidden=n!==k;$('#m-'+k).setAttribute('aria-pressed',n===k)});if(n==='lec')loadLec();if(n==='msg')loadMsgs();if(n==='mail')loadMail()}
 function msg(t,bad){var m=$('#amsg');m.textContent=t||'';m.className=bad?'err':'ok'}
 function row(p){
  var c=el('article',{class:'pc2'}),st=el('span',{class:'stat '+(p.status==='approved'?'live':p.status==='rejected'?'no':''),text:p.status.toUpperCase()});
@@ -84,6 +84,29 @@ function drawLec(){var list=$('#l-list');list.textContent='';if(!lecs.length)lis
   pb.addEventListener('click',function(){pb.disabled=true;lapi('?action=save',{id:l.id,title:l.title,event:l.event,venue:l.venue,date:l.date,summary:l.summary,tags:l.tags,published:!l.published}).then(function(){lmsg(l.published?'Unpublished.':'Published. It is now on the website.');return loadLec()}).catch(function(e){lmsg(e.message,1);pb.disabled=false})});
   dl.addEventListener('click',function(){if(!arm){dl.textContent='Click again to delete everything';arm=setTimeout(function(){dl.textContent='Delete lecture';arm=null},4000);return}clearTimeout(arm);dl.disabled=true;lapi('?action=delete',{id:l.id}).then(function(){lmsg('Lecture deleted.');return loadLec()}).catch(function(e){lmsg(e.message,1);dl.disabled=false})});
   a.appendChild(ed);a.appendChild(pb);a.appendChild(dl);c.appendChild(a);list.appendChild(c)})}
+/* ---------------- Recruiter messages ---------------- */
+function gm(t,bad){var m=$('#gmsg');m.textContent=t||'';m.className=bad?'err':'ok'}
+function authOut(e,say){if(e.auth){token='';show(false);$('#lerr').textContent=e.message}else say(e.message,1)}
+var ST={1:['EMAILED','live'],2:['SENT, NOT CONFIRMED',''],0:['EMAIL FAILED','no']};
+function msgRow(m){var s=ST[m.emailed]||['NOT TRACKED',''],c=el('article',{class:'pc2'});
+ c.appendChild(el('span',{class:'stat '+s[1],text:s[0]}));
+ c.appendChild(el('div',null,[el('h4',{text:'To '+m.to_name}),el('div',{class:'hl',text:'From '+m.from_name+', '+m.company+(m.role?' · '+m.role:'')})]));
+ c.appendChild(el('p',{class:'abt',style:'white-space:pre-wrap',text:m.body}));
+ c.appendChild(el('p',{class:'hint2',text:new Date(m.created*1000).toLocaleString()+' · candidate: '+m.to_email+' · recruiter: '+m.from_email}));
+ if(m.emailed===0&&m.mail_error)c.appendChild(el('p',{class:'err',text:m.mail_error}));
+ var b=el('button',{class:'btn pri sm',type:'button',text:m.emailed===1?'Send again':'Send email now'});
+ b.addEventListener('click',function(){b.disabled=true;b.textContent='Sending…';api('?action=resend',{id:m.id}).then(function(r){return loadMsgs().then(function(){gm(r.state===1?'Email sent to '+m.to_name+'.':'Handed to the hosting server, but delivery is not confirmed. Connect your Gmail in Email settings.')})}).catch(function(e){return loadMsgs().then(function(){gm(e.message,1)})})});
+ var body='Hello '+m.to_name+',\n\n'+m.from_name+' from '+m.company+' wrote to you'+(m.role?' about: '+m.role:'')+'.\n\n'+m.body+'\n\nReply to: '+m.from_email+'\n';
+ var g=el('a',{class:'btn soft sm',target:'_blank',rel:'noopener noreferrer',text:'Write in Gmail',href:'https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(m.to_email)+'&su='+encodeURIComponent('A recruiter wrote to you: '+m.company)+'&body='+encodeURIComponent(body)});
+ c.appendChild(el('div',{class:'acts'},[b,g]));return c}
+function loadMsgs(){gm('');return api('?action=messages').then(function(r){var l=$('#g-list');l.textContent='';if(!r.messages.length)l.appendChild(el('div',{class:'empty',text:'No recruiter messages yet.'}));r.messages.forEach(function(m){l.appendChild(msgRow(m))})}).catch(function(e){authOut(e,gm)})}
+
+/* ---------------- Email settings ---------------- */
+function loadMail(){return api('?action=mail').then(function(r){$('#e-state').textContent=r.connected?'Connected: emails are sent from '+r.user+'.':'Not connected. Emails go through the hosting server and may not arrive.';$('#e-off').hidden=!r.connected;if(r.connected){$('#e-user').value=r.user;$('#e-host').value=r.host==='smtp.gmail.com'?'':r.host;$('#e-port').value=String(r.port||465)}}).catch(function(e){authOut(e,function(t){$('#e-err').textContent=t})})}
+$('#ef').addEventListener('submit',function(e){e.preventDefault();var er=$('#e-err'),b=$('#e-save');er.textContent='';if(!$('#e-user').value.trim()||!$('#e-pass').value.trim()){er.textContent='Enter the address and the app password.';return}
+ b.disabled=true;b.textContent='Testing…';api('?action=mail_save',{user:$('#e-user').value.trim(),pass:$('#e-pass').value,host:$('#e-host').value.trim(),port:+$('#e-port').value}).then(function(){$('#e-pass').value='';return loadMail().then(function(){$('#e-state').textContent+=' A test email is on its way to your inbox.'})}).catch(function(x){er.textContent=x.message}).then(function(){b.disabled=false;b.textContent='Save and send a test'})});
+$('#e-off').addEventListener('click',function(){api('?action=mail_off',{}).then(loadMail).catch(function(x){$('#e-err').textContent=x.message})});
+$('#m-msg').addEventListener('click',function(){setMain('msg')});$('#m-mail').addEventListener('click',function(){setMain('mail')});
 $('#m-prof').addEventListener('click',function(){setMain('prof')});$('#m-lec').addEventListener('click',function(){setMain('lec')});
 
 if(token){show(true);load()}else show(false);

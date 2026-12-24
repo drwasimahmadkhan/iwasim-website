@@ -44,7 +44,7 @@ function openProfile(p){
 function openContact(p){
  var f=el('form',{novalidate:'novalidate'}),g=el('div',{class:'fgrid'}),first=p.name.split(' ')[0];
  f.appendChild(el('h3',{id:'m-title',text:'Message '+p.name,style:'padding-right:50px'}));
- f.appendChild(el('p',{class:'hint2',style:'margin:6px 0 18px',text:'Be specific about the role. '+first+' sees your name, company and email, and replies if interested.'}));
+ f.appendChild(el('p',{class:'hint2',style:'margin:6px 0 18px',text:'Be specific about the role. '+first+' sees your name, company and email, and replies if interested. Dr. Wasim can also see this message, to make sure it is delivered.'}));
  function fld(id,lab,attrs,full,tag){var l=el('label',{class:full?'full':'',for:id}),sp=el('span',{text:lab});l.appendChild(sp);var i=el(tag||'input',Object.assign({id:id},attrs||{}));l.appendChild(i);g.appendChild(l);return i}
  fld('c-name','YOUR NAME',{autocomplete:'name',maxlength:'80'});fld('c-co','COMPANY',{autocomplete:'organization',maxlength:'80'});
  fld('c-mail','WORK EMAIL',{type:'email',autocomplete:'email',maxlength:'120'});fld('c-role','ROLE YOU ARE HIRING FOR',{maxlength:'80'});

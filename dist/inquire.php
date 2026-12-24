@@ -195,6 +195,10 @@ function load_phpmailer(): bool
         return $ready;
     }
 
+    if (class_exists('PHPMailer\\PHPMailer\\PHPMailer', false)) {
+        $ready = true;
+        return true;
+    }
     $base = __DIR__ . DIRECTORY_SEPARATOR . 'lib' . DIRECTORY_SEPARATOR . 'PHPMailer' . DIRECTORY_SEPARATOR;
     $files = [$base . 'Exception.php', $base . 'PHPMailer.php', $base . 'SMTP.php'];
     foreach ($files as $file) {
@@ -390,10 +394,22 @@ $clientHtml = '<p>Hi ' . htmlspecialchars($fullName) . ',</p>'
 $clientText = "Hi {$fullName},\n\nThank you for writing. I have your note and preferred slot ({$schedule}, {$mode}). "
     . "I will reply personally by email.\n\nYour reference is {$id}.\n\n— Dr. Wasim Ahmad Khan\n";
 
+// If a mail account is connected in the admin panel, use it and skip the older ways below.
+$panelMail = false;
+if (is_file(__DIR__ . '/api/config.php')) {
+    try {
+        require_once __DIR__ . '/api/_bootstrap.php';
+        $acct = setting_get('mail');
+        $panelMail = $acct && smtp_send($acct, $admin, $kind . ' ' . $id . ' — ' . $fullName, $adminText, $email) === '';
+    } catch (Throwable $e) {
+        error_log('[inquire] panel mail: ' . $e->getMessage());
+    }
+}
+
 // gas-mail.php lives only on the server and is optional. The inquiry is already saved at this point,
 // so a missing or broken mail helper must never turn a good submission into an error page.
 $gasMail = __DIR__ . '/gas-mail.php';
-if (is_readable($gasMail)) {
+if (!$panelMail && is_readable($gasMail)) {
     ob_start();
     try {
         require $gasMail;
@@ -403,7 +419,7 @@ if (is_readable($gasMail)) {
     ob_end_clean(); // stray output would break the JSON reply
 }
 
-$adminMail = send_php_mail(
+$adminMail = $panelMail ? ['ok' => true, 'method' => 'admin_panel_smtp'] : send_php_mail(
     $admin,
     $kind . ' ' . $id . ' — ' . $fullName,
     $adminHtml,

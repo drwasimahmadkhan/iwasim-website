@@ -224,11 +224,22 @@ admin_main='''<main id="admin"><section class="blk" style="padding-top:128px"><d
   <div id="login"><form class="panel" id="lf" style="max-width:520px;display:block" novalidate><h3>Sign in</h3><p class="sub2">Enter the admin token from api/config.php.</p>
     <label>ADMIN TOKEN<input id="tok" type="password" autocomplete="off" aria-label="Admin token"></label><div class="err" id="lerr" role="alert"></div><div class="rowb" style="margin-top:12px"><button class="btn pri" type="submit">Sign in</button></div></form></div>
   <div id="panel" hidden>
-    <div class="tabs2" role="tablist"><button id="m-prof" type="button" aria-pressed="true">Talent profiles</button><button id="m-lec" type="button" aria-pressed="false">Lectures</button><button id="exp" type="button" style="margin-left:auto">Download backup</button><button id="out" type="button">Sign out</button></div>
+    <div class="tabs2" role="tablist"><button id="m-prof" type="button" aria-pressed="true">Talent profiles</button><button id="m-lec" type="button" aria-pressed="false">Lectures</button><button id="m-msg" type="button" aria-pressed="false">Messages</button><button id="m-mail" type="button" aria-pressed="false">Email settings</button><button id="exp" type="button" style="margin-left:auto">Download backup</button><button id="out" type="button">Sign out</button></div>
     <div id="pane-prof">
       <div class="tabs2"><button id="t-pending" type="button" aria-pressed="true">Pending</button><button id="t-approved" type="button" aria-pressed="false">Approved</button><button id="t-rejected" type="button" aria-pressed="false">Rejected</button></div>
       <div id="amsg" role="status"></div><div class="adm" id="alist"></div>
     </div>
+    <div id="pane-msg" hidden><div id="gmsg" role="status"></div><div class="adm one" id="g-list"></div></div>
+    <div id="pane-mail" hidden><div class="hint2" id="e-state" role="status" style="margin-bottom:16px"></div>
+      <form class="panel" id="ef" novalidate autocomplete="off" style="max-width:640px">
+        <h3 class="full">Send the site's emails from your Gmail</h3>
+        <ol class="full" style="margin:0 0 6px 20px;line-height:1.7"><li>Turn on 2-Step Verification in your Google account.</li><li>Open <a class="lk" href="https://myaccount.google.com/apppasswords" target="_blank" rel="noopener noreferrer">Google app passwords</a> and create one named "iwasim".</li><li>Paste the 16 letters here. Do not use your normal Gmail password.</li></ol>
+        <label class="full">GMAIL ADDRESS<input id="e-user" type="email" maxlength="120" autocomplete="off"></label>
+        <label class="full">APP PASSWORD<input id="e-pass" type="password" maxlength="200" autocomplete="new-password"></label>
+        <details class="full"><summary>Not using Gmail?</summary><div class="fgrid" style="margin-top:12px"><label>MAIL SERVER<input id="e-host" maxlength="120" placeholder="smtp.gmail.com"></label><label>PORT<select id="e-port"><option value="465">465</option><option value="587">587</option></select></label></div></details>
+        <div class="full err" id="e-err" role="alert"></div>
+        <div class="full rowb"><button class="btn pri" id="e-save" type="submit">Save and send a test</button><button class="btn soft" id="e-off" type="button" hidden>Disconnect</button></div>
+      </form></div>
     <div id="pane-lec" hidden>
       <div class="rowb" style="margin-bottom:18px"><button class="btn pri sm" id="l-new" type="button">+ New lecture</button><span class="hint2" id="l-limit"></span></div>
       <form class="panel" id="lf2" hidden novalidate style="margin-bottom:22px">
@@ -283,6 +294,7 @@ for _f in ('hc-lib.php','human-check.php'): shutil.copy('/home/claude/hardened/'
 for f in os.listdir('/home/claude/backend/api'):
     p='/home/claude/backend/api/'+f
     if os.path.isfile(p) and f!='config.php': shutil.copy(p,f'{OUT}/api/{f}')
+shutil.copytree('/home/claude/backend/api/phpmailer',f'{OUT}/api/phpmailer')
 for f in ['.htaccess','index.html']: shutil.copy('/home/claude/backend/api/storage/'+f,f'{OUT}/api/storage/{f}')
 print('built')
 
