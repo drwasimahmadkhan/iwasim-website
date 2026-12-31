@@ -290,6 +290,8 @@ for f in os.listdir('/home/claude/preview/images'): shutil.copy('/home/claude/pr
 for f in ['site.js','home.js','talent.js','admin.js','lectures.js','hero.js','heroorb.js','sphere.js','orbit.js','fx.js','theme-init.js']: shutil.copy('src/'+f,f'{OUT}/assets/js/'+f)
 # untouched decks
 shutil.copy('/home/claude/site_src/AIskp.html',f'{OUT}/AIskp.html');shutil.copytree('/home/claude/site_src/ai',f'{OUT}/ai',dirs_exist_ok=True)
+# cloud robotics research site: hand-built, served as-is at /cloudr/
+shutil.copytree('/home/claude/site_src/cloudr',f'{OUT}/cloudr',dirs_exist_ok=True)
 shutil.copy('/home/claude/hardened/inquire.php',f'{OUT}/inquire.php')
 for _f in ('hc-lib.php','human-check.php'): shutil.copy('/home/claude/hardened/'+_f,f'{OUT}/'+_f)
 # api
