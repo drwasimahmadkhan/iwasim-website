@@ -754,7 +754,7 @@ function toast(m) { const e = $('#toast'); e.textContent = m; e.classList.add('o
 function go(v) { if (v === 'sabaq') v = 'lessons'; stopPlay(); backed = false; view = VIEWS.some(x => x[0] === v) ? v : 'lab'; sel = linking = moving = null; stopWalk(); draw(); scrollTo(0, 0); }
 function draw() {
   shell(); const m = $('#main'), stage = view === 'lab' || view === 'board'; m.className = (stage ? 'docked' : '') + (view === 'lab' && lesson ? ' inles' : ''); $('#dock').hidden = !stage;
-  if (view === 'lessons') m.innerHTML = lessonsPage(); else if (view === 'parts') m.innerHTML = partsPage(); else { m.innerHTML = labPage(); seen.disconnect(); if ($('#les')) seen.observe($('#les')); dock(); board(); inspector(); update(); }
+  if (view === 'lessons') m.innerHTML = lessonsPage(); else if (view === 'parts') m.innerHTML = partsPage(); else { m.innerHTML = labPage(); seen.disconnect(); if ($('#les')) seen.observe($('#les')); dock(); board(); inspector(); update(); const w = $('#board').clientWidth; if (w !== geo.w) { board(); update(); } }
 }
 
 /* ---------- lab and own board share one page ---------- */
@@ -795,7 +795,7 @@ function board() {
   const el = $('#board'); if (!el) return; const { g } = cur(), w = el.clientWidth, list = F === 'ph' && !editing(), tall = F === 'ph' || (F !== 'ls' && w < 800), y0 = editing() ? 0 : 1, rows = ROWS - y0;
   if (list) return listBoard(el, g, w);
   const cw = tall ? w / rows : w / COLS, ch = F === 'ph' ? 82 : F ? (editing() ? 78 : 81) : tall ? 122 : 142, nw = Math.min(cw - (F === 'ph' ? 10 : F ? (w < 680 ? 11 : 16) : tall ? 12 : 26), tall && !F ? 210 : 150), nh = F === 'ph' ? 70 : F ? (editing() ? 64 : 67) : tall ? 92 : 104;
-  geo = { tall, cw, ch, nw, nh, y0 }; el.style.height = ch * (tall ? COLS : rows) + 'px';
+  geo = { w, tall, cw, ch, nw, nh, y0 }; el.style.height = ch * (tall ? COLS : rows) + 'px';
   const at = (x, y) => { const c = tall ? y - y0 : x, r = tall ? x : y - y0; return [c * cw + (cw - nw) / 2, r * ch + (ch - nh) / 2]; };
   const box = (x, y) => { const [l, t] = at(x, y); return `left:${l.toFixed(1)}px;top:${t.toFixed(1)}px;width:${nw.toFixed(1)}px;height:${nh}px`; };
   paint(el, g, n => box(n.x, n.y), box);
@@ -805,7 +805,7 @@ function listBoard(el, g, w) {
   const ord = order(g), xs = [...new Set(g.nodes.map(n => n.x))].sort((a, b) => a - b), rows = xs.map(x => g.nodes.filter(n => n.x === x).sort((a, b) => ord.indexOf(a.id) - ord.indexOf(b.id)));
   const ch = Math.max(64, Math.min(76, (innerHeight - 346) / rows.length)), nh = ch - 14, gap = 22, cap = Math.min(w - 12, 560), x0 = (w - cap) / 2, at = {};
   rows.forEach((R, i) => { const nw = (cap - gap * (R.length - 1)) / R.length; R.forEach((n, j) => at[n.id] = { l: x0 + j * (nw + gap), t: i * ch + 7, w: nw, h: nh, i, half: R.length > 1 }); });
-  geo = { at, gap }; el.style.height = ch * rows.length + 'px';
+  geo = { w, at, gap }; el.style.height = ch * rows.length + 'px';
   paint(el, g, n => { const a = at[n.id]; return `left:${a.l.toFixed(1)}px;top:${a.t.toFixed(1)}px;width:${a.w.toFixed(1)}px;height:${a.h.toFixed(1)}px`; });
 }
 function listWire(a, b) {
