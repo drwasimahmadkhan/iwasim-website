@@ -65,7 +65,7 @@ main.docked{padding-bottom:26px}
 .board svg.wires{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 .wires path{fill:none;stroke-linejoin:round}
 .wires .base{stroke:#0004;stroke-width:5}.wires .cu{stroke:#a9c4bc;stroke-width:3}
-.wires .flow{stroke:#fff;stroke-width:3;stroke-dasharray:1 17;stroke-linecap:round;animation:flow var(--s,2s) steps(18) infinite}
+.wires .flow{stroke:#fff;stroke-width:3;stroke-dasharray:1 17;stroke-linecap:round;animation:flow calc(var(--n,20)*.1s) steps(var(--n,20)) infinite}
 .wires .bad .cu{stroke:#ff5a4d}.wires .late .cu{stroke-dasharray:9 5}.wires .off .cu{stroke:#7f948e}.wires .off .flow{display:none}
 .wires text{fill:#fff;font:600 13px var(--body);text-anchor:middle;paint-order:stroke;stroke:var(--board2);stroke-width:5px}
 @keyframes flow{to{stroke-dashoffset:-18}}
@@ -319,8 +319,8 @@ const PARTS = {
   'ren-2': { k: 'server', n: 'Render 2 CPU', s: 'Render 2 CPU', cpu: 2, unit: 85, src: [S.ren], lim: {}, pr: ['$85 mahana', '$85 a month'], li: ['2 CPU, 4 GB RAM', '2 CPU, 4 GB RAM'] },
   // sign-in
   'sa-free': { k: 'auth', n: 'Supabase Auth, Free', s: 'Supabase Auth', lim: { mau: 50000 }, src: [S.sauth], pr: ['Muft', 'Free'], li: ['Mahine ke 50,000 alag users', '50,000 different users a month'] },
-  'sa-pro': { k: 'auth', n: 'Supabase Auth, Pro', s: 'Supabase Auth Pro', lim: {}, fee: { key: 'sup', usd: 25 }, seat: { usd: .00325, free: 100000 }, src: [S.sauth], pr: ['Supabase Pro ke $25 mein. 100,000 users shamil, phir $0.00325 fi user', 'Within the $25 Supabase Pro plan. 100,000 users included, then $0.00325 each'], li: ['Users ki had nahi, bill barhta hai', 'No user limit, the bill grows'] },
-  'clerk': { k: 'auth', n: 'Clerk Pro', s: 'Clerk Pro', lim: {}, fee: { key: 'clerk', usd: 25 }, seat: { usd: .02, free: 50000 }, src: [S.clerk], pr: ['$25 mahana. 50,000 users shamil, phir $0.02 fi user', '$25 a month. 50,000 users included, then $0.02 each'], li: ['Users ki had nahi, bill barhta hai', 'No user limit, the bill grows'], note: ['Clerk sirf un users ko ginta hai jo pehle din ke baad wapas aayein. Hum sab ko ginte hain, is liye asal bill kam aa sakta hai.', 'Clerk counts only users who come back after their first day. We count everyone, so the real bill may be lower.'] },
+  'sa-pro': { k: 'auth', n: 'Supabase Auth, Pro', s: 'Supabase Auth Pro', lim: {}, fee: { key: 'sup', usd: 25 }, seat: [[1e5, 0], [Infinity, .00325]], src: [S.sauth], pr: ['Supabase Pro ke $25 mein. 100,000 users shamil, phir $0.00325 fi user', 'Within the $25 Supabase Pro plan. 100,000 users included, then $0.00325 each'], li: ['Users ki had nahi, bill barhta hai', 'No user limit, the bill grows'] },
+  'clerk': { k: 'auth', n: 'Clerk Pro', s: 'Clerk Pro', lim: {}, fee: { key: 'clerk', usd: 25 }, seat: [[5e4, 0], [1e5, .02], [1e6, .018], [1e7, .015], [Infinity, .012]], src: [S.clerk], pr: ['$25 mahana. 50,000 users shamil, phir $0.02 fi user. 100,000 se upar $0.018, 10 lakh se upar $0.015', '$25 a month. 50,000 users included, then $0.02 each. $0.018 above 100,000, $0.015 above 1M'], li: ['Users ki had nahi, bill barhta hai', 'No user limit, the bill grows'], note: ['Clerk sirf un users ko ginta hai jo pehle din ke baad wapas aayein. Hum sab ko ginte hain, is liye asal bill kam aa sakta hai.', 'Clerk counts only users who come back after their first day. We count everyone, so the real bill may be lower.'] },
   // safety check
   'mod-free': { k: 'guard', n: 'OpenAI Moderation, Free tier', s: 'OpenAI Moderation', lim: { rpm: 250, rpd: 5000, tpm: 10000 }, src: [S.omod], pr: ['Muft', 'Free'], li: ['250 fi minute, 5,000 roz, 10,000 tokens fi minute', '250 a minute, 5,000 a day, 10,000 tokens a minute'] },
   'mod-build': { k: 'guard', n: 'OpenAI Moderation, Build tier', s: 'Moderation Build', lim: { rpm: 500, tpm: 20000 }, src: [S.omod], pr: ['Muft', 'Free'], li: ['500 fi minute, 20,000 tokens fi minute', '500 a minute, 20,000 tokens a minute'], note: ['Tier OpenAI account ki history ke sath barhta hai.', 'The tier rises with your OpenAI account history.'] },
@@ -328,8 +328,8 @@ const PARTS = {
   'aws-guard': { k: 'guard', n: 'Amazon Bedrock Guardrails', s: 'Bedrock Guardrails', lim: { rps: 50, tups: 200 }, text: .15, src: [S.awsG, S.awsQ], pr: ['$0.15 fi 1,000 text units, aik filter ke liye', '$0.15 per 1,000 text units, for one filter'], li: ['50 calls aur 200 text units fi second (do US regions mein)', '50 calls and 200 text units a second (in two US regions)'], note: ['Aik text unit 1,000 huroof tak ka hota hai. Hum sirf user ka message check karte hain.', 'A text unit is up to 1,000 characters. We check only the user\'s message.'] },
   // monitoring
   'lf-free': { k: 'mon', n: 'Langfuse Hobby', s: 'Langfuse Hobby', lim: { units: 50000 }, src: [S.lf, S.lfU], pr: ['Muft', 'Free'], li: ['Mahine ke 50,000 units, record 30 din tak', '50,000 units a month, kept for 30 days'] },
-  'lf-core': { k: 'mon', n: 'Langfuse Core', s: 'Langfuse Core', lim: {}, fee: { key: 'lf', usd: 29 }, unitM: { usd: 80, free: 100000 }, src: [S.lf, S.lfU], pr: ['$29 mahana. 100,000 units shamil, phir $8 fi 100,000', '$29 a month. 100,000 units included, then $8 per 100,000'], li: ['Units ki had nahi, record 90 din tak', 'No unit limit, kept for 90 days'] },
-  'lf-pro': { k: 'mon', n: 'Langfuse Pro', s: 'Langfuse Pro', lim: {}, fee: { key: 'lf', usd: 199 }, unitM: { usd: 80, free: 100000 }, src: [S.lf, S.lfU], pr: ['$199 mahana. 100,000 units shamil, phir $8 fi 100,000', '$199 a month. 100,000 units included, then $8 per 100,000'], li: ['Units ki had nahi, record 3 saal tak', 'No unit limit, kept for 3 years'] },
+  'lf-core': { k: 'mon', n: 'Langfuse Core', s: 'Langfuse Core', lim: {}, fee: { key: 'lf', usd: 29 }, units: [[1e5, 0], [1e6, 8e-5], [1e7, 7e-5], [5e7, 6.5e-5], [Infinity, 6e-5]], src: [S.lf, S.lfU], pr: ['$29 mahana. 100,000 units shamil, phir $8 fi 100,000. 10 lakh se upar $7, aur agay is se kam', '$29 a month. 100,000 units included, then $8 per 100,000. $7 above 1M, less after that'], li: ['Units ki had nahi, record 90 din tak', 'No unit limit, kept for 90 days'] },
+  'lf-pro': { k: 'mon', n: 'Langfuse Pro', s: 'Langfuse Pro', lim: {}, fee: { key: 'lf', usd: 199 }, units: [[1e5, 0], [1e6, 8e-5], [1e7, 7e-5], [5e7, 6.5e-5], [Infinity, 6e-5]], src: [S.lf, S.lfU], pr: ['$199 mahana. 100,000 units shamil, phir $8 fi 100,000. 10 lakh se upar $7, aur agay is se kam', '$199 a month. 100,000 units included, then $8 per 100,000. $7 above 1M, less after that'], li: ['Units ki had nahi, record 3 saal tak', 'No unit limit, kept for 3 years'] },
   // cache
   'up-free': { k: 'cache', n: 'Upstash Redis Free', s: 'Upstash Free', lim: { rps: 10000, qmo: 500000 }, src: [S.up], pr: ['Muft', 'Free'], li: ['Mahine ke 500,000 commands, 250 MB', '500,000 commands a month, 250 MB'] },
   'up-pay': { k: 'cache', n: 'Upstash Redis Pay as you go', s: 'Upstash Paid', lim: { rps: 20000 }, perM: { usd: 2, free: 0 }, src: [S.up], pr: ['$0.20 fi 100,000 commands', '$0.20 per 100,000 commands'], li: ['20,000 commands fi second', '20,000 commands a second'] },
@@ -694,6 +694,8 @@ function limitsOf(n, P, lam, day, dau) {
   if (P.cap) add('spend', costOf(n, P, day, dau), P.cap);
   return out.sort((a, b) => b.r - a.r);
 }
+/* Volume prices: each step is [up to this many, dollars each]. */
+function tiered(x, steps) { let from = 0, c = 0; for (const [to, usd] of steps) { c += Math.max(0, Math.min(x, to) - from) * usd; from = to; } return c; }
 function costOf(n, P, day, dau) {       // monthly USD without the shared account fee
   const M = day * DAYS, p = n.p, over = (x, f) => Math.max(0, x - f); let c = 0;
   if (P.unit) c += P.unit * n.u;
@@ -707,8 +709,8 @@ function costOf(n, P, day, dau) {       // monthly USD without the shared accoun
   if (P.persec) c += over(M * p.sec / P.x * (P.persec + P.hostsec), P.credit);
   if (P.minute) c += over(M * Math.ceil(p.min), P.minute.free) * P.minute.usd;
   if (P.disk) c += over(dbSize(n, day), P.disk.free) * P.disk.usd;
-  if (P.seat) c += over(dau * p.mau, P.seat.free) * P.seat.usd;
-  if (P.unitM) c += over(units(n, day), P.unitM.free) / 1e6 * P.unitM.usd;
+  if (P.seat) c += tiered(dau * p.mau, P.seat);
+  if (P.units) c += tiered(units(n, day), P.units);
   if (P.text) c += M * textUnits(n) / 1000 * P.text;
   if (P.permin) c += M * p.min * P.permin;
   if (P.perk) c += M * p.min * 60 * p.talk / 100 * CHARS_PER_SEC / 1000 * P.perk;
@@ -786,6 +788,8 @@ const lab = {}; const fresh = s => ({ dau: s.t.dau, fix: {}, over: {} });
 const oldLab = load('lab', {}) || {};
 SYSTEMS.forEach(s => { let st = fresh(s); try { const o = oldLab[s.id]; if (o && o.dau >= 1 && o.dau <= 1e6 && o.fix && o.over && Object.entries(o.over).every(([k, v]) => k.endsWith('.part') ? PARTS[v] : v > 0)) { const c = assemble(s, o), r = evaluate(c.g, c.t); if (isFinite(r.bill)) st = { dau: Math.round(o.dau), fix: o.fix, over: o.over }; } } catch { /* saved by an older version */ } lab[s.id] = st; });
 let lesson = null, done = load('done2', []); if (!Array.isArray(done)) done = [];
+/* A lesson survives a refresh. */
+try { const o = load('lesson', null), l = o && LESSONS[o.i]; if (l && l.sys === sysId && (o.guess === null ? l.q : typeof o.guess === 'string')) lesson = { i: o.i, guess: o.guess, won: o.won === true, hint: Math.max(0, Math.min(l.h.length, o.hint | 0)) }; } catch { /* start without one */ }
 const sysOf = id => SYSTEMS.find(s => s.id === id);
 
 /* ---------- learner's own board ---------- */
@@ -944,7 +948,7 @@ function update() {
     $('.p', e).innerHTML = !x.on ? t2('taar nahi', 'not wired') : !x.lims.length ? `<span class="nl">${t2('had nahi', 'no limit')}</span>` : `<span>${pct(x.r)}</span>${b ? `<span class="w">${t2('had paar', 'over')}</span>` : ''}`;
   }
   wasBlown = nowBlown;
-  g.wires.forEach((w, i) => { const e = $(`[data-w="${i}"]`), A = r.nodes[w.a], B = r.nodes[w.b]; if (!e) return; e.setAttribute('class', [B.r >= 1 && 'bad', (A.k === 'queue' || A.late || B.k === 'mon') && 'late', !A.on && 'off'].filter(Boolean).join(' ')); e.style.setProperty('--s', Math.max(.35, 2.4 - .35 * Math.log10(1 + B.lam * 1000)).toFixed(2) + 's'); });
+  g.wires.forEach((w, i) => { const e = $(`[data-w="${i}"]`), A = r.nodes[w.a], B = r.nodes[w.b]; if (!e) return; e.setAttribute('class', [B.r >= 1 && 'bad', (A.k === 'queue' || A.late || B.k === 'mon') && 'late', !A.on && 'off'].filter(Boolean).join(' ')); e.style.setProperty('--n', Math.max(4, Math.round(24 - 3.5 * Math.log10(1 + B.lam * 1000)))); /* all wires step together, ten times a second, so busy boards stay light to draw */ });
   verdict(r); stats(r, t); bill(r); trip(r, g); fixes(r); limits(r); lessonPanel(r);
   if (editing()) { save('board', mine); $('#undo').disabled = !hist.length; } else if (!playing) { clearTimeout(update.t); update.t = setTimeout(() => save('lab', lab), 400); }
 }
@@ -1045,9 +1049,10 @@ function lessonsPage() {
   <ol class="lesl">${LESSONS.map((l, i) => `<li class="${done.includes(l.id) ? 'done' : ''}"><span class="no">${done.includes(l.id) ? '✓' : i + 1}</span><div><h2>${T(l.n)}</h2><span class="mut">${T(sysOf(l.sys).n)}: ${l.goals.map(g => T(g[0])).join(' · ')}</span></div><button type="button" class="btn${i === LESSONS.findIndex(x => !done.includes(x.id)) ? ' main' : ''}" data-les="${i}">${done.includes(l.id) ? t2('Dobara', 'Again') : F ? t2('Shuru', 'Start') : t2('Shuru karein', 'Start')}</button></li>`).join('')}</ol>
   <section class="words"><h2>${t2('Nau lafz jo baar baar aayenge', 'Nine words you will meet often')}</h2><dl>${WORDS.map(([w, m]) => `<div><dt>${T(w)}</dt><dd>${T(m)}</dd></div>`).join('')}</dl></section>`;
 }
-function startLesson(i) { const l = LESSONS[i]; lesson = { i, guess: l.q ? null : '-', won: false, hint: 0 }; sysId = l.sys; save('sys', sysId); lab[sysId] = fresh(sysOf(sysId)); if (location.hash !== '#lab') location.hash = '#lab'; else go('lab'); }
+function startLesson(i) { const l = LESSONS[i]; lesson = { i, guess: l.q ? null : '-', won: false, hint: 0 }; sysId = l.sys; save('sys', sysId); lab[sysId] = fresh(sysOf(sysId)); save('lab', lab); if (location.hash !== '#lab') location.hash = '#lab'; else go('lab'); }
 let stripOn = false; const seen = new IntersectionObserver(es => { stripOn = !es[es.length - 1].isIntersecting; const s = $('#strip'); if (s) s.hidden = !lesson || !stripOn; });
 function lessonPanel(r) {
+  const j = JSON.stringify(lesson); if (j !== lessonPanel.j) { lessonPanel.j = j; save('lesson', lesson); }
   const e = $('#les'); if (!e) return; $('#main').classList.toggle('inles', !!lesson); const sp = $('#strip'); sp.hidden = !lesson || !stripOn; if (!lesson) { if (e.innerHTML) { e.innerHTML = ''; e.dataset.h = ''; } return; }
   const l = LESSONS[lesson.i], ok = l.goals.map(g => lesson.guess && !playing && g[1](r));
   if (ok.every(Boolean) && !lesson.won) { lesson.won = true; if (!done.includes(l.id)) { done.push(l.id); save('done2', done); } toast(t2('Sabaq mukammal!', 'Lesson complete!')); }
@@ -1160,6 +1165,7 @@ document.addEventListener('change', ev => {
 });
 document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && (sel || linking || moving)) { linking = moving = null; const s = sel; sel = null; refresh(); if (s) $(`[data-n="${s}"]`)?.focus({ preventScroll: true }); } });
 addEventListener('hashchange', () => go(location.hash.slice(1)));
+addEventListener('pagehide', () => { save('lab', lab); }); /* a quick refresh must not lose the last change */
 let lastW = innerWidth; addEventListener('resize', () => { if (setForm()) { lastW = innerWidth; stopPlay(); stopWalk(); backed = false; sel = linking = moving = null; draw(); } else if (innerWidth !== lastW) { lastW = innerWidth; if ($('#board')) { board(); update(); } } });
 go(location.hash.slice(1) || 'lab');
 document.fonts?.ready.then(() => { if ($('#board')) { board(); update(); } });
