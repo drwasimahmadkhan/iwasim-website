@@ -63,7 +63,8 @@ _LR=[('/Attention/','board','Learning hub','Attention is all you need','A visual
  ('/ai/r','hall','Workshop','R programming','From R basics to statistics and graphics.',[('Open page','/ai/r',0),('Notebook','/ai/r.ipynb',1)]),
  ('/ai/ethics_ai','group','Slides','Ethics of AI','Fairness, risk and responsible use.',[('Open slides','/ai/ethics_ai',0)]),
  ('/AIskp','present','Talk','AI unleashed','From using AI to building with it.',[('Open talk','/AIskp',0)]),
- ('/ai/zeroBudget/','ai-workshop','Slides','Zero Budget AI Engineering','Set up free AI coding tools, step by step.',[('Open slides','/ai/zeroBudget/',0)])]
+ ('/ai/zeroBudget/','ai-workshop','Slides','Zero Budget AI Engineering','Set up free AI coding tools, step by step.',[('Open slides','/ai/zeroBudget/',0)]),
+ ('/ai/seo/','seo-toolkit','Tools','SEO toolkit','Check a site, plan a launch, and learn SEO.',[('Open tools','/ai/seo/',0),('Urdu','/ai/seo/ur/',0)])]
 learn='<section class="blk band" id="learn"><div class="wrap"><div class="sec-h rv"><span class="eyebrow" style="--cl:var(--s2);--cd:var(--s2-d)">DECKS AND NOTEBOOKS</span><h2>Guides, decks <span class="grad">and notebooks.</span></h2></div><div class="lrn">'
 for _i,(_u,_im,_tg,_t,_d,_bt) in enumerate(_LR):
     learn+='<article class="lrc rv" style="transition-delay:%.2fs"><a class="lri" href="%s" tabindex="-1" aria-hidden="true"><img src="/assets/images/%s.webp" alt="" width="1000" height="563" loading="lazy" decoding="async"><b>%s</b></a><div class="lrb"><h3>%s</h3><p>%s</p><div class="lra">'%(_i*.07,_u,_im,_tg,_t,_d)

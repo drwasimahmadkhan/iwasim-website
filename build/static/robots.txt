@@ -5,3 +5,4 @@ Disallow: /talent-admin
 Disallow: /data/
 
 Sitemap: https://iwasim.com/sitemap.xml
+Sitemap: https://iwasim.com/ai/seo/sitemap.xml
