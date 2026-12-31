@@ -11,11 +11,12 @@ set "APP=%BOX%\app"
 set "SYS=%SystemRoot%\System32"
 set "CHOICE=%SYS%\choice.exe"
 set "NAME=my-project"
+set "OCVER=2.7.0"
 if not exist "%SYS%\curl.exe" goto :old_windows
 if not exist "%SYS%\tar.exe" goto :old_windows
 call :is_ready
 if not errorlevel 1 goto :work
-if exist "%APP%\ok-opencode" goto :install
+if exist "%APP%\ok-opencode*" goto :install
 
 echo ==================================================
 echo   FREE AI BOX
@@ -43,15 +44,14 @@ echo.
 echo  Install ho raha hai. Window band na karein.
 echo.
 
-rem OpenCode ka naya version number pata karo
-set "V="
-set "NPM=https://registry.npmjs.org"
+rem Version aur SHA256 pakke hain. OpenCode ka naya version
+rem lena ho to OCVER (upar) aur yeh SHA dono badlein.
 set "PKG=cli-windows-x64-baseline"
-set "TAGS=%NPM%/-/package/@opencode/%PKG%/dist-tags"
-set "ASK=powershell -NoProfile -Command"
-for /f %%V in ('%ASK% "(irm %TAGS%).latest" 2^>nul') do set "V=%%V"
-if not defined V set "V=2.7.0"
-call :get opencode "%NPM%/@opencode/%PKG%/-/%PKG%-%V%.tgz" 2
+set "URL=https://registry.npmjs.org/@opencode/%PKG%/-"
+set "URL=%URL%/%PKG%-%OCVER%.tgz"
+set "SHA=ddf11899adc4034a0b1596a4d644b659"
+set "SHA=%SHA%ac1cc109ccaaf93d9c2c4ba83e84dd54"
+call :get opencode "%URL%" 2 %SHA% -%OCVER%
 
 set "URL=https://nodejs.org/dist/v26.15.1/node-v26.15.1-win-x64.zip"
 set "SHA=d2547f11d5f9b9d227c73ae32ce7c47e"
@@ -64,7 +64,7 @@ set "SHA=e9a9cad9be796c049d2bf709aadb728d"
 set "SHA=%SHA%85615011675b8e0c67548bda66f30d28"
 call :get git "%URL%" 0 %SHA%
 
-if exist "%APP%\ok-opencode" goto :work
+if exist "%APP%\ok-opencode*" goto :work
 echo.
 echo  OpenCode install nahi hua. Internet check karein aur
 echo  yeh file dobara kholein.
@@ -202,7 +202,7 @@ echo.
 "%CHOICE%" /C YN /N /M " Pakka hatana hai? [Y/N]: "
 if not "%ERRORLEVEL%"=="1" goto :menu
 cd /d "%BOX%"
-if not exist "%APP%\ok-opencode" goto :menu
+if not exist "%APP%\ok-opencode*" goto :menu
 if exist "%BOX%\app-old\" rmdir /s /q "%BOX%\app-old"
 ren "%APP%" app-old
 if exist "%APP%\" goto :still_open
@@ -219,7 +219,7 @@ goto :menu
 
 rem ---------------- MADADGAR ----------------
 :is_ready
-for %%T in (opencode node git) do (
+for %%T in (opencode-%OCVER% node git) do (
   if not exist "%APP%\ok-%%T" exit /b 1
 )
 exit /b 0
@@ -235,17 +235,16 @@ echo    Kul: %N%
 exit /b 0
 
 :get
-rem 1 = naam, 2 = address, 3 = strip, 4 = SHA256
-if exist "%APP%\ok-%1" exit /b 0
+rem 1 = naam, 2 = address, 3 = strip, 4 = SHA256, 5 = -version
+if exist "%APP%\ok-%1%5" exit /b 0
 echo  %1 ...
 set "F=%APP%\temp\%1.zip"
 "%SYS%\curl.exe" -fL --retry 5 --retry-delay 3 -# -o "%F%" "%~2"
 if not "%ERRORLEVEL%"=="0" goto :get_fail
-if "%4"=="" goto :unpack
 "%SYS%\certutil.exe" -hashfile "%F%" SHA256 >"%F%.txt"
 "%SYS%\findstr.exe" /I "%4" "%F%.txt" >nul
-if not "%ERRORLEVEL%"=="0" goto :get_fail
-:unpack
+if not "%ERRORLEVEL%"=="0" goto :bad_sum
+if exist "%APP%\ok-%1*" del "%APP%\ok-%1*"
 if not exist "%APP%\%1" mkdir "%APP%\%1"
 "%SYS%\tar.exe" -xf "%F%" -C "%APP%\%1" --strip-components %3
 if not "%ERRORLEVEL%"=="0" goto :get_fail
@@ -255,9 +254,12 @@ if not "%1"=="opencode" goto :get_ok
 call :opencode --version >nul 2>&1
 if not "%ERRORLEVEL%"=="0" goto :get_fail
 :get_ok
-echo ok>"%APP%\ok-%1"
+echo ok>"%APP%\ok-%1%5"
 echo  %1 OK
 exit /b 0
+:bad_sum
+del "%F%"
+echo  %1: checksum galat hai, file istemal nahi hui.
 :get_fail
 echo  %1 FAIL
 exit /b 1
@@ -272,6 +274,8 @@ set "LOCALAPPDATA=%HOME%\AppData\Local"
 set "TEMP=%APP%\temp"
 set "TMP=%APP%\temp"
 for %%X in (CONFIG DATA STATE CACHE) do set "XDG_%%X_HOME="
+rem OpenCode khud update na ho, warna upar wala version badal jaye
+set "OPENCODE_DISABLE_AUTOUPDATE=1"
 set "PATH=%SYS%;%SystemRoot%;%SYS%\WindowsPowerShell\v1.0"
 set "PATH=%APP%\opencode;%APP%\node;%APP%\git\cmd;%PATH%"
 if not exist "%APPDATA%" mkdir "%APPDATA%"
@@ -283,6 +287,7 @@ if exist "%CFG%\opencode.jsonc" goto :run_opencode
 (
   echo {
   echo   "$schema": "https://opencode.ai/config.json",
+  echo   "update": "disable",
   echo   "permissions": [
   echo     {"action": "external_directory", "resource": "*", "effect": "ask"},
   echo     {"action": "shell", "resource": "*", "effect": "ask"}
